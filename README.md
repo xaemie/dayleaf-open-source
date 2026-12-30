@@ -2,7 +2,7 @@
 
 A local-first learning studio for books, notes and recordings. Day Leaf helps you decide what to study next, read your own documents, practise what you have learned and plan lessons without sending your library to a cloud service by default.
 
-> Public source edition of v0.8.3. The private edition is maintained separately.
+> Public source edition of v0.9.8. The private edition is maintained separately.
 
 ## Get started
 
@@ -15,8 +15,8 @@ No npm package installation, account or paid API is needed for the core studio. 
 
 ## What works locally
 
-- Personal learning preferences and a themed study space.
-- EPUB and PDF reading, embedded covers and complete available title and author metadata; remember reading places and notes.
+- Personal learning preferences and a themed study space with neatly divided sections, matching study styles and responsive navigation.
+- Immersive EPUB and PDF reading, original embedded covers, aligned book cases, complete available title and author metadata, bookmarks, saved reading places and notes.
 - Organise files, extract readable text, search passages and prepare source-linked lessons.
 - Study schedules, review questions and 15 lesson-related games.
 - Editable lesson and NotebookLM prompt preparation, progress views and private backups.
@@ -45,6 +45,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report bugs and make changes, 
 
 ## Release-specific availability and licence
 
-Original Day Leaf code is offered under MIT. Third-party files retain their own licences; see THIRD-PARTY.md. This edition omits the bundled natural-voice recording runtime and its weights, OCR runtime and speech recognition runtime, and replaces private-edition pictures with simple botanical illustrations. Built-in device speech, script download, imported audio playback and original text guides remain available. It does not offer a downloadable natural-voice WAV.
+Original Day Leaf code is offered under MIT. Third-party files retain their own licences; see THIRD-PARTY.md. This edition omits the bundled natural-voice recording runtime and its weights, OCR runtime and speech recognition runtime, and replaces private-edition pictures and carved navigation artwork with simple public-edition illustrations and label graphics. Built-in device speech, script download, imported audio playback and original text guides remain available. It does not offer a downloadable natural-voice WAV.
 
 Day Leaf is an independent project, not affiliated with OpenAI or Google.

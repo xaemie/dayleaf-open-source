@@ -1,6 +1,6 @@
 # Third-party material: release inventory
 
-The public edition omits the compiled Kokoro / eSpeak NG runtime, voice files and model weights, Tesseract OCR and Vosk speech-recognition runtimes. Original notices for OCR and Vosk are under third-party-notices/ocr and third-party-notices/vosk. The two original adapter source files are retained for future independent integrations; no such runtime is enabled. Historical notices for the excluded runtime are retained in third-party-notices/kokoro. The private design photography and tutorial videos are omitted.
+The public edition omits the compiled Kokoro / eSpeak NG runtime, voice files and model weights, Tesseract OCR and Vosk speech-recognition runtimes. Original notices for OCR and Vosk are under third-party-notices/ocr and third-party-notices/vosk. The two original adapter source files are retained for future independent integrations; no such runtime is enabled. Historical notices for the excluded runtime are retained in third-party-notices/kokoro. The private design photography, raised navigation textures and tutorial videos are omitted. Public-edition illustrations are resized from the previously approved public botanical artwork. Navigation text is rasterised locally using DejaVu Sans Bold; its font files are not distributed.
 
 | Component | Local evidence | Release requirement |
 | --- | --- | --- |
