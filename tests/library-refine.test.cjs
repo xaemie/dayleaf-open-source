@@ -21,7 +21,9 @@ test('Compact Library has search, Add to library, one filter dialog and source r
  const s=setup();s.run('library()')
  assert.match(s.lookup('#main').innerHTML,/Search materials/)
  assert.match(s.lookup('#main').innerHTML,/Add to library/)
- assert.match(s.lookup('#main').innerHTML,/Search options/)
+ assert.match(s.lookup('#main').innerHTML,/data-act="libraryTools"/)
+ s.run('actions.libraryTools()')
+ assert.match(s.shown.html,/Search options/)
  assert.match(s.lookup('#results').innerHTML,/Text ready/)
  assert.match(s.lookup('#results').innerHTML,/Needs a transcript/)
  assert.equal(s.lookup('#library-result-count').textContent,'3 materials')
@@ -46,7 +48,7 @@ test('Search highlights exact readable words safely; opening a passage keeps sea
 test('Applying and clearing filters preserves typed search and updates active filter count',()=>{
  const s=setup();s.run("search='greyscale';library();actions.libraryFilters()")
  s.shown.submit(fd({'filter-kind':'note','filter-subject':'Design','filter-progress':'new','filter-since':'2026-12-30'}))
- assert.match(s.lookup('#main').innerHTML,/Search options \(4\)/)
+ assert.match(s.lookup('#main').innerHTML,/Tools \(4\)/)
  assert.match(s.lookup('#results').innerHTML,/Design examples/)
  assert.doesNotMatch(s.lookup('#results').innerHTML,/Colour basics/)
  assert.match(s.lookup('#library-result-count').textContent,/1 material found/)
@@ -90,7 +92,8 @@ test('Media with readable notes is accurately labelled and eligible even without
  const video={...audio,id:'video',kind:'video',filename:'clip.mp4',mime:'video/mp4',passages:[{kind:'visual',location:'Video frame note · 00:05',text:'A demonstration of contrast.'}]}
  const recording={...audio,body:'My own notes of the recording.'}
  const s=setup([video,recording]);s.run('library()')
- assert.match(s.lookup('#main').innerHTML,/id="library-compare-hint">2 ready/)
+ s.run('actions.libraryTools()')
+ assert.match(s.shown.html,/2 of 2 have text/)
  assert.match(s.lookup('#results').innerHTML,/Video notes ready/)
  assert.match(s.lookup('#results').innerHTML,/Notes ready/)
  assert.doesNotMatch(s.lookup('#results').innerHTML,/Needs a transcript/)
@@ -111,7 +114,9 @@ test('Materials and saved lessons get one count and appropriate primary action; 
  const s=setup();s.state.outputs=[{id:'lesson',title:'An audio lesson',format:'audio',day:'2026-12-29',audioScript:'Learning about typography.',file:true,bytes:1200}]
  s.run("outputRow=o=>'<article>'+o.title+'</article>';library()")
  assert.equal((s.lookup('#main').innerHTML.match(/id="library-result-count"/g)||[]).length,1)
- assert.match(s.lookup('#main').innerHTML,/library-compare-tools/)
+ assert.match(s.lookup('#main').innerHTML,/data-act="libraryTools"/)
+ s.run('actions.libraryTools()')
+ assert.match(s.shown.html,/Compare materials/)
  s.run("actions.libraryPage({dataset:{page:'lessons'}})")
  assert.match(s.lookup('#main').innerHTML,/Plan a lesson/)
  assert.doesNotMatch(s.lookup('#main').innerHTML,/Add to library/)
@@ -137,7 +142,9 @@ test('Reading room is a separate searchable Library tab and leaves source tools 
  assert.match(s.lookup('#results').innerHTML,/Reading: My book/)
  s.run("actions.libraryPage({dataset:{page:'sources'}})")
  assert.match(s.lookup('#main').innerHTML,/Search materials/)
- assert.match(s.lookup('#main').innerHTML,/Search options/)
+ assert.match(s.lookup('#main').innerHTML,/data-act="libraryTools"/)
+ s.run('actions.libraryTools()')
+ assert.match(s.shown.html,/Search options/)
  assert.equal(s.run('search'),'')
 })
 

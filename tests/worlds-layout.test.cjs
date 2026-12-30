@@ -14,8 +14,8 @@ test('Today has one primary lesson action and collapses management actions in na
   const html=page(s),hero=html.slice(0,html.indexOf('</section>'));
   assert.equal((hero.match(/class="btn primary\b/g)||[]).length,1);
   const menu=hero.match(/<details class="layout-menu hero-menu">([\s\S]*?)<\/details>/)?.[1];assert.ok(menu);
-  assert.deepEqual([...menu.matchAll(/data-act="([^"]+)"/g)].map(m=>m[1]),['moveSession','new','learnerCheckIn']);
-  assert.doesNotMatch(html,/data-act="more"/);
+  assert.deepEqual([...menu.matchAll(/data-act="([^"]+)"/g)].map(m=>m[1]),['new','learnerCheckIn','installApp']);
+  assert.match(hero,/data-act="moveSession"/);assert.doesNotMatch(html,/data-act="more"/);
   assert.match(html,/data-id="two"/);
 });
 test('an actual mobile-friendly disclosure stylesheet preserves native collapse and one-column layouts',()=>{
@@ -30,9 +30,9 @@ test('an actual mobile-friendly disclosure stylesheet preserves native collapse 
 test('Today More stays relevant for empty, material-ready and locked plans',()=>{
   const s=Shelf.empty();s.profile={type:0,answers:[0,0,0]};
   const actions=()=>[...page(s).match(/<details class="layout-menu hero-menu">([\s\S]*?)<\/details>/)[1].matchAll(/data-act="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(actions(),['samples','learnerCheckIn']);
+  assert.deepEqual(actions(),['learnerCheckIn','installApp']);
   s.materials.push({id:'a',title:'Study note',kind:'note',body:'A note for study.'});
-  assert.deepEqual(actions(),['library','learnerCheckIn']);
+  assert.deepEqual(actions(),['learnerCheckIn','installApp']);
   s.sessions.push({...Dayleaf.sampleSession(0,day),demo:false,id:'locked',locked:true});
-  assert.deepEqual(actions(),['new','learnerCheckIn']);
+  assert.deepEqual(actions(),['new','learnerCheckIn','installApp']);
 });

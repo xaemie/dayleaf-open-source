@@ -8,7 +8,7 @@ test('15 matching theme worlds have named scoped CSS and versioned shell links',
  for(const name of linked){assert.ok(idx.includes(name+'?v='+version));assert.ok(sw.includes("'./"+name+"'"))}
 })
 test('secondary study options, reminders, audio settings and profile options are collapsed native controls',()=>{
- assert.match(read('audio-studio.js'),/<details class="as-customise quiet-options"/)
+ assert.match(read('audio-studio.js'),/<details class="as-option /)
  assert.match(read('practice-studio.js'),/<details class="ps-side-options quiet-options"/)
  assert.match(read('reminders.js'),/<details class="study-reminder-fold"/)
  assert.match(read('profile.js'),/<details class="profile-hub-card profile-option"/)

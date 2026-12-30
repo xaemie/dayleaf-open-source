@@ -15,7 +15,7 @@ test('raised wordmark, transparent header, accessible decorative hero leaf and o
 })
 test('provider scripts are cached, Vosk worker is separate from document CSP, external jobs never cached',()=>{
  const sw=read('sw.js'),index=read('index.html')
- for(const file of ['calendar-live.js','reminders.js','device-sync.js','notebook-jobs.js'])assert.ok(index.includes('src="'+file+'?v=0.8.3"')&&sw.includes("'./"+file+"'"))
+ for(const file of ['calendar-live.js','reminders.js','device-sync.js','notebook-jobs.js'])assert.ok(index.includes('src="'+file+'?v=0.9.8"')&&sw.includes("'./"+file+"'"))
  assert.match(index,/connect-src 'self' blob: https:\/\/accounts\.google\.com\/gsi\//)
  assert.doesNotMatch(index,/'unsafe-eval'/)
  assert.match(sw,/notificationclick/)

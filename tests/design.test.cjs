@@ -92,7 +92,7 @@ test('each learner receives a different home setup, hero picture and useful firs
   for(let i=0;i<4;i++){
     const state=Shelf.empty();state.profile={type:i,answers:[i,i,i]}
     const html=todayView(state), [id,pathClass,title,action]=expected[i]
-    assert.ok(html.includes(id+'-raised.webp'),id)
+    assert.ok(html.includes(({explorer:'artwork/explorer-gallery.webp',planner:'artwork/planner-gallery.webp',maker:'maker-raised.webp',storyteller:'artwork/storyteller-gallery.webp'})[id]),id)
     assert.ok(html.includes(pathClass),id);assert.ok(html.includes(title),id);assert.ok(html.includes(action),id)
     assert.ok(html.includes('How am I doing?'),id)
     assert.ok(html.indexOf('returning-hero')<html.indexOf('Study sessions'))
@@ -103,7 +103,7 @@ test('each learner receives a different home setup, hero picture and useful firs
   assert.match(todayView(original),/maker-path/)
 })
 
-test('Returning learners see one real lesson first then distinct time-of-day pictures and quiet tools',()=>{
+test('Returning learners see one real lesson first then actual lesson times and quiet tools',()=>{
   const state=Shelf.empty()
   state.profile={type:3,answers:[3,3,3]}
   for(let i=0;i<3;i++)state.sessions.push({...Dayleaf.sampleSession(i,day),demo:false,id:'lesson'+i})
@@ -111,13 +111,13 @@ test('Returning learners see one real lesson first then distinct time-of-day pic
   assert.match(html,/Up next today/)
   assert.match(html,/data-act="session"[^>]*data-id="lesson0"/)
   assert.equal((html.match(/data-act="session"[^>]*data-id="lesson0"/g)||[]).length,1)
-  assert.match(html,/data-scene="afternoon"/)
-  assert.match(html,/data-scene="evening"/)
+  assert.match(html,/1:00 PM/)
+  assert.match(html,/7:00 PM/)
   assert.equal((html.match(/data-act="weekPlan"/g)||[]).length,0)
   assert.ok(html.indexOf('returning-hero')<html.indexOf('Study sessions'))
   state.done.push('lesson0/'+day)
   html=todayView(state)
-  assert.match(html,/data-scene="morning"/)
+  assert.match(html,/7:00 AM/)
   assert.match(html,/Finished/)
 })
 test('Saved audio uses its actual runtime and continuation rather than pretending to be ready',()=>{

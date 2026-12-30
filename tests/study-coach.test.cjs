@@ -52,7 +52,7 @@ test('actual practice summary can replay just the previous missed sample questio
  actions.psReveal();await actions.psSelf({dataset:{correct:'true'}});actions.psNext()
  response.value='0';await actions.psCheck();actions.psNext()
  response.value='Tell the buyer I will check at noon.';await actions.psCheck();await actions.psSelf({dataset:{correct:'true'}});actions.psNext()
- assert.match(main.innerHTML,/Try the tricky ones/);assert.match(main.innerHTML,/Practice complete|Look at you go/)
+ assert.match(main.innerHTML,/Try the tricky ones/);assert.match(main.innerHTML,/Practice results/)
  actions.psRetryMissed();assert.match(main.innerHTML,/Question 1 of 1/);assert.match(main.innerHTML,/At 11 a.m., a new buyer/)
  assert.equal(JSON.stringify(data),before)
 })
