@@ -1,0 +1,201 @@
+/*
+ Day Leaf gallery 17–27, 79–80. Source-driven lesson room, listening
+ studio, manual NotebookLM and immediate study. No mockup pixels or
+ sample book data. Every row is a real existing control.
+*/
+:root {
+  --gallery-lesson-gap:clamp(16px,2.9vw,35px);
+  --gallery-lesson-gutter:clamp(18px,4vw,54px);
+}
+html dialog:is(:has(.gallery-lesson-room),:has(.lesson-kit-dialog),:has(.gallery-lesson-history),:has(.tactile-plan-immediate),.audio-studio-dialog,.saved-audio-dialog) {
+  width:min(1080px,96vw);max-width:96vw;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--theme-paper,#071611) 90%,var(--theme-panel,#193b2b)),var(--theme-paper,#071611) 65%)!important;
+  box-shadow:0 16px 95px #0004!important;
+  border:1px solid color-mix(in srgb,var(--theme-a,#c2efb0) 12%,transparent)!important;
+  border-radius:24px;
+}
+html dialog:is(:has(.gallery-lesson-room),:has(.lesson-kit-dialog),:has(.gallery-lesson-history),:has(.tactile-plan-immediate),.audio-studio-dialog,.saved-audio-dialog) .dialog-head {
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:var(--gallery-lesson-gutter) var(--gallery-lesson-gutter) 15px;
+}
+html dialog:is(:has(.gallery-lesson-room),:has(.lesson-kit-dialog),:has(.gallery-lesson-history),:has(.tactile-plan-immediate),.audio-studio-dialog,.saved-audio-dialog) .dialog-head h2 {
+  font-size:clamp(1.9rem,3.35vw,3.1rem);letter-spacing:-.028em;line-height:1.04;max-width:28ch;overflow-wrap:anywhere;
+}
+html dialog:is(:has(.gallery-lesson-room),:has(.lesson-kit-dialog),:has(.gallery-lesson-history),:has(.tactile-plan-immediate),.audio-studio-dialog,.saved-audio-dialog) #form {
+  padding:4px var(--gallery-lesson-gutter) var(--gallery-lesson-gutter);
+}
+html dialog:is(:has(.gallery-lesson-room),:has(.lesson-kit-dialog),:has(.gallery-lesson-history),.audio-studio-dialog,.saved-audio-dialog) :is(.session-kicker,.as-eyebrow,.as-privacy) {
+  color:var(--theme-a,var(--green,#c1f38e));font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.45;
+}
+html dialog :is(.gallery-lesson-room,.gallery-lesson-history,.lesson-kit-dialog,.as-shell,.saved-listener) :where(h3,h4,p,summary) {overflow-wrap:anywhere}
+html dialog :is(.gallery-lesson-room,.gallery-lesson-history,.lesson-kit-dialog,.as-shell,.saved-listener) :where(p) {line-height:1.55}
+html dialog :is(.gallery-lesson-room,.gallery-lesson-history,.lesson-kit-dialog,.as-shell,.saved-listener) :where(.btn,.choice,summary) {max-width:100%;min-inline-size:0}
+html dialog :is(.gallery-lesson-room,.gallery-lesson-history,.lesson-kit-dialog,.as-shell,.saved-listener) :where(.btn,summary) {min-height:44px;white-space:normal}
+html dialog .gallery-lesson-room {
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--gallery-lesson-gap);
+  align-items:start;align-content:start;
+}
+html dialog .gallery-lesson-room>.session-summary,
+html dialog .gallery-lesson-room>.notice,
+html dialog .gallery-lesson-room>.session-other-output,
+html dialog .gallery-lesson-room>.actions {grid-column:1/-1}
+html dialog .gallery-lesson-room>.gallery-lesson-intro {grid-column:1;grid-row:2/span 2}
+html dialog .gallery-lesson-room>.session-route-card {grid-column:2;grid-row:auto}
+html dialog .gallery-lesson-room>.session-room-ready {grid-column:2;grid-row:auto}
+html dialog .gallery-lesson-room>.session-study-kit {grid-column:2}
+html dialog .gallery-lesson-room>.session-next {grid-column:2}
+html dialog .gallery-lesson-room>.session-disclosure:not(.session-other-output){grid-column:2}
+html dialog .gallery-lesson-room>.gallery-lesson-intro,
+html dialog .gallery-lesson-room>.session-room-ready,
+html dialog .gallery-lesson-room>.session-route-card,
+html dialog .gallery-lesson-room>.session-study-kit,
+html dialog .gallery-lesson-room>.session-next,
+html dialog .lesson-kit-dialog :is(.lesson-kit-point,.lesson-scenes li) {
+  padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-width:0;border-radius:0;
+}
+html dialog .gallery-lesson-room>.gallery-lesson-intro{align-self:start;max-width:38ch}
+.gallery-lesson-intro h3 {font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.14!important;margin-block:12px!important}
+.gallery-lesson-source{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--ink,#f8faf8)}
+.gallery-lesson-source img{width:clamp(90px,14vw,154px);height:auto;aspect-ratio:1;object-fit:contain;background:none;border:0;box-shadow:none;flex:none}
+.gallery-lesson-source>div{display:grid;gap:5px;min-width:0}
+.gallery-lesson-source strong,.gallery-lesson-source small{overflow-wrap:anywhere}
+.gallery-lesson-source small{color:var(--muted,#c1cec4)}
+html dialog .gallery-lesson-room .session-route-card>.segmented {gap:6px;flex-wrap:wrap}
+html dialog .gallery-lesson-room .session-route-card .session-local {display:grid;gap:14px;background:none;border:0;box-shadow:none;padding:16px 0;margin:0}
+html dialog .gallery-lesson-room .session-room-ready .primary,
+html dialog .gallery-lesson-room .session-local .primary,
+html dialog .gallery-lesson-history .primary{width:100%;border-radius:999px}
+html dialog .gallery-lesson-room .session-study-kit .study-kit-actions {display:flex;gap:7px;flex-wrap:wrap}
+html dialog .gallery-lesson-room .session-study-kit .study-kit-actions>*{flex:1 1 auto}
+html dialog :is(.gallery-lesson-room,.gallery-lesson-history,.lesson-kit-dialog) .session-disclosure {
+  background:none!important;border:0!important;box-shadow:none!important;padding:0 0 8px;
+}
+html dialog :is(.gallery-lesson-room,.gallery-lesson-history,.lesson-kit-dialog) .session-disclosure>summary {
+  font-size:.96rem;font-weight:700;color:var(--ink,#f5f7f4);padding:10px 0;line-height:1.35;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+html dialog :is(.gallery-lesson-room,.gallery-lesson-history,.lesson-kit-dialog) .session-disclosure>summary small{
+  font-weight:400;color:var(--muted,#c3cec5);font-size:.82rem;line-height:1.4
+}
+html dialog .gallery-lesson-room .manual-route{margin-top:8px}
+html dialog .gallery-lesson-room .gallery-manual-step {padding-left:8px}
+html dialog .gallery-lesson-room .gallery-manual-step .prompt-label textarea {width:100%;min-height:185px;max-height:360px;resize:vertical;margin-top:10px}
+html dialog .gallery-lesson-room .gallery-prompt-action {padding-block:10px;gap:8px;flex-wrap:wrap}
+html dialog .gallery-lesson-history {display:grid;gap:18px;align-content:start}
+html dialog .gallery-history-saved {display:grid;gap:10px;min-width:0}
+html dialog .gallery-history-entry {padding:4px 0;min-width:0}
+html dialog .gallery-lesson-history .guide {background:none;box-shadow:none;border:0;padding:10px 0}
+html dialog .lesson-kit-dialog .session-room-intro {padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html dialog .lesson-kit-dialog .lesson-kit-point .reading {padding:0;background:none;border:0;white-space:pre-wrap}
+html dialog .lesson-kit-dialog .lesson-kit-point {padding-block:12px!important}
+html dialog .lesson-kit-dialog .lesson-scenes {padding-left:0!important}
+
+/* Create audio: put three cutouts on the same unbroken canvas. Keep actual
+   duration, size and download readiness below them and preserve the selector. */
+html dialog.audio-studio-dialog .as-shell{gap:var(--gallery-lesson-gap)}
+html dialog.audio-studio-dialog .gallery-audio-intro {
+  min-height:0;padding:0;background:none!important;box-shadow:none!important;border:0!important;
+  grid-template-columns:minmax(0,1fr);gap:10px;
+}
+html dialog.audio-studio-dialog .gallery-audio-intro .as-hero-copy h3 {font-size:clamp(1.18rem,2.4vw,1.7rem);line-height:1.2;letter-spacing:0}
+html dialog.audio-studio-dialog .gallery-audio-intro .as-hero-copy>p:not(.as-eyebrow){max-width:62ch;margin-block:7px}
+html dialog.audio-studio-dialog .as-workspace {display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+html dialog.audio-studio-dialog .as-format-panel {padding:0!important;background:none!important;box-shadow:none!important;border:0!important}
+html dialog.audio-studio-dialog .as-section-heading {padding:0}
+html dialog.audio-studio-dialog .as-mode-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.2vw,24px);margin-top:10px}
+html dialog.audio-studio-dialog .as-mode-grid .as-mode.btn {
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;
+  width:100%;min-width:0;min-height:44px;text-align:center;padding:8px 4px 14px!important;
+  background:transparent!important;box-shadow:none!important;border:0!important;border-radius:14px!important;color:var(--ink,#f8faf8)!important;overflow:visible;
+}
+html dialog.audio-studio-dialog .as-mode-grid .as-mode.btn::before,
+html dialog.audio-studio-dialog .as-mode-grid .as-mode.btn::after{display:none!important}
+html dialog.audio-studio-dialog .as-mode-grid .as-mode .as-mode-icon{
+  width:min(130px,100%);height:clamp(82px,16vw,136px);background:none!important;box-shadow:none!important;filter:none!important;isolation:auto;
+}
+html dialog.audio-studio-dialog .as-mode-grid .as-mode .as-mode-art {
+  object-fit:contain;width:100%;height:100%;background:none!important;border:0!important;box-shadow:none!important;
+}
+html dialog.audio-studio-dialog .as-mode-grid .as-mode .as-mode-content strong {display:block;color:var(--ink,#f8faf8)!important;font-size:1.05rem;line-height:1.22}
+html dialog.audio-studio-dialog .as-mode-grid .as-mode .as-mode-content small {color:var(--muted,#c4d2c8)!important;font-size:.8rem;line-height:1.3}
+html dialog.audio-studio-dialog .as-mode-grid .as-mode.selected .as-mode-content strong{color:var(--theme-a,#c7efad)!important}
+html dialog.audio-studio-dialog .as-mode-grid .as-mode .as-mode-check{margin:4px auto 0;width:20px;height:20px;border:1px solid transparent!important}
+html dialog.audio-studio-dialog .as-mode-grid .as-mode.selected .as-mode-check {color:var(--theme-a,#c7efad)!important;border:1px solid currentColor!important}
+html dialog.audio-studio-dialog .as-create{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:grid;gap:12px}
+html dialog.audio-studio-dialog .as-time{padding:2px 0;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+html dialog.audio-studio-dialog .as-time strong{font-size:clamp(1.6rem,3vw,2.7rem)}
+html dialog.audio-studio-dialog .as-create-actions .primary {width:100%;border-radius:999px}
+html dialog.audio-studio-dialog .as-customise {padding:0;background:none!important;border:0!important;box-shadow:none!important}
+html dialog.audio-studio-dialog .as-option {border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html dialog.audio-studio-dialog .as-options .as-option>summary {background:none!important;border:0!important;box-shadow:none!important;min-height:54px;padding:8px 0}
+html dialog.audio-studio-dialog .as-option-icon{display:grid;place-items:center;width:35px;height:35px;flex:none;border:0!important;background:color-mix(in srgb,var(--theme-panel,#1a3b28) 75%,transparent)!important;border-radius:50%;color:var(--theme-a,#c7efad)!important;box-shadow:none!important}
+html dialog.audio-studio-dialog .as-option-body{padding:12px 0;background:none!important;border:0!important;box-shadow:none!important}
+html dialog.audio-studio-dialog .as-option-body textarea {min-height:180px;max-height:65vh;resize:vertical}
+html dialog.audio-studio-dialog .as-player-card,html dialog.saved-audio-dialog .saved-listener-player {background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html dialog.audio-studio-result .gallery-audio-intro {grid-template-columns:minmax(0,1fr) minmax(90px,180px);align-items:center}
+html dialog.audio-studio-result .gallery-audio-intro .as-art {height:160px}
+html dialog.audio-studio-dialog .as-keep {background:none;border:0;box-shadow:none;padding:0}
+html dialog.saved-audio-dialog .saved-listener-heading {background:none!important;border:0!important;box-shadow:none!important;padding:0}
+html dialog.saved-audio-dialog .saved-listener-art {background:none!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 6px 8px #0003)}
+html dialog :is(.saved-listener,.as-shell) .as-play{width:68px;height:68px;min-width:68px;min-height:68px}
+html dialog :is(.saved-listener,.as-shell) .as-play svg{width:28px;height:28px}
+html dialog :is(.saved-listener,.as-shell) :is(.audio-chapter,.audio-bookmark-row,.audio-queue-row) {background:none!important;box-shadow:none!important;border:0!important;padding-inline:0!important}
+/* Step 2 of Learn now. Reference selection and all custom duration/format
+   validation remain intact. The study goal controls are optional rows. */
+html dialog:has(.tactile-plan-immediate) .tactile-plan-immediate{display:grid;gap:16px;max-width:690px;margin-inline:auto;min-width:0;padding:0;background:none!important;box-shadow:none!important}
+html dialog:has(.tactile-plan-immediate) .tactile-plan-immediate .quick-duration .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+html dialog:has(.tactile-plan-immediate) .format-picks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html dialog:has(.tactile-plan-immediate) .format-picks .choice{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+html dialog:has(.tactile-plan-immediate) .schedule-form-options{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html dialog:has(.tactile-plan-immediate) .actions {display:flex;gap:8px}
+html dialog:has(.tactile-plan-immediate) .actions .primary {flex:1;border-radius:999px;min-height:44px}
+/* Wider phones remain a one-column page, rather than the original crowded
+   multi-column cards. Every action remains visible and tappable. */
+@media(max-width:720px){
+  html dialog:is(:has(.gallery-lesson-room),:has(.lesson-kit-dialog),:has(.gallery-lesson-history),:has(.tactile-plan-immediate),.audio-studio-dialog,.saved-audio-dialog){
+    width:min(100%,100dvw);max-width:100vw;max-height:100dvh;border-radius:18px 18px 0 0;
+  }
+  html dialog .gallery-lesson-room{display:flex;flex-direction:column;gap:18px}
+  html dialog .gallery-lesson-room>*{width:100%}
+  html dialog .gallery-lesson-room>.session-room-ready{order:2}
+  html dialog .gallery-lesson-room>.session-route-card{order:3}
+  html dialog .gallery-lesson-room>.session-study-kit{order:4}
+  html dialog .gallery-lesson-room>.session-next{order:5}
+  html dialog .gallery-lesson-room>.session-disclosure{order:6}
+  html dialog .gallery-lesson-room>.actions{order:7}
+  html dialog .gallery-lesson-room .gallery-lesson-source{margin:12px 0 0}
+  html dialog .gallery-lesson-room .gallery-lesson-source img{width:70px}
+  html dialog.audio-studio-dialog .as-mode-grid {gap:5px}
+  html dialog.audio-studio-dialog .as-mode-grid .as-mode .as-mode-icon{height:74px}
+  html dialog.audio-studio-dialog .as-mode-grid .as-mode .as-mode-content strong{font-size:1rem}
+  html dialog.audio-studio-dialog .as-mode-grid .as-mode .as-mode-content small{font-size:.72rem}
+  html dialog.audio-studio-dialog .as-studio .as-options{margin:0}
+  html dialog.audio-studio-result .gallery-audio-intro .as-art{height:95px}
+  html dialog.saved-audio-dialog .saved-listener-heading{flex-direction:column-reverse;text-align:center;align-items:center}
+  html dialog.saved-audio-dialog .saved-listener-art{height:120px;max-width:140px;object-fit:contain}
+  html dialog:has(.tactile-plan-immediate) .format-picks {grid-template-columns:1fr}
+  html dialog:has(.tactile-plan-immediate) .tactile-plan-immediate .quick-duration .row .btn{padding-inline:3px;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html dialog:is(:has(.gallery-lesson-room),:has(.lesson-kit-dialog),.audio-studio-dialog,.saved-audio-dialog) *{animation:none!important;transition:none!important}
+}
+/* Keep each learner's genuine cutout as a tiny studio signature. */
+html dialog.audio-studio-dialog:not(.audio-studio-result) .gallery-audio-intro{grid-template-columns:minmax(0,1fr) 64px;align-items:start}
+.gallery-audio-profile-mark{display:grid;place-items:center;align-self:start;width:64px;height:64px}
+.gallery-audio-profile-mark img{width:100%;height:100%;object-fit:contain;background:none;border:0;box-shadow:none}
+.gallery-audio-option-title {font-size:.78rem;line-height:1.4;color:var(--theme-a,#c7efad);letter-spacing:.09em;text-transform:uppercase;margin-block:0 8px}
+@media(min-width:721px){
+  /* Respect the next action order without hardcoding a lesson or its saved status. */
+  html dialog .gallery-lesson-room>.session-summary {order:0}
+  html dialog .gallery-lesson-room>.gallery-lesson-intro {order:1;grid-row:2/span 6}
+  html dialog .gallery-lesson-room>.notice {order:0;grid-column:1/-1}
+  html dialog .gallery-lesson-room:has(>.notice)>.gallery-lesson-intro {grid-row:3/span 6}
+  html dialog .gallery-lesson-room>.session-room-ready {order:2}
+  html dialog .gallery-lesson-room>.session-route-card {order:3}
+  html dialog .gallery-lesson-room>.session-study-kit {order:4}
+  html dialog .gallery-lesson-room>.session-next {order:5}
+  html dialog .gallery-lesson-room>.session-other-output {order:6;grid-column:2}
+  html dialog .gallery-lesson-room>.session-disclosure:not(.session-other-output) {order:7}
+  html dialog .gallery-lesson-room>.actions {order:8}
+}
+/* Each audio tool is a native disclosure; the options list itself must stay visible. */
+html dialog.audio-studio-dialog section.as-customise.quiet-options.gallery-audio-options>.as-options{display:grid;gap:4px}

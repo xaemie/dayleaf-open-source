@@ -1,0 +1,178 @@
+/* Gallery 34–58. Views inherit the selected learning world's real palette.
+   Quiet backgrounds come from the page, not framed pictures. */
+#main :is(.progress-head,.progress-nav,.progress-period,.gallery-progress-overview,.gallery-study-history,.gallery-study-details,.progress-map-intro,.progress-map-intro+.progress-block,.gallery-practice-landing,.ps-workspace,.dl-games){max-width:1120px;margin-inline:auto;min-width:0}
+#main .progress-head{margin-block:10px 8px;align-items:center}
+#main .progress-head h1,#main .dl-game-hero h1{font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.13;letter-spacing:-.045em}
+#main .progress-head .progress-overline,#main .progress-head p{display:none}
+#main .progress-nav{display:flex;gap:clamp(8px,3vw,40px);padding:0 0 13px;margin-block:0 30px;border:0;align-items:center;background:none;box-shadow:none}
+html[data-learning-theme] #main .progress-nav .progress-tab{padding:8px 0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--muted)!important;font-weight:600;min-height:44px;position:relative;white-space:nowrap}
+html[data-learning-theme] #main .progress-nav .progress-tab .icon{display:none}
+html[data-learning-theme] #main .progress-nav .progress-tab.active{color:var(--theme-a,var(--green))!important}
+#main .progress-nav .progress-tab.active::after{content:"";position:absolute;bottom:3px;height:2px;width:100%;left:0;border-radius:3px;background:currentColor}
+#main .progress-period{justify-content:flex-end;margin-top:-12px;margin-bottom:22px}
+#main .progress-period>span{display:none}
+#main .progress-period select{border:none;background:transparent;box-shadow:none;color:var(--theme-a,var(--green));cursor:pointer}
+#main .gallery-progress-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr)!important;align-items:start;gap:clamp(26px,6vw,100px);background:transparent!important;border:0;box-shadow:none!important;padding:6px 0 12px!important;min-height:unset;border-radius:0;overflow:visible}
+#main .gallery-progress-overview h2{font-size:clamp(1.75rem,3.2vw,2.65rem);margin:10px 0 6px;line-height:1.16;letter-spacing:-.04em}
+#main .gallery-progress-overview p{font-size:1rem;margin:0 0 14px;line-height:1.5;color:var(--muted)}
+#main .gallery-progress-chart .progress-chart{margin-top:25px}
+#main .gallery-progress-chart .progress-chart svg{max-height:230px;overflow:visible}
+#main .gallery-progress-chart .progress-bar-track{fill:transparent}
+#main .gallery-progress-next{padding-top:0}
+#main .gallery-progress-next .progress-art{height:clamp(90px,11vw,155px)!important;width:100%;margin:0 0 22px;max-height:none!important;overflow:visible;background:none!important}
+#main .gallery-progress-next .progress-art img{width:auto!important;height:100%!important;max-height:none!important;max-width:100%;object-fit:contain;mask-image:none!important;border:0;border-radius:0;filter:drop-shadow(0 8px 9px #0004);margin:0 auto}
+#main .gallery-progress-next .progress-hero-actions{margin-top:14px}
+#main .gallery-study-history,#main .gallery-study-details{border:0;border-top:1px solid color-mix(in srgb,var(--line) 40%,transparent);background:none;box-shadow:none;border-radius:0;margin-block:18px 0;padding:12px 0}
+#main .gallery-study-history>summary,#main .gallery-study-details>summary{color:var(--theme-a,var(--green));font-weight:700;cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#main .gallery-study-history>summary small{font-weight:400;color:var(--muted)}
+#main .gallery-study-details .progress-evidence-journal,#main .gallery-study-history>.progress-block{border:0;box-shadow:none;background:none;padding:0}
+#main .progress-map-intro{display:block!important;background:none!important;border:0;box-shadow:none!important;padding:0!important;margin:0 0 18px;min-height:0} #main .progress-map-intro .progress-overline,#main .progress-map-intro h2,#main .progress-map-intro .progress-map-counts,#main .progress-map-intro .progress-art{display:none} #main .progress-map-intro p{font-size:.94rem;color:var(--muted);margin:0}
+#main .progress-map-intro+.progress-block{padding:0;background:transparent;border:0;box-shadow:none;margin-top:0}
+#main .progress-map-intro+.progress-block .progress-section-head{margin-bottom:18px}
+#main .progress-map-intro+.progress-block .progress-section-head h2{font-size:1.2rem}
+#main .evidence-branches:not(.review-branches){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,52px)}
+#main .evidence-branches .knowledge-group{padding:0!important;background:none;border:0!important;box-shadow:none;border-radius:0;min-width:0}
+#main .evidence-branches .knowledge-group h3{margin:0 0 13px;font-size:1.15rem}
+#main .evidence-branches details.knowledge-topic{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0 0 8px;padding:0}
+#main .evidence-branches .knowledge-topic summary{min-height:52px;border-left:1px solid var(--line);padding:4px 8px;box-shadow:none}
+#main .evidence-branches .knowledge-topic .knowledge-branch-mark{background:none;box-shadow:none;width:27px;height:27px;border-radius:0}
+
+/* Practice: separate a quiet library of sets from the question itself. */
+#main .gallery-practice-landing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(25px,7vw,105px);align-items:start;padding:2px 0 30px}
+#main .gallery-practice-landing h2{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.2;margin:10px 0 5px;letter-spacing:-.025em}
+#main .gallery-practice-ready p{color:var(--muted);margin:0 0 20px}
+#main .gallery-practice-ready .gallery-practice-cutout{width:clamp(120px,19vw,260px);height:auto;display:block;object-fit:contain;margin:25px auto 0;filter:drop-shadow(0 8px 14px #0004)}
+#main .gallery-practice-sets h2{font-size:1.5rem;margin:0 0 10px}
+#main .gallery-practice-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 0;min-height:58px}
+#main .gallery-practice-row>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--theme-a,var(--green));background:color-mix(in srgb,var(--theme-panel,var(--surface)) 85%,transparent)}
+#main .gallery-practice-row strong,#main .gallery-practice-row small{display:block;overflow-wrap:anywhere}
+#main .gallery-practice-row small{color:var(--muted);font-size:.88rem;margin-top:3px}
+#main .gallery-practice-row>.btn{min-width:44px;min-height:44px}
+#main .gallery-practice-attempts{padding:13px 0;color:var(--ink);border:none;background:none}
+#main .gallery-practice-attempts>summary{min-height:42px;font-weight:700;cursor:pointer}
+#main .gallery-practice-attempts>summary small{display:block;color:var(--muted);font-weight:400}
+#main .gallery-practice-options{max-width:none;margin:8px 0 20px;padding:0;background:none;border:none;box-shadow:none}
+#main .gallery-practice-options>summary{font-size:.9rem;padding:4px 0;min-height:44px;color:var(--theme-a,var(--green))}
+#main .ps-workspace{--paper:var(--surface);--paper-text:var(--ink);--paper-muted:var(--muted);--paper-line:var(--line);--paper-accent:var(--theme-a,var(--green));--paper-tint:color-mix(in srgb,var(--theme-panel,var(--surface)) 75%,transparent)}
+#main .ps-workspace .ps-heading h2{font-size:1.35rem}
+#main .ps-workspace .ps-heading p{display:none}
+#main .ps-workspace .ps-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:clamp(20px,5vw,78px)}
+#main .ps-workspace .ps-deck::before,#main .ps-workspace .ps-deck::after{display:none!important}
+html[data-learning-theme] #main .ps-workspace .ps-sheet{color:var(--ink);background:transparent!important;border:0!important;box-shadow:none!important;min-height:0;padding:0!important;overflow:visible}
+html[data-learning-theme] #main .ps-sheet :is(h2,h3,p,strong,label){color:var(--ink)!important}
+#main .ps-sheet .ps-question h2{font-size:clamp(1.65rem,3.4vw,2.5rem);line-height:1.23}
+#main .ps-sheet .ps-label{color:var(--theme-a,var(--green));padding:0;background:none;letter-spacing:.08em;text-transform:uppercase}
+#main .ps-sheet .ps-position,#main .ps-sheet .ps-question p{color:var(--muted)!important}
+#main .ps-sheet .ps-steps span{height:4px}
+#main .ps-sheet .ps-option-letter{width:25px;height:25px;border:1px solid var(--line);border-radius:50%;background:none}
+html[data-learning-theme] #main .ps-sheet .ps-option{min-height:54px;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--ink)!important;background:color-mix(in srgb,var(--theme-panel,var(--surface)) 70%,transparent)!important;border-radius:12px;padding:10px 13px;grid-template-columns:25px minmax(0,1fr) 20px}
+html[data-learning-theme] #main .ps-sheet .ps-option.selected{outline:2px solid var(--theme-a,var(--green));background:color-mix(in srgb,var(--theme-a,var(--green)) 14%,var(--surface))!important;outline-offset:1px}
+html[data-learning-theme] #main .ps-sheet textarea{color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+html[data-learning-theme] #main .ps-workspace .ps-sheet .primary{background:linear-gradient(150deg,color-mix(in srgb,var(--theme-a,var(--green)) 65%,white),var(--theme-a,var(--green)))!important;color:var(--theme-ink,#102614)!important;text-shadow:none!important;box-shadow:none!important;border:0!important;min-height:44px}
+#main .ps-sheet .ps-result{background:none!important;border:0!important;box-shadow:none!important;padding:10px 0;margin-top:14px}
+#main .ps-sheet .ps-reference{background:none!important;border:0;box-shadow:none}
+#main .ps-sheet .ps-reference blockquote{background:none;color:var(--ink);border-color:var(--theme-a,var(--green))}
+#main .ps-sheet .ps-summary-mark{background:var(--theme-panel);color:var(--theme-a,var(--green));box-shadow:none}
+#main .ps-sheet.ps-summary{text-align:left}
+#main .ps-sheet.ps-summary .ps-summary-mark{margin:16px 0}
+#main .ps-sheet .ps-summary-items>div{border-bottom:1px solid var(--line)}
+#main .ps-side .ps-art{min-height:0;margin-bottom:12px}
+#main .ps-side .ps-art img{max-height:135px;object-fit:contain}
+#main .ps-side .ps-lesson-info{background:none!important;box-shadow:none!important;border:0;padding:0}
+#main .ps-side .ps-side-stats{background:none!important;box-shadow:none!important;padding:12px 0}
+#main .ps-workspace .ps-empty figure img{object-fit:contain}
+
+/* Games: raised little emblems on the continuous canvas, not boxes everywhere. */
+#main .dl-games{margin-block:10px 45px}
+#main .dl-games .dl-game-hero{min-height:0;align-items:start;margin:0 0 20px}
+#main .dl-games .dl-game-hero .progress-overline,#main .dl-games .dl-game-hero p:empty{display:none}
+#main .dl-games .dl-game-mini{color:var(--muted);font-size:.9rem}
+#main .dl-games .dl-game-settings{max-width:480px}
+#main .dl-games .dl-game-settings select{background:transparent;box-shadow:none;min-height:44px}
+#main .dl-games .dl-game-filter{margin:12px 0 20px;gap:15px}
+html[data-learning-theme] #main .dl-games .dl-game-filter .btn{background:none!important;box-shadow:none!important;border:0!important;color:var(--theme-a,var(--green))!important;padding-inline:0}
+html[data-learning-theme] #main .dl-games .dl-game-filter .btn[aria-pressed="false"]{color:var(--muted)!important}
+#main .dl-games .dl-game-feature-title{font-size:1.45rem;margin:0 0 18px}
+#main .dl-games .dl-game-featured-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+html[data-learning-theme] #main .dl-games .dl-game-featured-grid .dl-game-card{background:none!important;box-shadow:none!important;border:0!important;grid-template-columns:minmax(0,1fr);grid-template-rows:88px auto auto;gap:8px;text-align:left;min-height:0;padding:0!important;align-items:start}
+#main .dl-games .dl-game-featured-grid .dl-game-object{width:80px;height:80px}
+#main .dl-games .dl-game-featured-grid .dl-game-card h3{font-size:1.12rem}
+#main .dl-games .dl-game-featured-grid .dl-game-card small{font-size:.82rem}
+#main .dl-games .dl-game-featured-grid .dl-game-card small:empty{display:none}
+html[data-learning-theme] #main .dl-games .dl-game-featured-grid .dl-game-card>.btn{grid-column:1/-1;justify-self:start;min-width:76px;min-height:44px;width:auto;padding-inline:0;background:none!important;box-shadow:none!important;border:0!important;color:var(--theme-a,var(--green))!important}
+#main .dl-games .dl-game-more{margin:22px 0;padding:10px 0;background:none!important;border:0;box-shadow:none;border-top:1px solid var(--line);border-radius:0}
+#main .dl-games .dl-game-more>summary{min-height:44px;color:var(--theme-a,var(--green))}
+#main .dl-games .dl-game-shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
+html[data-learning-theme] #main .dl-games .dl-game-shelf-grid .dl-game-card{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;gap:6px;min-height:0;border:0!important;box-shadow:none!important;background:none!important;padding:0!important;align-items:start}
+#main .dl-game-shelf-grid .dl-game-card>.btn{grid-column:2;min-height:44px;justify-self:start;width:auto!important}
+#main .dl-game-shelf-grid .dl-game-card>.btn:not(:disabled){color:var(--theme-a,var(--green));background:none;box-shadow:none;border:0;padding-inline:0}
+#main .dl-game-shelf-grid .dl-game-card>.btn:disabled{opacity:.65;min-height:44px}
+#main .gallery-sample-game{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:24px;padding:15px 0;border-top:1px solid var(--line)}
+#main .gallery-sample-game strong,#main .gallery-sample-game small{display:block;margin:3px 0}
+#main .gallery-sample-game small{color:var(--muted)}
+#main .dl-games .dl-game-back{margin:0 0 18px;padding:0}
+html[data-learning-theme] #main .dl-games .dl-game-board,html[data-learning-theme] #main .dl-games .dl-game-result{max-width:none;padding:0;border:0!important;background:none!important;box-shadow:none!important;overflow:visible}
+#main .dl-games .dl-game-board{display:grid;grid-template-columns:minmax(190px,.75fr) minmax(0,1.4fr);align-items:start;gap:clamp(26px,6vw,95px)}
+#main .dl-games .dl-game-top{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:30px;min-width:0}
+#main .dl-games .dl-game-top .dl-game-heading{font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.14;letter-spacing:-.035em;overflow-wrap:anywhere}
+#main .dl-games .dl-game-top .dl-game-icon{width:clamp(95px,12vw,180px);height:clamp(95px,12vw,180px);border-radius:25%;transform:rotate(-7deg);border:1px solid color-mix(in srgb,var(--theme-a,var(--green)) 35%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--theme-a,var(--green)) 45%,var(--theme-panel,var(--surface))),var(--theme-panel,var(--surface)));box-shadow:inset 0 1px 2px #ffffff4f,inset 0 -3px 4px #0004,0 14px 23px #0003}
+#main .dl-games .dl-game-top .dl-game-icon svg{width:45%;height:45%}
+#main .gallery-game-context{color:var(--muted);font-size:.85rem}
+#main .gallery-game-play{min-width:0}
+#main .gallery-game-play .dl-game-meter{margin:0 0 22px;display:flex;flex-direction:column-reverse;align-items:stretch}
+#main .gallery-game-play .dl-game-meter progress{width:100%;height:5px;min-height:5px;border-radius:8px}
+#main .gallery-game-play .dl-game-meter span{color:var(--theme-a,var(--green));font-weight:650;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+#main .dl-games .dl-game-board .dl-game-prompt{font-size:clamp(1.45rem,2.7vw,2rem);line-height:1.25;margin:18px 0 22px}
+html[data-learning-theme] #main .dl-games .dl-game-board :is(.dl-game-option,.dl-memory-card){background:color-mix(in srgb,var(--theme-panel,var(--surface)) 70%,transparent)!important;box-shadow:none!important;min-height:55px;border:1px solid var(--line);border-radius:12px}
+html[data-learning-theme] #main .dl-games .dl-game-board .dl-memory-card.revealed{background:#fff5d9!important;color:#18231b!important;border-color:#fff5d9!important}
+#main .dl-games .dl-game-choice{min-height:44px}
+#main .dl-games .dl-game-board .dl-game-notes,#main .dl-games .dl-game-board .dl-game-source{background:none!important;border:0;box-shadow:none;padding:8px 0;color:var(--muted)}
+#main .dl-games .dl-game-board .dl-game-feedback{padding:8px 0;border:none;background:none;box-shadow:none}
+#main .dl-games .dl-game-board .dl-game-feedback h3{font-size:1.5rem}
+#main .dl-games .dl-game-board .dl-game-options{grid-template-columns:1fr}
+#main .dl-games .dl-game-board .dl-memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#main .gallery-game-play .btn.primary{min-height:44px;width:100%;margin-top:10px}
+#main .gallery-game-play .dl-game-actions .btn{flex:1}
+#main .dl-games .dl-game-result{max-width:730px;margin-inline:auto;text-align:left}
+#main .dl-games .dl-game-result .dl-game-reward{margin-inline:0!important}
+#main .dl-games .dl-game-result .dl-game-score{justify-content:flex-start}
+#main .dl-games .dl-game-result .dl-game-actions{justify-content:flex-start}
+#main .dl-games .dl-game-result .dl-game-score div{background:none}
+#main .dl-games .dl-game-result .dl-game-review-notes{background:none;border-top:1px solid var(--line);padding:10px 0}
+@media(max-width:700px){
+ #main .progress-nav{justify-content:space-between;gap:7px;margin-bottom:20px}
+ #main .progress-nav .progress-tab{font-size:.86rem}
+ #main .progress-period{margin-top:-6px}
+ #main .gallery-progress-overview,#main .gallery-practice-landing,#main .ps-workspace .ps-layout,#main .dl-games .dl-game-board{grid-template-columns:minmax(0,1fr)!important;gap:26px}
+ #main .gallery-progress-next .progress-art{display:none}
+ #main .gallery-progress-next .progress-hero-actions>.btn,#main .gallery-practice-ready>.btn{width:100%;min-height:44px}
+ #main .gallery-practice-ready .gallery-practice-cutout{display:none}
+ #main .evidence-branches:not(.review-branches){grid-template-columns:1fr;gap:22px}
+ #main .gallery-practice-row{grid-template-columns:36px minmax(0,1fr) auto}
+ #main .ps-workspace .ps-heading{display:flex;align-items:center;flex-direction:row}
+ #main .ps-side .ps-art{display:none}
+ #main .ps-sheet .ps-controls>.btn.primary{width:100%;min-height:44px}
+ #main .dl-games .dl-game-featured-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ html[data-learning-theme] #main .dl-games .dl-game-featured-grid .dl-game-card{grid-template-columns:62px minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;gap:8px}
+ #main .dl-games .dl-game-featured-grid .dl-game-object{width:60px;height:62px}
+ html[data-learning-theme] #main .dl-games .dl-game-featured-grid .dl-game-card>.btn{grid-column:3;align-self:center;min-width:44px;white-space:normal}
+ #main .dl-games .dl-game-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 13px}
+ html[data-learning-theme] #main .dl-games .dl-game-shelf-grid .dl-game-card{grid-template-columns:35px minmax(0,1fr);gap:3px 7px}
+ #main .dl-games .dl-game-shelf-grid .dl-game-object{width:34px;height:40px}
+ #main .dl-games .dl-game-shelf-grid .dl-game-card h3{font-size:.95rem}
+ #main .dl-games .dl-game-shelf-grid .dl-game-card p,#main .dl-games .dl-game-shelf-grid .dl-game-card small{font-size:.76rem}
+ #main .dl-games .dl-game-board .dl-game-top{gap:8px;flex-direction:row;align-items:center;justify-content:space-between}
+ #main .dl-games .dl-game-top .dl-game-icon{width:62px;height:62px;min-width:62px}
+ #main .dl-games .dl-game-board .dl-game-top .dl-game-heading{font-size:1.85rem}
+ #main .dl-games .dl-game-top p{font-size:.88rem}
+ #main .dl-games .dl-game-board .dl-game-prompt{font-size:1.55rem;line-height:1.35}
+ #main .dl-games .dl-game-board .dl-memory-card{min-height:85px;font-size:.8rem;line-height:1.25}
+ #main .dl-games .dl-game-board .dl-game-pairs{gap:9px}
+ #main .dl-game-result .dl-game-score div{min-width:0;flex:1}
+}
+@media(max-width:370px){
+ #main .dl-games .dl-game-board .dl-memory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main .dl-games .dl-game-shelf-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){#main :is(.dl-games,.ps-workspace,.gallery-progress-overview) *,#main :is(.dl-games,.ps-workspace,.gallery-progress-overview) *::before{animation:none!important;transition:none!important}}
+@media(forced-colors:active){#main :is(.ps-option,.dl-game-option,.dl-memory-card,.progress-tab.active){border:1px solid ButtonText!important;forced-color-adjust:auto}#main :is(.ps-option.selected,.dl-game-option.selected){outline:2px solid Highlight!important}}

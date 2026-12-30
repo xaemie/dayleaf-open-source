@@ -11,7 +11,8 @@ const bytes=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB'
 const options=(values,value)=>values.map(v=>`<option${v===value?' selected':''}>${esc(v)}</option>`).join('')
 const button=(action,text,icon='',cls='outline',attrs='')=>{
   const leaves=cls==='open'||(cls==='primary'&&['new','profile','add','reviewLog','weekPlan'].includes(action))
-  return `<button type="button" data-act="${action}" class="btn ${cls}${leaves?' leaf-button':''}" ${attrs}>${icon?I(icon,18):''}${text}${leaves?Art.sprig():''}</button>`
+  const title=cls.split(' ').includes('navlink')?`<span class="nav-letter">${text}</span>`:text
+  return `<button type="button" data-act="${action}" class="btn ${cls}${leaves?' leaf-button':''}" ${attrs}>${icon?I(icon,18):''}${title}${leaves?Art.sprig():''}</button>`
 }
 const smallBtn=(act,name,icon,attrs='')=>button(act,'',icon,'iconbtn',`aria-label="${esc(name)}" title="${esc(name)}" ${attrs}`)
 const submit=(title,icon='')=>`<button class="btn primary" type="submit">${icon?I(icon,18):''}${title}</button>`
@@ -155,6 +156,24 @@ function syncMainNavigation(){
   }
   document.title=(current==='playLearn'?'Play & Learn':cap(tab))+' · Dayleaf'
 }
+// Each verified asset set contains the exact six sculpted words.
+const raisedNavWorlds=new Set(['emerald-glass', 'light-prism', 'obsidian-observatory', 'jade-dominoes', 'magnetic-desk', 'secret-drawer', 'ink-garden', 'leaf-leather', 'paper-theatre', 'living-book', 'silk-current', 'emerald-stitch', 'pearl-garden', 'botanical-porcelain', 'pressed-nature'])
+const raisedNavWidths={today:66,library:72,schedule:91,progress:91,playLearn:116,learnNow:101}
+function installRaisedNav(){
+  const world=document.documentElement.dataset.designWorld
+  if(!raisedNavWorlds.has(world))return
+  for(const item of document.querySelectorAll('#bar nav[aria-label="Main"] > .btn.navlink[data-act]')){
+    const key=item.dataset.act,width=raisedNavWidths[key]
+    if(!width)continue
+    const art=document.createElement('img')
+    art.className='nav-art';art.alt='';art.setAttribute('aria-hidden','true');art.draggable=false
+    art.decoding='async';art.style.setProperty('--nav-art-width',width+'px')
+    art.addEventListener('load',()=>{if(art.naturalWidth>0&&art.naturalHeight>0)item.classList.add('nav-art-ready')},{once:true})
+    art.addEventListener('error',()=>{item.classList.remove('nav-art-ready');art.remove()},{once:true})
+    item.append(art)
+    art.src='artwork/nav/'+key+'.webp'
+  }
+}
 function render(){
   if((tab!=='library'||!data.profile)&&typeof DayleafCovers!=='undefined')DayleafCovers.clear()
   if((!['library','today'].includes(tab)||!data.profile)&&typeof DayleafBookMetadata!=='undefined')DayleafBookMetadata.clear()
@@ -169,10 +188,13 @@ function render(){
     <button class="logo" data-act="today" aria-label="Day Leaf home"><img src="day-leaf-wordmark.webp" width="1086" height="362" alt="Day Leaf" fetchpriority="high"></button>
     <nav aria-label="Main">${[['today','Today','today'],['library','Library','library'],['schedule','Schedule','schedule'],['progress','Progress','progress'],...(typeof DayleafGames!=='undefined'?[['playLearn','Play & Learn','sparkle']]:[])].map(([key,label,ico])=>button(key,label,ico,'navlink',mainNavigationKey()===key?'aria-current="page"':'')).join('')}${button('learnNow','Learn now','sparkle','navlink learn-now','aria-haspopup="dialog"')}</nav>
     <div class="tools">${!navigator.onLine?'<span class="offline-chip">Offline</span>':''}
-      ${layoutMenu(p?.name?.split(' ')[0]||'My account',button('quickFind','Find anything','search','text')+button('profile','My study style','person','text')+button('device','Settings and offline access','lock','text')+button('help','Help and backups','help','text'),'account-menu')}
+      ${button('learnNow','Learn now','sparkle','text gallery-mobile-learn','aria-haspopup="dialog"')}
+      ${smallBtn('quickFind','Find anything','search')}
+      ${typeof actions.profile==='function'?button('profile',esc(p.name?.trim()?.charAt(0).toUpperCase()||'M'),'','gallery-account','aria-label="My account"'):layoutMenu(p?.name?.trim()?.charAt(0).toUpperCase()||'M',button('profile','My study style','person','text')+button('device','Settings and offline access','lock','text')+button('installApp','Install Dayleaf','download','text')+button('help','Help and backups','help','text'),'account-menu gallery-account-menu')}
 
     </div>
   </div>`
+  installRaisedNav()
   main.dataset.view=tab
   main.dataset.studyStyle=DayleafThemes.resolve({type:p.type}).id
   if(tab==='today')overview()
@@ -205,11 +227,20 @@ function bookDisplayTitle(m){return canHaveBookCover(m)&&typeof DayleafBookMetad
 function bookDisplayAuthor(m){return canHaveBookCover(m)?(typeof DayleafBookMetadata!=='undefined'?DayleafBookMetadata.byline(m):(m.author||'Author not listed')):''}
 function bookTitleAttrs(m){return canHaveBookCover(m)?' data-book-meta-title="'+esc(m.id)+'"':''}
 function bookAuthorAttrs(m){return canHaveBookCover(m)?' data-book-meta-author="'+esc(m.id)+'"':''}
+// Generic material type illustrations (not book covers). The real local
+// cover slot and its fallback glyph remain the sole book-cover mechanism.
+function materialTypeArt(m){
+  const fallback=badge(m.kind==='graphic'?'picture':m.kind,m.kind)
+  if(canHaveBookCover(m))return fallback
+  const picture={book:'material-books',note:'material-notes',audio:'material-audio',video:'material-video',link:'material-link'}[m.kind]
+  if(!picture)return fallback
+  return `<span class="badge ${esc(m.kind)} material-art" aria-hidden="true"><img src="artwork/${picture}.webp" alt="" width="320" height="320" decoding="async" loading="lazy" draggable="false"></span>`
+}
 function sourceRow(m,shelf=false) {
   const words=String(m.body||'').trim().split(/\s+/).filter(Boolean).length
   const meta=m.demo?'Example':m.file?bytes(m.bytes):m.link?'Web link':plural(words,'word')
   if(tab==='library'&&libraryPage==='sources'&&typeof libraryMaterialState==='function'){
-    const status=libraryMaterialState(m),icon=badge(m.kind==='graphic'?'picture':m.kind,m.kind)
+    const status=libraryMaterialState(m),icon=materialTypeArt(m)
     const cover=shelf&&canHaveBookCover(m)?`<span class="book-cover-slot library-cover" aria-hidden="true" data-book-cover-id="${esc(m.id)}">${icon}</span>`:icon
     const readBook=shelf&&canHaveBookCover(m)&&typeof readerEligible==='function'&&readerEligible(m)
     return `<button class="source-row library-source-row" data-act="${readBook?'openReader':'source'}" data-id="${esc(m.id)}">
@@ -225,7 +256,8 @@ function sourceRow(m,shelf=false) {
     </button>`
 }
 function emptyState(title,desc,buttons){
-  return `<div class="empty"><h2>${title}</h2>${hint(desc)}<div class="row center">${buttons}</div></div>`
+  const libraryArt=title==='Start your library'?'<img class="library-empty-art" src="artwork/material-books.webp" alt="" aria-hidden="true" width="320" height="320" decoding="async" loading="lazy" draggable="false">':''
+  return `<div class="empty">${libraryArt}<h2>${title}</h2>${hint(desc)}<div class="row center">${buttons}</div></div>`
 }
 // Returning learners see a real next lesson before the rest of the day's tools.
 function returningToday(day,sessions,p,t,learningTheme){
@@ -260,19 +292,26 @@ function returningToday(day,sessions,p,t,learningTheme){
     primary=data.materials.length?button('new','Plan a lesson','plus','primary'):button('add','Add to library','plus','primary')
     secondary=data.materials.length?button('library','Explore my library','library','text'):button('samples','Try a practice day','sparkle','text')
   }
-  const commonTools=secondary+(picked?button('new','Plan a lesson','plus','text'):'')+button('learnerCheckIn','How am I doing?','checkin','text');
-  const hero='<section class="returning-hero" aria-labelledby="returning-lesson-title"><div class="returning-hero-copy"><div class="eyebrow">'+I('today',17)+' '+esc(P.dateLabel(day))+'</div><p class="returning-upnext">'+eyebrow+'</p><h1 id="returning-lesson-title">'+title+'</h1>'+detail+'<div class="row returning-actions">'+primary+layoutMenu('More',commonTools,'hero-menu')+'</div></div>'+'<figure class="returning-hero-art"><img src="'+esc(t.cutout||t.picture||'raised-hero-leaf.webp')+'" alt="" width="960" height="640" fetchpriority="high" decoding="async"></figure></section>'
+  const commonTools=(picked?button('new','Plan a lesson','plus','text'):'')+button('learnerCheckIn','How am I doing?','checkin','text')+button('installApp','Install Dayleaf','download','text');
+  const profileArt={explorer:'artwork/explorer-gallery.webp',planner:'artwork/planner-gallery.webp',maker:'maker-raised.webp',storyteller:'artwork/storyteller-gallery.webp'}[learningTheme.id]||'raised-hero-leaf.webp'
+  const name=p.name?.trim()?.split(/\s+/)[0]
+  const greeting=name?'Hello, '+esc(name):'Make time for learning'
+  const hero='<section class="returning-hero" aria-labelledby="returning-lesson-title"><div class="returning-hero-copy"><div class="eyebrow">'+esc(P.dateLabel(day,{weekday:'long',day:'numeric',month:'long'}))+'</div><p class="gallery-greeting">'+greeting+'</p><p class="returning-upnext">'+eyebrow+'</p><h1 id="returning-lesson-title">'+title+'</h1>'+detail+'<div class="row returning-actions">'+primary+secondary+layoutMenu('More',commonTools,'hero-menu')+'</div></div>'+'<figure class="returning-hero-art gallery-art-'+esc(learningTheme.id)+'">'+(learningTheme.id==='storyteller'?'<img class="gallery-story-books" src="artwork/storyteller-books.webp" alt="" width="320" height="320">':'')+'<img src="'+esc(profileArt)+'" alt="" width="960" height="640" fetchpriority="high" decoding="async"></figure></section>'
   const list=sessions.filter(s=>picked?.day!==day||s.id!==picked.s.id)
   const rows=list.map(s=>{
-    const period=D.period(s.time),ready=outputs.some(o=>o.session===s.id&&o.day===day),finished=done(s,day)
+    const ready=outputs.some(o=>o.session===s.id&&o.day===day),finished=done(s,day)
     const status=finished?'Finished':ready?'Saved lesson':'Planned'
-    return '<article class="returning-day-row"><button type="button" class="returning-row-open" data-act="session" '+attrs(s,day)+' aria-label="Open '+esc(s.title)+'"><span class="returning-scene">'+Art.landscape(period)+'</span><span class="returning-row-copy"><span class="returning-row-time">'+esc(D.timeLabel(s.time))+' · '+s.minutes+' min</span><strong>'+esc(s.title)+'</strong><span class="returning-row-status">'+status+'</span></span>'+I('right',18)+'</button></article>'
+    const m=material(s.sourceIds?.[0]);const art=m?materialTypeArt(m):badge('book','book')
+    return '<article class="returning-day-row"><button type="button" class="returning-row-open" data-act="session" '+attrs(s,day)+' aria-label="Open '+esc(s.title)+'"><span class="returning-scene">'+art+'</span><span class="returning-row-copy"><strong>'+esc(s.title)+'</strong><span class="returning-row-status">'+status+'</span></span><span class="returning-row-time">'+esc(D.timeLabel(s.time))+'<small>'+s.minutes+' min</small></span></button></article>'
   }).join('')
   const weekly=typeof Learner!=='undefined'&&Learner.studyGoalSummary?Learner.studyGoalSummary(data,day):null
   const weeklyLine=weekly?.active&&(weekly.goal.sessionsPerWeek||weekly.goal.minutesPerWeek)?'<small class="daily-weekly-goal"><strong>This week:</strong> '+(weekly.goal.sessionsPerWeek?weekly.completedSessions+' / '+weekly.goal.sessionsPerWeek+' finished lessons':'')+(weekly.goal.sessionsPerWeek&&weekly.goal.minutesPerWeek?' · ':'')+(weekly.goal.minutesPerWeek?weekly.completedPlannedMinutes+' / '+weekly.goal.minutesPerWeek+' planned minutes finished':'')+(weekly.met?' · Target reached!':'')+'</small>':'';
   const rhythm=route?'<div class="daily-rhythm"><div class="daily-rhythm-copy"><strong>'+(route.restDay?'Rest day · study if you wish':'Your daily study target')+'</strong><span>'+route.finishedMinutes+' of '+route.goal+' planned minutes finished'+(route.checkin?' · adjusted from your check-in':'')+'</span></div><progress aria-label="Planned minutes completed toward daily study target" value="'+Math.min(route.finishedMinutes,route.goal)+'" max="'+route.goal+'"></progress><small>'+(route.restDay?'Enjoy your rest, or use a small lesson if you want.':route.remaining?'A little at a time is fine. '+route.remaining+' planned minutes to your target.':'You reached your study target. Rest is part of learning.')+'</small>'+(route.plannedMinutes>route.goal?'<small class="daily-rhythm-warning">Your plan is '+(route.plannedMinutes-route.goal)+' minutes above your target. Move a lesson if you need more space.</small>':'')+weeklyLine+'</div>':'';
   const catchup=route?.recentMissed?'<div class="daily-catchup"><span>'+plural(route.recentMissed,'recent lesson')+' to catch up on. Move one when you have time.</span>'+button('missedSessions','Find time','clock','text')+'</div>':'';
-  const study='<section class="returning-study" aria-label="Study sessions"><div class="returning-section-title"><h2>Study sessions</h2><span>'+complete+' of '+sessions.length+' finished'+(minutes?' · '+minutes+' min planned':'')+'</span></div>'+rhythm+'<div class="returning-day-list">'+(rows||hint(picked?.day===day?'No other sessions today.':'No study sessions on today’s plan.'))+'</div>'+catchup+'</section>'
+  const weekStart=P.plus(day,-((P.weekDay(day)+6)%7))
+  const weekDays=Array.from({length:7},(_,i)=>{const date=P.plus(weekStart,i);const list=forDay(date).filter(s=>!s.demo);return {date,finished:list.some(s=>done(s,date)),planned:list.length>0}})
+  const studyDays=weekDays.filter(d=>d.finished).length
+  const study='<div class="gallery-study-grid"><section class="returning-study" aria-label="Study sessions"><div class="returning-section-title"><h2>Later today</h2>'+button('schedule','Schedule','','text')+'</div><div class="returning-day-list">'+(rows||hint(picked?.day===day?'No other sessions today.':'No study sessions on today’s plan.'))+'</div>'+catchup+'</section><section class="gallery-week" aria-label="This week"><div class="returning-section-title"><h2>Your week</h2>'+button('progress','Progress','','text')+'</div><p class="gallery-week-summary">'+studyDays+' of 7 study days</p><div class="gallery-weekdays">'+weekDays.map(d=>'<div class="gallery-weekday '+(d.finished?'finished':d.date===day?'current':d.planned?'planned':'')+'"><span aria-label="'+esc(P.dateLabel(d.date))+': '+(d.finished?'studied':d.planned?'planned':'no lesson')+'">'+(d.finished?I('check',15):d.planned?'·':'')+'</span><small>'+esc(P.dateLabel(d.date,{weekday:'narrow'}))+'</small></div>').join('')+'</div>'+rhythm+'</section></div>'
 
   const reviews=typeof reviewToday==='function'?reviewToday():''
   const id=learningTheme.id,profileTitle='The '+D.types[p.type].name
@@ -366,15 +405,11 @@ function library() {
   const sources=libraryPage==='sources',reading=libraryPage==='reading',filterCount=sources?libraryFilterCount():0,readable=libraryReadable(data.materials).length
   const views=[['sources','Materials'],['reading','Reading room'],['lessons','Saved lessons']]
   main.innerHTML=`<section class="library-top" aria-label="Library tools">
-    <div class="library-title"><div><div class="eyebrow">${I('lock',15)} Saved on this device</div><h1>Library</h1></div>
-      </div>
+    <div class="library-title"><div><h1>Library</h1></div>${sources||reading?button('add','Add to library','plus','primary'):button('new','Plan a lesson','plus','primary')}</div>
     <div class="segmented library-tabs" aria-label="Library views">${views.map(([v,label])=>button('libraryPage',label,'','chip '+(libraryPage===v?'active':''),'data-page="'+v+'" aria-pressed="'+(libraryPage===v)+'"')).join('')}</div>
     <div class="library-searchline"><label class="search">${I('search',19)}<input id="search" type="search" value="${esc(search)}" placeholder="${sources?'Search materials':reading?'Find a book or document':'Search saved lessons'}" aria-label="${sources?'Search materials':reading?'Find a book or document':'Search saved lessons'}" maxlength="200"></label>
-      ${sources||reading?button('add','Add to library','plus','primary'):button('new','Plan a lesson','plus','primary')}</div>
-    <div class="library-quicktools">
-      ${sources?'<div class="library-filter-tools">'+button('libraryFilters','Search options'+(filterCount?' ('+filterCount+')':''),'','outline','aria-haspopup="dialog"')+(filterCount?button('libraryClearFilters','Reset options','','text'):'')+'</div>':''}
-      ${layoutMenu('More', (sources?'<div class="library-compare-tools">'+button('connectionPick','Compare materials','','text','aria-haspopup="dialog" aria-describedby="library-compare-hint"')+'<span class="library-filter-note" id="library-compare-hint">'+(readable>=2?readable+' ready':readable===1?'1 more needed':'2 needed')+'</span></div>':'')+button('data','My backups','download','text'),'library-menu')}
-      <p class="library-filter-note library-count" id="library-result-count" role="status" aria-live="polite"></p></div>
+      ${sources?button('libraryTools','Tools'+(filterCount?' ('+filterCount+')':''),'','text','aria-haspopup="dialog"'):button('data','My backups','download','text')}</div>
+    <div class="library-quicktools"><p class="library-filter-note library-count" id="library-result-count" role="status" aria-live="polite"></p></div>
     </section><section class="panel library-results" id="results" aria-label="Library results"></section>`
   $('#search').oninput=e=>{search=e.target.value;results()}
   results()
@@ -407,9 +442,9 @@ function agendaRow(s,day,compact=false,dayFirst=false) {
   if(compact){
     const complete=done(s,day),locked=!!s.locked
     return `<div class="schedule-agenda-row"><button class="schedule-agenda-open agenda" data-act="session" ${attrs(s,day)}>
-      ${badge(D.period(s.time),D.period(s.time))}
-      <span><small class="schedule-agenda-time">${D.timeLabel(s.time)} · ${s.minutes} min</small><strong>${esc(s.title)}</strong>
-        <small>${formatList(s)} · ${complete?'Finished':locked?'Locked':s.days.length?'Repeating':'Planned'}</small></span>${I('right',18)}</button>
+      <span class="gallery-agenda-time">${D.timeLabel(s.time)}</span>
+      <span class="gallery-agenda-title"><strong>${esc(s.title)}</strong>
+        <small>${formatList(s)} · ${s.minutes} min · ${complete?'Finished':locked?'Locked':s.days.length?'Repeating':'Planned'}</small></span>${I('right',18)}</button>
       ${!complete?button('moveSession',locked?'Locked':'Move','','text schedule-move',attrs(s,day)+' aria-label="'+(locked?'Locked: ':'Move or skip: ')+esc(s.title)+'"'):''}</div>`
   }
   return `<button class="agenda" data-act="session" ${attrs(s,day)}>${badge(D.period(s.time),D.period(s.time))}
@@ -458,9 +493,13 @@ function schedule(){
         <p class="hint schedule-month-key">Outline: today · Filled: selected date · Small number: sessions</p>
       </details>
     </div>
+    <div class="gallery-schedule-quick" aria-label="Planning shortcuts">
+      ${button('studyReminders','Reminders','clock','text')}
+      ${button('weekPlan','Plan my week','schedule','text')}
+      <div class="gallery-calendar-link">${button('calendarLive','Google Calendar','schedule','text')}<small>${esc(calendarState)}</small></div>
+    </div>
     <details class="panel schedule-util layout-panel-disclosure" aria-label="Schedule tools"><summary>Manage my plan</summary>
       <div class="schedule-util-grid">
-        ${button('weekPlan','Plan my week','schedule','text')}
         ${missed?button('missedSessions','Catch me up · '+plural(missed,'session'),'clock'):button('missedSessions','Catch me up','clock')}
         ${button('reviewSchedule','What changed?','schedule')}${button('studyReminders','Remind me','clock')}${button('optionalRoutine','Try a sample day','sparkle')}
       </div>
@@ -468,7 +507,6 @@ function schedule(){
         <div><strong>Calendar copies</strong><p class="hint">Private and local unless you choose to share.</p></div>
         ${forDay(today()).length?button('export','Save today’s calendar','download','text','data-mode="today"'):''}
         ${data.sessions.length?button('export','Download calendar','download'):''}
-        ${button('calendarLive','Google Calendar','schedule','outline')}
         <span class="schedule-sync-status">${esc(calendarState)}</span>
         <p class="hint">Downloaded copies need updating after changes. Google sync needs permission and a reviewed preview.</p>
       </div>

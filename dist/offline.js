@@ -119,23 +119,23 @@ if(typeof document!=='undefined'){
       persistSync({secret,device:crypto.randomUUID(),generation:crypto.randomUUID(),auto:true,meta:null})
       const ok=await runDeviceSync(false)
       pairingDraft=''
-      deviceSettings()
+      syncGallery()
       toast(ok?'Device paired and progress synced.':'Device paired locally. '+(syncProblem||'Sync later when connected.'))
     }finally{syncConnecting=false}
   }
   function explainPairing(){return hint('Pair only your own trusted devices. Keep this secret code private. The relay stores encrypted progress and cannot read it. Anyone with the pairing code can read the progress. For matching lesson IDs, first restore the same private Dayleaf backup on the other device. This does not upload source files or personal profile information.') }
   function makePair(){
-    if(syncConfig())return deviceSettings()
+    if(syncConfig())return syncGallery()
     pairingDraft=SyncProgress.code()
-    show('Create a private sync pair',explainPairing()+field('pair','Pairing code',pairingDraft,'readonly')+foot(button('syncCopyDraft','Copy code'),button('device','Cancel'),submit('Connect and sync')),async()=>connectSync(pairingDraft))
+    show('Create a private sync pair',explainPairing()+field('pair','Pairing code',pairingDraft,'readonly')+foot(button('syncCopyDraft','Copy code'),button('syncGallery','Cancel'),submit('Connect and sync')),async()=>connectSync(pairingDraft))
   }
   function joinPair(){
-    if(syncConfig())return deviceSettings()
-    show('Join your private sync pair',explainPairing()+hint('The existing shared progress wins where dates or positions already exist. New local progress is added. Later edits are resolved by saved logical revisions.')+field('pair','Pairing code','','required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="43"')+foot(button('device','Cancel'),submit('Connect and sync')),async fd=>connectSync(String(fd.get('pair')||'').trim()))
+    if(syncConfig())return syncGallery()
+    show('Join your private sync pair',explainPairing()+hint('The existing shared progress wins where dates or positions already exist. New local progress is added. Later edits are resolved by saved logical revisions.')+field('pair','Pairing code','','required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="43"')+foot(button('syncGallery','Cancel'),submit('Connect and sync')),async fd=>connectSync(String(fd.get('pair')||'').trim()))
   }
   function showPair(){
-    const c=syncConfig();if(!c)return deviceSettings()
-    show('Your private pairing code',explainPairing()+field('pair','Pairing code',c.secret,'readonly')+foot(button('syncCopyCode','Copy code'),button('device','Done')))
+    const c=syncConfig();if(!c)return syncGallery()
+    show('Your private pairing code',explainPairing()+field('pair','Pairing code',c.secret,'readonly')+foot(button('syncCopyCode','Copy code'),button('syncGallery','Done')))
   }
   function pauseProgressSyncForRestore(){
     const c=syncConfig()
@@ -144,33 +144,62 @@ if(typeof document!=='undefined'){
   window.pauseProgressSyncForRestore=pauseProgressSyncForRestore
   setInterval(()=>{const c=syncConfig();if(c?.auto&&navigator.onLine&&!modal.open&&!saving)runDeviceSync(true)},30000)
 
-  function deviceSettings(){
-    show('Device & offline settings',
-      '<section class="profile-device-summary"><div class="profile-device-icon">'+I('lock',25)+'</div><div><h3>Saved on this device</h3><p>'+esc(stateText())+' · '+esc(bytes(Offline.total(data)))+' in your files</p><p>'+esc(typeof backupPreparedLabel==='function'?backupPreparedLabel():'Keep a private backup of your library.')+'</p></div></section>'+
-      hint('Your library and plans stay here. NotebookLM and links need internet. Only enabled integrations share the information you choose.')+
-      '<div class="profile-control-groups"><details class="profile-option" open><summary><strong>Make it comfortable</strong><small>Text size, movement and focus</small></summary>'+
-      select('textSize','Text size',['Normal','Large','Extra large'],data.settings?.textSize||'Normal')+
-      '<label class="choice"><input name="reduceMotion" type="checkbox" '+(data.settings?.reduceMotion?'checked':'')+'> Reduce motion</label></details>'+
-      '<details class="profile-option"><summary><strong>Use Dayleaf offline</strong><small>Check storage and install the app</small></summary><p id="offline-ready">Checking offline app files…</p><p id="capacity">'+esc(bytes(Offline.total(data)))+' of your saved files.</p>'+
-      foot(button('installApp','Install Dayleaf','download'),button('keepStorage','Keep files offline','lock'))+'</details>'+
-      '<details class="profile-option"><summary><strong>Back up or move between devices</strong><small>Download, merge or replace with a private file</small></summary>'+
-      hint('Download a private backup. On another device, review differences before merging. Restore by replacing only when you want the chosen backup to replace all current data.')+
-      foot(button('backup','Back up now','download'),button('mergeBackup','Combine backups','upload'),button('data','Restore or clear data','lock'))+'</details>'+
-      '<details class="profile-option"><summary><strong>Sync learning progress</strong><small>Optional connection · your library stays here</small></summary>'+syncSection()+'</details></div>'+
-      foot(button('close','Back to my studio','','text'),submit('Save my settings','check')),async fd=>{
-        await update(d=>{d.settings={...(d.settings||{}),textSize:fd.get('textSize'),reduceMotion:fd.has('reduceMotion')}})
-        hide();toast('Device settings saved')
-      },true)
-    if(typeof setProfileDialog==='function')setProfileDialog('profile-device-dialog')
-    if(!syncConfig()){
-      const el=$('#sync-status')
-      if(el)syncAvailable().then(()=>{if(el.isConnected)el.textContent='Optional encrypted sync service is ready.'}).catch(()=>{if(el.isConnected)el.textContent='The optional sync server is not connected on this copy. Private backups remain available.'})
-    }
+  function checkOfflineReady(){
     if('caches'in window)caches.keys().then(keys=>{const el=$('#offline-ready');if(el)el.textContent=keys.some(k=>k.startsWith('dayleaf-shell-'))?'Offline app files are saved on this device.':'Offline files are not ready yet. Open Dayleaf online once.'}).catch(()=>{})
     else if($('#offline-ready'))$('#offline-ready').textContent='This browser does not support the offline app shell. Local files still work while Dayleaf is open.'
     navigator.storage?.estimate?.().then(q=>{
       const c=$('#capacity');if(c)c.textContent=bytes(Offline.total(data))+' in Dayleaf files. Browser reports '+bytes(q.usage||0)+' used of '+bytes(q.quota||0)+' available quota.'
     }).catch(()=>{})
+  }
+  function deviceSettings(){
+    const theme=DayleafThemes.resolve(data.profile)
+    show('Settings',accountPage('Settings','Your device','Choose how the app looks, sounds and works on this device.',
+      '<div class="gallery-account-rows">'+
+      accountRow(data.profile?'appearanceGallery':'profile','Appearance',data.profile?theme.world.name:'Find your study style first','picture')+
+      accountRow('accessibilityGallery','Accessibility','Text size and movement','person')+
+      accountRow('studyReminders','Reminders','Choose when Dayleaf reminds you','clock')+
+      accountRow('audioHelpGallery','Audio and voices','Playback and voice files','audio')+
+      accountRow('installGallery','Install and offline access','Use Dayleaf from this device','download')+
+      accountRow('data','Storage and backups','Review your local files','lock')+'</div>',
+      {section:'Preferences',back:data.profile?'profile':'close',backLabel:data.profile?'My account':'Today'}),null,true)
+    if(typeof setProfileDialog==='function')setProfileDialog('profile-device-dialog')
+  }
+  function accessibilityGallery(){
+    show('Accessibility',accountPage('Accessibility','Reading and motion','Choose text size and whether to reduce moving effects. These settings follow you across lessons on this device.',
+      '<div class="gallery-setting-controls">'+select('textSize','Text size',['Normal','Large','Extra large'],data.settings?.textSize||'Normal')+
+      '<label class="choice"><input name="reduceMotion" type="checkbox" '+(data.settings?.reduceMotion?'checked':'')+'><span><strong>Reduce motion</strong><small>Keep moving details still</small></span></label>'+
+      '<p class="hint">Captions can be turned on from each video’s controls when available.</p></div>'+
+      '<div class="gallery-readable-example"><strong>Reading preview</strong><p>One clear idea at a time. Choose words that make sense to you.</p></div>',
+      {art:'raised-hero-leaf.webp',section:'Display options',back:'device',backLabel:'Settings',actionsHtml:foot(submit('Save settings','check'))}),async fd=>{
+      const textSize=fd.get('textSize')
+      if(!['Normal','Large','Extra large'].includes(textSize))throw Error('Choose a text size.')
+      await update(d=>{d.settings={...(d.settings||{}),textSize,reduceMotion:fd.has('reduceMotion')}})
+      deviceSettings();toast('Device settings saved')
+    },true)
+    if(typeof setProfileDialog==='function')setProfileDialog('profile-accessibility-dialog')
+    const size=$('[name="textSize"]'),preview=$('.gallery-readable-example')
+    if(size&&preview){const refresh=()=>{preview.dataset.size=size.value};size.addEventListener('change',refresh);refresh()}
+  }
+  function installGallery(){
+    show('Install Dayleaf',accountPage('Install Dayleaf','Device and offline access','Open your library from your home screen and get straight back to the last lesson.',
+      '<div class="gallery-install-status"><p id="offline-ready">Checking offline app files…</p><p id="capacity">'+esc(bytes(Offline.total(data)))+' of your saved files.</p></div>'+
+      '<div class="gallery-account-rows">'+accountRow('installApp','Add to Home Screen','Install from your browser, if supported','download')+
+      accountRow('keepStorage','Keep files offline','Ask this browser to preserve local files','lock')+
+      accountRow('backup','Save a backup','Keep your own private copy','download')+'</div>'+
+      hint('Use your browser’s Install app or Add to Home Screen option when the install prompt is not offered. NotebookLM and web links still need internet.'),
+      {art:'raised-hero-leaf.webp',section:stateText(),back:'device',backLabel:'Settings',actionsHtml:foot(button('installApp','Install Dayleaf','download','primary'))}),null,true)
+    if(typeof setProfileDialog==='function')setProfileDialog('profile-install-dialog')
+    checkOfflineReady()
+  }
+  function syncGallery(){
+    show('Sync progress',accountPage('Sync progress','Optional connection','Set up a compatible encrypted progress service to share study progress across devices. Your books stay on this device.',
+      '<div class="gallery-sync-controls">'+syncSection()+'</div>'+accountRow('backup','Use a backup instead','Move files yourself','download'),
+      {art:'artwork/material-link.webp',section:syncConfig()?'Paired device':'Connection status',back:'data',backLabel:'My data'}),null,true)
+    if(typeof setProfileDialog==='function')setProfileDialog('profile-sync-dialog')
+    if(!syncConfig()){
+      const el=$('#sync-status')
+      if(el)syncAvailable().then(()=>{if(el.isConnected)el.textContent='Optional encrypted sync service is ready.'}).catch(()=>{if(el.isConnected)el.textContent='The optional sync server is not connected on this copy. Private backups remain available.'})
+    }
   }
   function applyDeviceSettings(){
     document.documentElement.dataset.textSize=data.settings?.textSize||'Normal'
@@ -195,14 +224,14 @@ if(typeof document!=='undefined'){
     })
   }
   Object.assign(actions,{
-    device:deviceSettings,
+    device:deviceSettings,accessibilityGallery,installGallery,syncGallery,
     mergeBackup:openMerge,
     syncCreate:makePair,syncJoin:joinPair,syncShowCode:showPair,
     syncCopyDraft:()=>copy(pairingDraft),syncCopyCode:()=>{const c=syncConfig();if(c)return copy(c.secret)},
-    syncNow:async()=>{if(syncBusy)return toast('Sync is already running.');if(!navigator.onLine)return toast('Offline. Your saved progress is safe.');const ok=await runDeviceSync();if(ok)deviceSettings()},
-    syncToggle:()=>{const c=syncConfig();if(c){if(syncBusy)return toast('Wait for sync to finish.');persistSync({...c,auto:!c.auto});deviceSettings();toast(c.auto?'Automatic sync paused.':'Automatic sync resumed.')}},
-    syncDisconnect:()=>{if(syncBusy)return toast('Wait for sync to finish.');show('Disconnect this device?',hint('Your local progress stays here. The encrypted shared copy stays available to other paired devices. This removes the pairing code from this browser.')+foot(button('device','Cancel'),submit('Disconnect')),async()=>{forgetSync();deviceSettings();toast('Device disconnected.')})},
-    syncRetire:()=>{if(syncBusy)return toast('Wait for sync to finish.');show('Delete the shared copy?',note('This retires the pairing code for every paired device. Other devices keep their own local progress. To sync again, make a new pairing code.')+foot(button('device','Cancel'),submit('Delete shared progress')),async()=>{const c=syncConfig();if(!c)return deviceSettings();const {auth}=await SyncProgress.credentials(c.secret);const r=await SyncProgress.request(auth,{method:'DELETE'});if(!r.retired)throw Error('Could not verify shared progress was deleted.');forgetSync();deviceSettings();toast('Shared progress deleted; local files kept.')})},
+    syncNow:async()=>{if(syncBusy)return toast('Sync is already running.');if(!navigator.onLine)return toast('Offline. Your saved progress is safe.');const ok=await runDeviceSync();if(ok)syncGallery()},
+    syncToggle:()=>{const c=syncConfig();if(c){if(syncBusy)return toast('Wait for sync to finish.');persistSync({...c,auto:!c.auto});syncGallery();toast(c.auto?'Automatic sync paused.':'Automatic sync resumed.')}},
+    syncDisconnect:()=>{if(syncBusy)return toast('Wait for sync to finish.');show('Disconnect this device?',hint('Your local progress stays here. The encrypted shared copy stays available to other paired devices. This removes the pairing code from this browser.')+foot(button('syncGallery','Cancel'),submit('Disconnect')),async()=>{forgetSync();syncGallery();toast('Device disconnected.')})},
+    syncRetire:()=>{if(syncBusy)return toast('Wait for sync to finish.');show('Delete the shared copy?',note('This retires the pairing code for every paired device. Other devices keep their own local progress. To sync again, make a new pairing code.')+foot(button('syncGallery','Cancel'),submit('Delete shared progress')),async()=>{const c=syncConfig();if(!c)return syncGallery();const {auth}=await SyncProgress.credentials(c.secret);const r=await SyncProgress.request(auth,{method:'DELETE'});if(!r.retired)throw Error('Could not verify shared progress was deleted.');forgetSync();syncGallery();toast('Shared progress deleted; local files kept.')})},
 
     installApp:async()=>{
       if(installPrompt){await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}

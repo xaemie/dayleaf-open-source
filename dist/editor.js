@@ -3,7 +3,16 @@ let draft
 function planningShow(title,content,onSubmit,wide=false){
   const stage=['Learn now','New session','Edit plan'].includes(title)?'references':title==='Start learning now'?'immediate':title==='Times and goals'?'timing':'manage';
   const progress=stage==='references'||stage==='immediate'||stage==='timing'?'<div class="plan-step-rail" aria-hidden="true"><span class="complete"></span><span class="'+(stage==='references'?'':'complete')+'"></span></div>':'';
-  return show(title,'<div class="tactile-plan tactile-plan-'+stage+'">'+progress+content+'</div>',onSubmit,wide);
+  const galleryCopy={
+    'New session':['Plan a lesson','Choose what you want to learn and the materials to use. Pick your time in the next step.'],
+    'Times and goals':['Time and date','Choose a time that fits your day. Repeat your lesson on selected days if you want.'],
+    'Plan your week':['Your study time','Choose days, available times and materials. Dayleaf will suggest a plan for you to check.'],
+    'Review your study plan':['Preview your plan','Review the suggested sessions and protect the time you want to keep.'],
+    'Move or skip':['Available times','Move this lesson to a free time or skip it. The remaining dates stay where they are.'],
+    'Check my change':['Check the new time','Review your change before saving it. Your other lessons stay in place.']
+  }[title];
+  const layout=galleryCopy?'<div class="gallery-planning-layout"><aside class="gallery-planning-lead"><span class="kicker">Schedule</span><h3>'+galleryCopy[0]+'</h3><img src="artwork/material-notes.webp" alt="" decoding="async"><p>'+galleryCopy[1]+'</p></aside><div class="gallery-planning-controls">'+progress+content+'</div></div>':progress+content;
+  return show(title,'<div class="tactile-plan tactile-plan-'+stage+'">'+layout+'</div>',onSubmit,wide);
 }
 function slot(values={}) {
   const now=P.wall(Date.now(),zone())
