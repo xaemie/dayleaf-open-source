@@ -1,0 +1,128 @@
+/* Last-layer contrast and clarity, kept separate from the independent book reader. */
+html[data-design-world]:root dialog#modal:not([class*="reader"]):not(.profile-refined){
+ background:var(--theme-panel,var(--dl-studio-matte))!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+html[data-design-world]:root dialog#modal:not([class*="reader"]):not(.profile-refined)>.dialog-head{background:transparent!important}
+html[data-design-world]:root dialog#modal .dialog-head .btn.iconbtn[data-act="close"]{
+ background:none!important;background-image:none!important;color:var(--ink)!important;border:1px solid var(--line)!important;
+ box-shadow:none!important;min-width:44px!important;min-height:44px!important;border-radius:50%!important;
+}
+html[data-design-world]:root dialog#modal.profile-refined:has(.gallery-account) .dialog-head .btn.iconbtn[data-act="close"]{color:var(--gallery-account-ink,#f3f7ee)!important}
+html[data-design-world]:root dialog#modal .dialog-head .btn.iconbtn[data-act="close"] svg{color:inherit!important;stroke:currentColor!important;opacity:1!important}
+html[data-design-world]:root dialog#modal .dialog-head .btn.iconbtn[data-act="close"]::before,
+html[data-design-world]:root dialog#modal .dialog-head .btn.iconbtn[data-act="close"]::after{display:none!important;content:none!important}
+html[data-design-world]:root #main#main[data-view="library"] .library-tabs .btn,
+html[data-design-world]:root #main#main .progress-nav .progress-tab{
+ background:none!important;background-image:none!important;color:var(--muted)!important;
+ border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;
+ box-shadow:none!important;text-shadow:none!important;min-height:44px;padding:8px 12px!important;
+}
+html[data-design-world]:root #main#main[data-view="library"] .library-tabs .btn[aria-pressed="true"],
+html[data-design-world]:root #main#main .progress-nav [aria-pressed="true"]{
+ color:var(--green)!important;border-bottom-color:var(--green)!important;
+}
+html[data-design-world]:root #main#main[data-view="library"] .library-tabs .btn::before,
+html[data-design-world]:root #main#main[data-view="library"] .library-tabs .btn::after,
+html[data-design-world]:root #main#main .progress-nav .progress-tab::before,
+html[data-design-world]:root #main#main .progress-nav .progress-tab::after{content:none!important;display:none!important}
+html[data-design-world]:root dialog#modal.audio-studio-dialog .as-mode{
+ background:none!important;background-image:none!important;color:var(--ink)!important;box-shadow:none!important;
+ border:1px solid transparent!important;border-bottom:2px solid transparent!important;
+ border-radius:0!important;text-shadow:none!important;min-width:0;
+}
+html[data-design-world]:root dialog#modal.audio-studio-dialog .as-mode[aria-pressed="true"]{border-bottom-color:var(--green)!important}
+html[data-design-world]:root dialog#modal.audio-studio-dialog .as-mode :is(strong,small,span){color:inherit!important}
+html[data-design-world]:root dialog#modal.audio-studio-dialog .as-mode::before,
+html[data-design-world]:root dialog#modal.audio-studio-dialog .as-mode::after{content:none!important;display:none!important}
+html:is([data-design-world="emerald-glass"],[data-design-world="jade-dominoes"],[data-design-world="ink-garden"],[data-design-world="living-book"]):root :is(#main#main,dialog#modal:not([class*="reader"])) .btn.primary:not(:disabled){
+ background:var(--gallery-primary)!important;background-image:var(--gallery-primary)!important;color:var(--gallery-primary-ink)!important;
+ box-shadow:0 2px 6px #0002!important;border-radius:999px!important;border:1px solid color-mix(in srgb,var(--gallery-primary-ink),transparent 82%)!important;min-height:44px!important;
+}
+html:is([data-design-world="emerald-glass"],[data-design-world="jade-dominoes"],[data-design-world="ink-garden"],[data-design-world="living-book"]):root :is(#main#main,dialog#modal:not([class*="reader"])) .btn.primary:not(:disabled)::before,
+html:is([data-design-world="emerald-glass"],[data-design-world="jade-dominoes"],[data-design-world="ink-garden"],[data-design-world="living-book"]):root :is(#main#main,dialog#modal:not([class*="reader"])) .btn.primary:not(:disabled)::after{display:none!important;content:none!important}
+html[data-design-world]:root #main#main [data-view] .btn:focus-visible,
+html[data-design-world]:root dialog#modal .btn:focus-visible{outline:2px solid var(--green)!important;outline-offset:3px}
+@media(forced-colors:active){
+ html[data-design-world]:root dialog#modal:not([class*="reader"]){background:Canvas!important;color:CanvasText!important}
+ html[data-design-world]:root :is(#main#main,dialog#modal) .btn{forced-color-adjust:auto!important}
+}
+@media(max-width:920px){
+ html[data-design-world]:root #bar#bar .top nav[aria-label="Main"]>.btn.navlink[data-act].nav-art-ready>.nav-letter{
+  position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;clip:auto!important;clip-path:none!important;overflow:visible!important;white-space:nowrap!important;line-height:1.2!important
+ }
+ html[data-design-world]:root #bar#bar .top nav[aria-label="Main"]>.btn.navlink[data-act].nav-art-ready>.icon{display:block!important;visibility:visible!important;opacity:1!important}
+ html[data-design-world]:root #main .returning-hero-copy{grid-column:1!important;grid-row:1!important}
+ html[data-design-world]:root #main .returning-hero-art{grid-column:1!important;grid-row:1!important}
+ html[data-design-world]:root #main#main[data-view="library"] .library-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;max-width:100%!important;align-items:stretch}
+ html[data-design-world]:root #main#main[data-view="library"] .library-tabs .btn{width:100%!important;font-size:clamp(.72rem,2.8vw,.9rem)!important;white-space:nowrap!important;padding:7px 3px!important;min-width:0!important}
+}
+@media(min-width:601px) and (max-width:920px){
+ html[data-design-world]:root #main .returning-hero-art{width:210px!important;max-width:210px!important}
+ html[data-design-world]:root #main .returning-hero-art img{height:165px!important;max-height:165px!important}
+ html[data-design-world]:root #main .returning-hero-copy .eyebrow,html[data-design-world]:root #main .gallery-greeting{max-width:calc(100% - 208px)!important}
+ html[data-design-world]:root #main .returning-hero-copy h1{max-width:calc(100% - 200px)!important}
+}
+@media(max-width:520px){
+ html[data-design-world]:root dialog#modal.reader-immersive .reader-ui-button{overflow-wrap:normal!important;word-break:normal!important;padding-inline:3px!important;font-size:.76rem!important}
+ html[data-design-world]:root dialog#modal.reader-immersive .reader-ui-button:is([data-reader-action="contents"],[data-reader-action="search"],[data-reader-action="bookmarks"]){white-space:nowrap!important}
+}
+@media(max-width:360px){
+ html[data-design-world]:root #bar#bar .top nav[aria-label="Main"]>.btn.navlink[data-act].nav-art-ready>.nav-letter{font-size:.61rem!important}
+ html[data-design-world]:root dialog#modal.reader-immersive .reader-ui-button{font-size:.69rem!important}
+}
+/* Strongly scoped overrides beat the legacy tactile button paint here only. */
+html[data-design-world]:root dialog#modal#modal.audio-studio-dialog .as-mode-grid>.btn.as-mode{
+ background:none!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;
+ border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;color:var(--ink)!important;min-width:0;display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;padding:9px 3px!important;overflow:visible!important;
+}
+html[data-design-world]:root dialog#modal#modal.audio-studio-dialog .as-mode-grid>.btn.as-mode[aria-pressed="true"]{border-bottom-color:var(--green)!important}
+html[data-design-world]:root dialog#modal#modal.audio-studio-dialog .as-mode-grid>.btn.as-mode .as-mode-content strong{color:var(--ink)!important}
+html[data-design-world]:root dialog#modal#modal.audio-studio-dialog .as-mode-grid>.btn.as-mode .as-mode-content small{color:var(--muted)!important}
+html[data-design-world]:root dialog#modal#modal.audio-studio-dialog .as-mode-grid>.btn.as-mode .as-mode-icon{
+ display:grid!important;place-items:center!important;width:100%!important;height:clamp(78px,12vw,130px)!important;overflow:visible!important;margin:0!important;flex:none!important;
+}
+html[data-design-world]:root dialog#modal#modal.audio-studio-dialog .as-mode-grid>.btn.as-mode .as-mode-icon img{position:static!important;width:100%!important;max-width:130px!important;height:100%!important;max-height:100%!important;object-fit:contain!important;transform:none!important}
+html[data-design-world]:root dialog#modal#modal.audio-studio-dialog .as-mode-grid>.btn.as-mode:not([aria-pressed="true"]) .as-mode-check{visibility:hidden!important}
+@media(max-width:520px){html[data-design-world]:root dialog#modal#modal.audio-studio-dialog .as-mode-grid>.btn.as-mode .as-mode-content strong{font-size:.86rem!important}html[data-design-world]:root dialog#modal#modal.audio-studio-dialog .as-mode-grid>.btn.as-mode .as-mode-content small{font-size:.72rem!important}}
+@media(max-width:520px){
+ html[data-design-world]:root dialog#modal#modal.audio-studio-dialog .as-mode-grid>.btn.as-mode .as-mode-icon{height:88px!important;margin-bottom:3px!important}
+ html[data-design-world]:root dialog#modal#modal.audio-studio-dialog .as-mode-grid>.btn.as-mode .as-mode-icon img{height:72px!important;max-height:72px!important;width:100%!important;object-fit:contain!important}
+}
+
+/* Today's four sections form one neat cross-shaped grid.
+   Thin matching separators sit only in the gutters, with no boxes or extra icons. */
+html[data-design-world]:root #main[data-view="today"] .returning-home{
+ --today-divider-col-gap:clamp(36px,5vw,64px);
+ --today-divider-row-gap:clamp(28px,4vw,54px);
+ --today-divider-ink:color-mix(in srgb,var(--ink),transparent 78%);
+ gap:var(--today-divider-row-gap);
+}
+@media(min-width:921px){
+ html[data-design-world]:root #main[data-view="today"] .returning-home :is(.gallery-study-grid,.returning-below){
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  column-gap:var(--today-divider-col-gap)!important;align-items:start;
+ }
+ html[data-design-world]:root #main[data-view="today"] .returning-home .gallery-study-grid::after,
+ html[data-design-world]:root #main[data-view="today"] .returning-home .returning-below::after{
+  content:"";position:absolute;pointer-events:none;left:50%;width:1px;transform:translateX(-50%);
+  background:var(--today-divider-ink);
+ }
+ html[data-design-world]:root #main[data-view="today"] .returning-home .gallery-study-grid::after{
+  top:0;bottom:calc(-.5 * var(--today-divider-row-gap));
+ }
+ html[data-design-world]:root #main[data-view="today"] .returning-home .returning-below::after{
+  top:calc(-.5 * var(--today-divider-row-gap));bottom:0;
+ }
+ html[data-design-world]:root #main[data-view="today"] .returning-home .gallery-study-grid::before{
+  content:"";position:absolute;pointer-events:none;left:0;right:0;height:1px;
+  bottom:calc(-.5 * var(--today-divider-row-gap));background:var(--today-divider-ink);
+ }
+}
+@media(max-width:920px){
+ html[data-design-world]:root #main[data-view="today"] .returning-home :is(.gallery-study-grid,.returning-below){gap:26px}
+ html[data-design-world]:root #main[data-view="today"] .returning-home :is(.gallery-study-grid,.returning-below)>section+section{border-top:1px solid var(--today-divider-ink)!important;padding-top:26px!important}
+ html[data-design-world]:root #main[data-view="today"] .returning-home .returning-below{border-top:1px solid var(--today-divider-ink);padding-top:26px}
+}
+@media(forced-colors:active){
+ html[data-design-world]:root #main[data-view="today"] .returning-home{--today-divider-ink:CanvasText}
+}

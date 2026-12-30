@@ -277,7 +277,7 @@ const DayleafCalendarUI=(()=>{
     const c=get()
     const bound=!!c.calendarId||c.createPending
     const gisReady=!!window.google?.accounts?.oauth2
-    show('Sync with Google', '<div class="schedule-reminder-summary"><span class="kicker">Connection status</span><h3>'+esc(summary())+'</h3><p class="hint">Your local plan remains available. Nothing is sent until you review and approve the changes.</p></div>'+
+    show('Sync with Google', '<div class="gallery-planning-layout gallery-calendar-layout"><aside class="gallery-planning-lead"><span class="kicker">Google Calendar</span><h3>Calendar sync</h3><img src="raised-leaf.webp" alt="" decoding="async"><p>Review the dates and account before making any changes. Keep a calendar file if you prefer.</p></aside><div class="gallery-planning-controls"><div class="schedule-reminder-summary"><span class="kicker">Connection status</span><h3>'+esc(summary())+'</h3><p class="hint">Your local plan remains available. Nothing is sent until you review and approve the changes.</p></div>'+
       hint('Optional Google connection checks busy times and copies your study sessions to a dedicated private calendar.')+
       hint('Google receives only the study dates, times, length and any chosen title. Source files, lesson text, notes and progress are never sent. The calendar is private by default; no invitations or emails are sent.')+
       (!c.clientId?note('Setup needed: add a Google OAuth web client ID. Enable the Calendar API and register this app’s exact origin in Google Cloud. No secret is needed here.'):
@@ -294,7 +294,7 @@ const DayleafCalendarUI=(()=>{
         connected()&&c.calendarId?button('calendarReview','Check changes first','schedule','primary'):'',
         connected()&&!c.calendarId&&!c.createPending?button('calendarCreate','Make a Dayleaf calendar','plus','primary'):'',
         connected()&&c.createPending&&!c.calendarId?button('calendarRecover','Find my calendar','schedule','primary'):''):'')+
-      foot(data.sessions.length?button('export','Download calendar','download','text'):'',button('calendarSyncPreview','Try without Google'),external('https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid','Google setup guide')),
+      foot(data.sessions.length?button('export','Download calendar','download','text'):'',button('calendarSyncPreview','Try without Google'),external('https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid','Google setup guide'))+'</div></div>',
       async fd=>{
         const clientId=String(fd.get('clientId')||'').trim()
         if(!/^[0-9]+-[a-z0-9_-]+\.apps\.googleusercontent\.com$/i.test(clientId))throw Error('Enter a valid Google OAuth web client ID, not a password or secret.')

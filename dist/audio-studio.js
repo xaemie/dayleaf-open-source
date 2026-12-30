@@ -47,18 +47,16 @@ function audioStudioTheme(w){
 }
 function audioStudioHeader(w,ready=false){
   const t=audioStudioTheme(w)
-  return '<section class="as-hero" data-studio-theme="'+esc(t.id)+'"><div class="as-hero-copy"><p class="as-eyebrow">'+I(ready?'check':'headphones',17)+' '+(ready?'Your recording is ready':'Your little listening studio')+'</p><h3>'+esc(w.teaching?.overview?'Ideas for: '+(w.teaching.requested||w.s.title)+' · Source overview':w.plan?.sourceOnly?'Source recap: '+w.plan.session.title:w.plan?.session?.title||w.s.title)+'</h3><p>'+(ready?'Pop in your earphones. Your lesson is ready to play.':'Pick a listening style. Day Leaf prepares a lesson script you can read, download or hear using installed device voices.')+'</p><span class="as-privacy">'+I('lock',15)+' On this device · '+esc(t.name)+'</span></div><div class="as-art" aria-hidden="true"><img src="'+esc(t.art)+'" alt="" width="'+(t.id==='original'?640:1200)+'" height="'+(t.id==='original'?960:900)+'" draggable="false"></div></section>'
+  return '<section class="as-hero gallery-audio-intro" data-studio-theme="'+esc(t.id)+'"><div class="as-hero-copy"><p class="as-eyebrow">'+I(ready?'check':'headphones',17)+' '+(ready?'Your recording is ready':'Your lesson')+'</p><h3>'+esc(w.teaching?.overview?'Ideas for: '+(w.teaching.requested||w.s.title)+' · Source overview':w.plan?.sourceOnly?'Source recap: '+w.plan.session.title:w.plan?.session?.title||w.s.title)+'</h3><p>'+(ready?'Your lesson is ready to play.':'Choose a listening style. Day Leaf prepares a lesson script you can read, download or hear using installed device voices.')+'</p><span class="as-privacy">'+I('lock',15)+' On this device · '+esc(t.name)+'</span></div>'+(ready?'<div class="as-art" aria-hidden="true">'+audioModeArt(w.mode)+'</div>':'<div class="gallery-audio-profile-mark" aria-hidden="true"><img src="'+esc(t.art)+'" alt="" width="88" height="88" draggable="false"></div>')+'</section>'
 }
 function audioStudioDisclosure(icon,title,description,body,classes=''){
   return '<details class="as-option '+classes+'"><summary><span class="as-option-icon">'+I(icon,20)+'</span><span class="as-option-title"><strong>'+title+'</strong><small>'+description+'</small></span><span class="as-chevron" aria-hidden="true">'+I('down',19)+'</span></summary><div class="as-option-body">'+body+'</div></details>'
 }
-// Native vector objects: a pair of recording microphones, a facing debate
-// pair and a solo microphone. No decorative or fake recording indicator.
+// Generated, alpha-transparent microphone illustrations. Real mode buttons
+// remain the only interactions and the original labels supply their names.
 function audioModeArt(mode){
-  const id='dlmic-'+mode
-  const mic=(x,y,scale,angle=0)=>'<g transform="translate('+x+' '+y+') scale('+scale+') rotate('+angle+' 22 30)"><ellipse cx="22" cy="70" rx="19" ry="5" fill="#000" opacity=".20"/><path d="M18 49h8v16h-8z" fill="url(#'+id+'-metal)"/><path d="M8 67q0-4 5-4h18q5 0 5 4v3H8z" fill="url(#'+id+'-metal)" stroke="#25372d" stroke-width=".8"/><rect x="10" y="7" width="24" height="39" rx="11" fill="url(#'+id+'-mesh)" stroke="#263e34" stroke-width="1.1"/><rect x="12" y="9" width="20" height="22" rx="9" fill="url(#'+id+'-grille)" opacity=".96"/><path d="M13 15h18M12 19h20M12 23h20M13 27h18" stroke="#c4e0ce" stroke-width="1" opacity=".62"/><path d="M15 33v7" stroke="#eef9ea" opacity=".42" stroke-width="1.5" stroke-linecap="round"/><path d="M7 29v11a15 15 0 0 0 30 0V29" fill="none" stroke="url(#'+id+'-metal)" stroke-width="4" stroke-linecap="round"/><path d="M7 29v10m30-10v10" fill="none" stroke="#d6e8d8" stroke-width=".9" stroke-linecap="round" opacity=".8"/></g>'
-  const objects=mode==='solo'?mic(28,6,1.23):mode==='debate'?mic(9,16,.89,20)+mic(47,16,.89,-20):mic(9,19,.90)+mic(49,7,1.03)
-  return '<svg class="as-mode-art" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'-metal" x1="0" y1="0" x2="1" y2=".55"><stop stop-color="#394e45"/><stop offset=".42" stop-color="#dce9d9"/><stop offset=".58" stop-color="#81978c"/><stop offset="1" stop-color="#2e4038"/></linearGradient><linearGradient id="'+id+'-mesh" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#233c31"/><stop offset=".38" stop-color="#788f79"/><stop offset=".62" stop-color="#465d50"/><stop offset="1" stop-color="#172b24"/></linearGradient><linearGradient id="'+id+'-grille" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#98ad9c"/><stop offset=".45" stop-color="#41594d"/><stop offset="1" stop-color="#1a2a23"/></linearGradient></defs>'+objects+'</svg>'
+  const path={podcast:'studio-podcast',debate:'studio-debate',solo:'studio-solo'}[mode]||'studio-solo'
+  return '<img class="as-mode-art" aria-hidden="true" src="artwork/'+path+'.webp" alt="" width="320" height="320" decoding="async" draggable="false">'
 }
 function audioStudioCard(w,m){
   const selected=w.mode===m.id
@@ -143,12 +141,12 @@ function audioPasteWords(){
   const w=audioWorkshop;if(!w)return
   audioWorkshopEditor()
   const outer=$('.as-customise'),inner=$('.audio-transcript'),script=$('#audio-script')
-  if(outer)outer.open=true;if(inner)inner.open=true
+  if(outer?.tagName==='DETAILS')outer.open=true;if(inner)inner.open=true
   script?.focus?.({preventScroll:false})
 }
 function audioOpenVoiceHelp(){
   const outer=$('.as-customise'),inner=$('.as-voice-options')
-  if(outer)outer.open=true;if(inner)inner.open=true
+  if(outer?.tagName==='DETAILS')outer.open=true;if(inner)inner.open=true
   const target=$('#voice-model-status');target?.scrollIntoView?.({block:'nearest'})
 }
 function audioWorkshopEditor(){
@@ -160,7 +158,7 @@ function audioWorkshopEditor(){
     '<div class="fields"><label>'+(w.mode==='solo'?'Presenter':'Host A')+'<select name="voiceA">'+voiceOptions(w.voiceA)+'</select></label><label '+(w.mode==='solo'?'hidden':'')+'>Host B<select name="voiceB">'+voiceOptions(w.voiceB)+'</select></label>'+
     field('speed','How fast they speak',w.speed,'type="number" min="0.8" max="1.2" step="0.05" required')+
     '<label>Study target<input value="'+esc(w.plan.minutes+' minutes')+'" readonly></label></div>','audio-settings')
-  const scriptTools=audioStudioDisclosure('note','What is being said?','Read or change the words before recording.',
+  const scriptTools=audioStudioDisclosure('note','Review script','What is being said? Read or change the words before recording.',
     '<label>Lesson script<textarea name="script" id="audio-script" rows="13" maxlength="35000" placeholder="Write your complete lesson here…">'+esc(w.script)+'</textarea></label>'+
     hint('Use Host A and Host B for a debate or podcast, or ordinary paragraphs for a solo lesson.')+
     foot(button('audioWritingBrief','Copy writing instructions','copy'),button('audioScriptDownload','Download lesson script','download','outline'),button('audioResetDraft','Reset my script','edit','text')),'audio-transcript')
@@ -221,7 +219,7 @@ async function audioWorkshopRender(w,file,segments){
   const block=e=>e.preventDefault();modal.addEventListener('cancel',block)
   const pieces=[],cues=[];let samples=0;const renderStarted=Date.now()
   let worker,retained=false
-  const makeWorker=()=>new Worker(new URL('./vendor/kokoro/dayleaf-voice-worker.mjs?v=0.8.3',location.href),{type:'module'})
+  const makeWorker=()=>new Worker(new URL('./vendor/kokoro/dayleaf-voice-worker.mjs?v=0.9.8',location.href),{type:'module'})
   const attempt=(reuse,forceSingle)=>new Promise((resolve,reject)=>{
     const jobId=++voiceRenderSerial,started=Date.now()
     let settled=false,timer=null,stage='start',progress=0,lastActivity=started
@@ -484,6 +482,7 @@ Object.assign(actions,{
     media.currentTime=seconds
   },
   audioBackLesson:()=>{releaseWarmVoice();return actions.resume?.()},
+  audioGoNotebook:()=>{if(audioVoiceWorker||voiceSetupJob||audioWorkshop?.ambientLoading||(typeof ambientJob!=='undefined'&&ambientJob))return;releaseWarmVoice();actions.resume?.();const route=$('.manual-route');if(route){route.open=true;route.scrollIntoView?.({block:'start'})}},
   audioMoreMaterial:()=>{
     const w=audioWorkshop;if(!w||audioVoiceWorker||voiceSetupJob)return
     releaseWarmVoice()

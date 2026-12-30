@@ -76,3 +76,81 @@ html[data-design-world]:root #main[data-view="library"] .library-tabs .btn{ whit
 @media(max-width:1040px){
  html[data-design-world]:root #main[data-view="library"] .library-top{grid-template-columns:minmax(0,1fr)}
 }
+/* Real source imagery remains untouched. The display pigment is adjusted to
+   coordinate with each world; all lighting, grain and bevels are in the image. */
+html[data-design-world]:root{--nav-art-pigment:brightness(1.24) saturate(.65) hue-rotate(80deg)}
+html[data-design-world="emerald-glass"]:root{--nav-art-pigment:hue-rotate(91deg) saturate(.85) brightness(1.34)}
+html[data-design-world="light-prism"]:root{--nav-art-pigment:hue-rotate(102deg) saturate(.6) brightness(1.38)}
+html[data-design-world="obsidian-observatory"]:root{--nav-art-pigment:hue-rotate(122deg) saturate(.26) brightness(1.30)}
+html[data-design-world="jade-dominoes"]:root{--nav-art-pigment:hue-rotate(60deg) saturate(.8) brightness(1.30)}
+html[data-design-world="magnetic-desk"]:root{--nav-art-pigment:hue-rotate(95deg) saturate(.35) brightness(1.32)}
+html[data-design-world="secret-drawer"]:root{--nav-art-pigment:saturate(.75) brightness(1.26)}
+/* Ink Garden: warm natural timber, directly referencing the shelf #81633e
+   edge and #ab8c61 lit ledge. No hue change or artificial surface painting. */
+html[data-design-world="ink-garden"]:root{--nav-art-pigment:saturate(.8) brightness(.78)}
+html[data-design-world="leaf-leather"]:root{--nav-art-pigment:hue-rotate(38deg) saturate(.63) brightness(1.20)}
+html[data-design-world="paper-theatre"]:root{--nav-art-pigment:hue-rotate(310deg) saturate(.51) brightness(.79)}
+html[data-design-world="living-book"]:root{--nav-art-pigment:saturate(.70) brightness(.77)}
+html[data-design-world="silk-current"]:root{--nav-art-pigment:hue-rotate(115deg) saturate(.75) brightness(.73)}
+html[data-design-world="emerald-stitch"]:root{--nav-art-pigment:hue-rotate(57deg) saturate(.68) brightness(1.33)}
+html[data-design-world="pearl-garden"]:root{--nav-art-pigment:hue-rotate(90deg) saturate(.16) brightness(1.47)}
+html[data-design-world="botanical-porcelain"]:root{--nav-art-pigment:hue-rotate(81deg) saturate(.62) brightness(.73)}
+html[data-design-world="pressed-nature"]:root{--nav-art-pigment:hue-rotate(40deg) saturate(.63) brightness(1.32)}
+/* Dayleaf – physical, transparent letter artwork.
+   The lettering is an isolated raster sculpture like the reference portfolio
+   name; do not simulate the material with CSS gradients or shadows. */
+html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act]{
+ background:none!important;background-color:transparent!important;background-image:none!important;
+ border:1px solid transparent!important;box-shadow:none!important;border-radius:8px!important;
+ text-shadow:none!important;text-decoration:none!important;filter:none!important;animation:none!important;transform:none!important;transition:none!important;
+ color:var(--ink)!important;font-weight:700;min-width:44px;overflow:visible;position:relative;
+}
+html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act]::after{
+ content:none!important;display:none!important;animation:none!important;pointer-events:none!important;
+}
+html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act] > .nav-letter{
+ color:var(--ink)!important;font-weight:700;white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;line-height:1.28;
+}
+html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act] > .nav-art{
+ display:none;object-fit:contain;max-width:100%;height:auto;flex:0 1 auto;min-width:0;
+ pointer-events:none;user-select:none;transform:translateY(0);filter:var(--nav-art-pigment,none);
+ transition:transform .2s cubic-bezier(.2,.65,.3,1),filter .2s ease;
+}
+html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready > .nav-art{
+ display:block;width:var(--nav-art-width,84px);max-height:28px;
+}
+/* Real textual content stays in the accessible name. Image is decorative. */
+html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready > .nav-letter{
+ position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);
+}
+html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready > .icon{display:none!important}
+html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready[aria-current] > .nav-art{
+ transform:translateY(-2px) scale(1.045);filter:var(--nav-art-pigment,none) drop-shadow(0 2px 1px #0004);
+}
+html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act]:not(.nav-art-ready)[aria-current] > .nav-letter{
+ transform:translateY(-1px);text-shadow:0 1px 0 #0002!important;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html[data-design-world]:root:not(.reduce-motion) #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready:hover > .nav-art{transform:translateY(-2px) scale(1.04)}
+ html[data-design-world]:root:not(.reduce-motion) #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready[aria-current]:hover > .nav-art{transform:translateY(-3px) scale(1.055)}
+ html[data-design-world]:root:not(.reduce-motion) #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready:active > .nav-art{transform:translateY(1px)}
+}
+html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act]:focus-visible{outline:2px solid var(--world-focus,var(--green))!important;outline-offset:2px}
+@media(max-width:520px){
+ html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready > .nav-art{width:min(var(--nav-art-width,84px),100%);max-height:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act] > .nav-art{transition:none!important;transform:none!important}
+}
+html[data-design-world].reduce-motion:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act] > .nav-art{transition:none!important;transform:none!important}
+/* Accessibility: don't replace scalable text with fixed raster letters. */
+html:is([data-text-size="Large"],[data-text-size="Extra large"])[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready > .nav-art{display:none}
+html:is([data-text-size="Large"],[data-text-size="Extra large"])[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready > .nav-letter{
+ position:static;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;
+}
+@media(prefers-contrast:more),(forced-colors:active){
+ html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready > .nav-art{display:none!important}
+ html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act].nav-art-ready > .nav-letter{position:static;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;color:currentColor!important}
+ html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act][aria-current]{outline:2px solid currentColor!important;outline-offset:2px}
+}
+@media(forced-colors:active){html[data-design-world]:root #bar#bar .top nav[aria-label="Main"] > .btn.navlink[data-act]{color:ButtonText!important}}

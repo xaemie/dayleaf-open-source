@@ -28,7 +28,7 @@ function app(type=0,theme='auto',hostname='site.local'){
 }
 
 test('audio creation is a real profile-specific studio with one main action and three accessible choices',()=>{
- for(const [type,theme,art] of [[0,'auto','explorer-raised.webp'],[1,'auto','planner-raised.webp'],[2,'auto','maker-raised.webp'],[3,'auto','storyteller-raised.webp'],[null,'original','raised-hero-leaf.webp'],[0,'original','explorer-raised.webp'],[0,'storyteller','explorer-raised.webp']]){
+ for(const [type,theme,art] of [[0,'auto','artwork/explorer-gallery.webp'],[1,'auto','artwork/planner-gallery.webp'],[2,'auto','maker-raised.webp'],[3,'auto','artwork/storyteller-gallery.webp'],[null,'original','raised-hero-leaf.webp'],[0,'original','artwork/explorer-gallery.webp'],[0,'storyteller','artwork/explorer-gallery.webp']]){
   const appView=app(type,theme);appView.actions.audioWorkshop()
   assert.equal(appView.title,'Create audio in Day Leaf')
   assert.ok(appView.modal.classes.has('audio-studio-dialog'))

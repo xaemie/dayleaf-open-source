@@ -103,11 +103,24 @@ const DayleafReader=(()=>{
     if(!opf||!z.entries.has(opf))throw Error('EPUB package file missing.')
     const book=xml(await z.read(opf)),manifest=elements(book,'manifest')[0],spine=elements(book,'spine')[0]
     if(!manifest||!spine)throw Error('EPUB reading order missing.')
-    const items=new Map(elements(manifest,'item').map(n=>[n.getAttribute('id'),{file:path(opf,n.getAttribute('href')),type:n.getAttribute('media-type')}]))
+    const items=new Map(elements(manifest,'item').map(n=>[n.getAttribute('id'),{file:path(opf,n.getAttribute('href')),type:n.getAttribute('media-type'),properties:n.getAttribute('properties')||''}]))
     const refs=elements(spine,'itemref').filter(n=>n.getAttribute('linear')!=='no').map(n=>items.get(n.getAttribute('idref'))).filter(x=>x?.file&&z.entries.has(x.file)&&['application/xhtml+xml','text/html'].includes(x.type))
     if(!refs.length||refs.length>2000)throw Error('No supported reading sections or too many sections.')
     const chapters=refs.map((x,i)=>({key:x.file,title:'Section '+(i+1)}))
-    async function chapter(index){
+    const labels=new Map()
+    const nav=[...items.values()].find(x=>x.properties.split(/\s+/).includes('nav'))
+    if(nav?.file&&z.entries.has(nav.file))try{
+      const doc=chapterDocument(await z.read(nav.file)),toc=elements(doc,'nav').find(n=>String(n.getAttribute('epub:type')||n.getAttribute('type')||'').split(/\s+/).includes('toc'))
+      for(const a of elements(toc||doc,'a').slice(0,2000)){const file=path(nav.file,a.getAttribute('href')),label=trim(a.textContent).slice(0,500);if(file&&label&&!labels.has(file))labels.set(file,label)}
+    }catch{}
+    const ncx=items.get(spine.getAttribute('toc'))
+    if(ncx?.file&&z.entries.has(ncx.file))try{
+      const doc=xml(await z.read(ncx.file));for(const point of elements(doc,'navPoint').slice(0,2000)){const label=trim(elements(point,'navLabel')[0]?.textContent).slice(0,500),file=path(ncx.file,elements(point,'content')[0]?.getAttribute('src'));if(file&&label&&!labels.has(file))labels.set(file,label)}
+    }catch{}
+    for(const c of chapters)if(labels.has(c.key))c.title=labels.get(c.key)
+    const rasterTypes=new Set(['image/png','image/jpeg','image/jpg','image/webp'])
+    const rasterFiles=new Map([...items.values()].filter(x=>rasterTypes.has(x.type)&&x.file&&z.entries.has(x.file)).map(x=>[x.file,x.type]))
+    async function chapter(index,{includeImages=true}={}){
       const ref=refs[index];if(!ref)throw Error('Section missing.')
       const doc=chapterDocument(await z.read(ref.file)),body=elements(doc,'body')[0]||doc
       if(!body)throw Error('EPUB reading text missing.')
@@ -119,7 +132,29 @@ const DayleafReader=(()=>{
       const all=Array.from(body.querySelectorAll('*')).filter(el=>blockNames.has(el.localName)&&!Array.from(el.querySelectorAll('*')).some(child=>blockNames.has(child.localName)))
       const blocks=all.map(el=>trim(el.textContent).replace(/[\t\n\r ]+/g,' ')).filter(Boolean)
       const text=blocks.length?blocks.join('\n\n'):trim(body.textContent)
-      return {title,pages:pageText(text)}
+      const pages=pageText(text),illustrations=[]
+      // Preserve text page boundaries and saved reading positions. Display only
+      // bounded, declared original raster images alongside nearby text.
+      if(includeImages&&pages.length&&typeof DayleafCovers!=='undefined'){
+        let bytes=0;const seen=new Set()
+        for(const img of elements(body,'img').slice(0,30)){
+          if(illustrations.length>=6||bytes>=8*MiB)break
+          const href=img.getAttribute('src'),file=path(ref.file,href),declared=rasterFiles.get(file)
+          if(!declared||seen.has(file))continue
+          seen.add(file)
+          try{
+            const raw=await z.readBytes(file),info=DayleafCovers.rasterInfo(raw)
+            if(!info||info.mime!==(declared==='image/jpg'?'image/jpeg':declared)||bytes+raw.byteLength>8*MiB)continue
+            const preceding=all.filter(el=>el.compareDocumentPosition(img)&4).pop()
+            const anchor=trim(preceding?.textContent).replace(/[\t\n\r ]+/g,' ').slice(0,64)
+            let page=anchor?pages.findIndex(p=>p.includes(anchor)):-1
+            if(page<0)page=0
+            bytes+=raw.byteLength
+            illustrations.push({page,anchor,alt:trim(img.getAttribute('alt')).slice(0,300),blob:new Blob([raw],{type:info.mime})})
+          }catch{}
+        }
+      }
+      return {title,pages,illustrations}
     }
     return {mode:'epub',title:trim(elements(book,'title')[0]?.textContent).slice(0,150),chapters,chapter}
   }
@@ -178,7 +213,8 @@ const DayleafReader=(()=>{
       if(!image&&!text)throw Error('This PDF page could not be displayed.')
       return {title:chapters[index].title,pages:[text],image}
     }
-    return {mode:'pdf',chapters,chapter,close}
+    async function searchText(index){if(closed||signal?.aborted)return '';let page,timer;try{page=await Promise.race([doc.getPage(index+1),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Could not search this PDF page.')),1500)})]);clearTimeout(timer);const result=await Promise.race([page.getTextContent(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Could not search this PDF page.')),1500)})]);return result.items.map(x=>(x.str||'')+(x.hasEOL?'\n':' ')).join('').trim()}catch{return ''}finally{clearTimeout(timer)}}
+    return {mode:'pdf',chapters,chapter,searchText,close}
   }
   function pageText(text,limit=2200){
     const blocks=trim(text).replace(/\r\n?/g,'\n').split(/\n\s*\n/).filter(x=>x.trim())
@@ -217,10 +253,10 @@ if(typeof module!=='undefined')module.exports=DayleafReader
 // The app's existing IndexedDB shelf remains the sole authority for materials,
 // notes and reading positions. No URLs from files are rendered or opened.
 if(typeof actions!=='undefined'){
-  let reading=null,seq=0,openingController=null,openingBook=null,readerImageURL=null,readerImageBlob=null
+  let reading=null,seq=0,openingController=null,openingBook=null,readerImageURL=null,readerImageBlob=null,readerIllustrationURLs=[]
   const localDocument=m=>!!m?.file&&/\.(txt|md|csv|docx|odt|pptx)$/i.test(m.filename||'')
   const canRead=m=>DayleafReader.isEpub(m)||DayleafReader.isPdf(m)||localDocument(m)||Materials.passages(m).some(p=>String(p.text||'').trim())
-  function discardReader(){seq++;openingController?.abort();openingController=null;openingBook?.close?.();reading?.book?.close?.();openingBook=reading=null;if(readerImageURL)URL.revokeObjectURL(readerImageURL);readerImageURL=readerImageBlob=null}
+  function discardReader(){if(typeof DayleafReadingExperience!=='undefined')DayleafReadingExperience.dispose();seq++;openingController?.abort();openingController=null;openingBook?.close?.();reading?.book?.close?.();openingBook=reading=null;if(readerImageURL)URL.revokeObjectURL(readerImageURL);readerImageURL=readerImageBlob=null;for(const u of readerIllustrationURLs)URL.revokeObjectURL(u);readerIllustrationURLs=[]}
   modal.addEventListener('close',()=>{if(!modal.open)discardReader()})
   const readerState=m=>m?.readerState&&typeof m.readerState==='object'?m.readerState:{}
   const noteRows=m=>Array.isArray(readerState(m).notes)?readerState(m).notes.filter(n=>n&&typeof n.text==='string'&&n.text.trim()&&n.text.length<=1000&&typeof n.key==='string'&&Number.isInteger(n.page)&&n.page>=0).slice(0,100):[]
@@ -228,9 +264,10 @@ if(typeof actions!=='undefined'){
   globalThis.readerRoomRows=function(q){
     const eligible=data.materials.filter(canRead),filtered=eligible.filter(m=>[m.title,m.filename,m.author,m.subject,typeof DayleafBookMetadata!=='undefined'?DayleafBookMetadata.searchText(m):''].join(' ').toLowerCase().includes(String(q||'').toLowerCase().trim()))
     const count=$('#library-result-count');if(count)count.textContent=plural(filtered.length,'document')
-    return filtered.length?'<div class="reader-shelf">'+filtered.map(m=>{
+    filtered.sort((a,b)=>String(readerState(b).updatedAt||'').localeCompare(String(readerState(a).updatedAt||'')))
+    return filtered.length?'<div class="reader-shelf">'+filtered.map((m,index)=>{
       const state=readerState(m),ready=typeof state.key==='string',meta=DayleafReader.isEpub(m)?'EPUB book':DayleafReader.isPdf(m)?'PDF book':'Text reading'
-      return '<article class="reader-book"><div class="reader-book-art'+(canHaveBookCover(m)?' book-cover-slot" data-book-cover-id="'+esc(m.id):'')+'" aria-hidden="true">'+I('book',26)+'</div><div class="reader-book-copy"><h3 class="reader-book-title"'+bookTitleAttrs(m)+'>'+esc(bookDisplayTitle(m))+'</h3>'+(canHaveBookCover(m)?'<p class="reader-book-authors"'+bookAuthorAttrs(m)+'>'+esc(bookDisplayAuthor(m))+'</p>':'')+'<p>'+esc(meta+(ready?' · Saved reading place':''))+'</p></div>'+button('openReader',ready?'Continue reading':'Read document','book','primary','data-id="'+esc(m.id)+'"')+'</article>'
+      return '<article class="reader-book'+(index===0&&ready&&!String(q||'').trim()?' gallery-reader-recent':'')+'"><div class="reader-book-art'+(canHaveBookCover(m)?' book-cover-slot" data-book-cover-id="'+esc(m.id):'')+'" aria-hidden="true">'+I('book',26)+'</div><div class="reader-book-copy"><h3 class="reader-book-title"'+bookTitleAttrs(m)+'>'+esc(bookDisplayTitle(m))+'</h3>'+(canHaveBookCover(m)?'<p class="reader-book-authors"'+bookAuthorAttrs(m)+'>'+esc(bookDisplayAuthor(m))+'</p>':'')+'<p>'+esc(meta+(ready?' · Saved reading place':''))+'</p></div>'+button('openReader',ready?'Continue reading':'Read document','book','primary','data-id="'+esc(m.id)+'"')+'</article>'
     }).join('')+'</div>':emptyState(q?'No matching documents':'Your reading room',q?'Try a different title.':'Add an EPUB, PDF, Word document or a note. Read it here whenever you want.',button('add','Add to library','plus','primary'))
   }
   async function persist(r,extra={}){
@@ -247,7 +284,7 @@ if(typeof actions!=='undefined'){
     if(reading!==r||!modal.open||!$('#reader-content'))return
     $('#reader-section').textContent=r.current.title
     $('#reader-location').textContent=r.book.mode==='pdf'?'PDF page '+(r.index+1)+' of '+r.book.chapters.length:'Section '+(r.index+1)+' of '+r.book.chapters.length+' · Page '+(r.page+1)+' of '+r.current.pages.length
-    const article=$('#reader-content');article.replaceChildren()
+    const article=$('#reader-content');for(const u of readerIllustrationURLs)URL.revokeObjectURL(u);readerIllustrationURLs=[];article.replaceChildren()
     article.style.setProperty('--reader-font',r.font+'px')
     const text=String(r.current.pages[r.page]||'')
     const formatNote=$('.reader-format-note')
@@ -260,7 +297,10 @@ if(typeof actions!=='undefined'){
       if(text){const details=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');details.className='reader-pdf-transcript';summary.textContent='Selectable page text';p.textContent=text;details.append(summary,p);article.append(details)}
     }else{
       if(readerImageURL)URL.revokeObjectURL(readerImageURL);readerImageURL=readerImageBlob=null
-      for(const para of text.split(/\n\s*\n/)){if(!para.trim())continue;const p=document.createElement('p');p.textContent=para;article.append(p)}
+      const images=(r.current.illustrations||[]).filter(x=>x.page===r.page),done=new Set()
+      function showPicture(x){const url=URL.createObjectURL(x.blob);readerIllustrationURLs.push(url);const figure=document.createElement('figure'),img=document.createElement('img');figure.className='reader-illustration';img.src=url;img.alt=x.alt||'Original book illustration';figure.append(img);article.append(figure);done.add(x)}
+      for(const para of text.split(/\n\s*\n/)){if(!para.trim())continue;const p=document.createElement('p');p.textContent=para;article.append(p);for(const x of images)if(!done.has(x)&&x.anchor&&para.includes(x.anchor))showPicture(x)}
+      for(const x of images)if(!done.has(x))showPicture(x)
     }
     const select=$('#reader-section-select');if(select) {select.value=String(r.index);const option=select.options?.[r.index];if(option)option.textContent=r.current.title;for(const i of r.book.unreadable||[])if(select.options[i])select.options[i].disabled=true}
     $('#reader-font').value=String(r.font)
@@ -270,7 +310,8 @@ if(typeof actions!=='undefined'){
     $('#reader-note').value=noteRows(material(r.id)).find(n=>n.key===r.book.chapters[r.index].key&&n.page===r.page)?.text||''
     $('#reader-save-note').disabled=r.busy||r.demo
     $('#reader-page').value=String((r.book.mode==='pdf'?r.index:r.page)+1);$('#reader-page').max=String(r.book.mode==='pdf'?r.book.chapters.length:r.current.pages.length);$('#reader-page').disabled=r.busy
-    if(focus){article.focus({preventScroll:true});article.scrollIntoView({block:'nearest',behavior:'instant'})}
+    if(typeof DayleafReadingExperience!=='undefined')DayleafReadingExperience.update(r)
+    if(focus){article.focus({preventScroll:true});if(!modal.classList.contains('reader-immersive'))article.scrollIntoView({block:'nearest',behavior:'instant'})}
   }
   async function move(r,index,page){
     if(!r||r.busy||reading!==r||!Number.isInteger(index)||!Number.isInteger(page)||index<0||index>=r.book.chapters.length||page< -1)return
@@ -337,7 +378,8 @@ if(typeof actions!=='undefined'){
     if(!found.current){readerRecovery(m,originalIssue||'This document has no readable page that Dayleaf can display.');return}
     const current=found.current,page=found.index===saved.index?Math.min(saved.page,current.pages.length-1):0
     const r={...saved,index:found.index,id,book,current,page,demo:!!m.demo,busy:false,signal,initialSkipped:found.skipped||0};reading=r;openingBook=null
-    show(bookDisplayTitle(m),'<section class="reader-room">'+(canHaveBookCover(m)?'<p class="reader-book-byline">'+esc(bookDisplayAuthor(m))+'</p>':'')+'<div class="reader-toolbar"><label>Section<select id="reader-section-select">'+book.chapters.map((c,i)=>'<option value="'+i+'">'+esc(c.title)+'</option>').join('')+'</select></label><label>Text size<select id="reader-font">'+[16,18,20,24].map(n=>'<option value="'+n+'">'+n+' px</option>').join('')+'</select></label></div><p id="reader-location" aria-live="polite"></p><div class="reader-paper"><h3 id="reader-section"></h3><article id="reader-content" tabindex="0" aria-label="Reading text"></article></div><div class="reader-pagination">'+button('readerPrev','Previous page','left','outline','id="reader-prev"')+'<label>Page<input id="reader-page" type="number" min="1" step="1"></label>'+button('readerNext','Next page','right','primary','id="reader-next"')+'</div><p class="reader-format-note hint">'+esc(modeNote|| (book.mode==='epub'?'EPUB text, in the book’s reading order. Image-only and unreadable sections are skipped. Pictures and original layouts are not shown.':book.mode==='pdf'?'Original PDF page displayed locally. Use Zoom in or the selectable text when available.':'Text extracted previously. Some pages or layouts may be missing.'))+'</p><p id="reader-status" class="hint" role="status">Saving your reading place…</p><details class="reader-notes"><summary>My note for this page</summary><label>Write a note<textarea id="reader-note" maxlength="1000" rows="3" placeholder="What did you learn here?"></textarea></label>'+button('readerSaveNote','Save note','check','outline','id="reader-save-note"')+'<p class="hint">Clear and save to remove this note. Notes stay with your document.</p></details>'+foot(button('readerBack','Material details','book','text','data-id="'+esc(id)+'"'),m.file?button('downloadFile','Download original','download','text','data-id="'+esc(id)+'"'):'',DayleafReader.isPdf(m)&&book.mode!=='pdf'?button('openReader','Read original PDF','book','outline','data-id="'+esc(id)+'" data-mode="pdf"'):DayleafReader.isPdf(m)&&book.mode==='pdf'&&parts.length?button('openReader','Read extracted text','','outline','data-id="'+esc(id)+'" data-mode="text"'):'',DayleafReader.isEpub(m)&&book.mode==='text'?button('openReader','Try original EPUB','book','outline','data-id="'+esc(id)+'" data-mode="epub"'):'',button('close','Done'))+'</section>',null,true)
+    show(bookDisplayTitle(m),'<section class="reader-room">'+(canHaveBookCover(m)?'<p class="reader-book-byline">'+esc(bookDisplayAuthor(m))+'</p>':'')+'<div class="reader-toolbar"><label>Section<select id="reader-section-select">'+book.chapters.map((c,i)=>'<option value="'+i+'">'+esc(c.title)+'</option>').join('')+'</select></label><label>Text size<select id="reader-font">'+[16,18,20,24].map(n=>'<option value="'+n+'">'+n+' px</option>').join('')+'</select></label></div><p id="reader-location" aria-live="polite"></p><div class="reader-paper"><h3 id="reader-section"></h3><article id="reader-content" tabindex="0" aria-label="Reading text"></article></div><div class="reader-pagination">'+button('readerPrev','Previous page','left','outline','id="reader-prev"')+'<label>Page<input id="reader-page" type="number" min="1" step="1"></label>'+button('readerNext','Next page','right','primary','id="reader-next"')+'</div><p class="reader-format-note hint">'+esc(modeNote|| (book.mode==='epub'?'EPUB text, in the book’s reading order. Image-only and unreadable sections are skipped. Supported original PNG, JPEG and WebP illustrations may accompany the reflowed text. Original complex layouts are not reproduced.':book.mode==='pdf'?'Original PDF page displayed locally. Use Zoom in or the selectable text when available.':'Text extracted previously. Some pages or layouts may be missing.'))+'</p><p id="reader-status" class="hint" role="status">Saving your reading place…</p><details class="reader-notes"><summary>My note for this page</summary><label>Write a note<textarea id="reader-note" maxlength="1000" rows="3" placeholder="What did you learn here?"></textarea></label>'+button('readerSaveNote','Save note','check','outline','id="reader-save-note"')+'<p class="hint">Clear and save to remove this note. Notes stay with your document.</p></details>'+foot(button('readerBack','Material details','book','text','data-id="'+esc(id)+'"'),m.file?button('downloadFile','Download original','download','text','data-id="'+esc(id)+'"'):'',DayleafReader.isPdf(m)&&book.mode!=='pdf'?button('openReader','Read original PDF','book','outline','data-id="'+esc(id)+'" data-mode="pdf"'):DayleafReader.isPdf(m)&&book.mode==='pdf'&&parts.length?button('openReader','Read extracted text','','outline','data-id="'+esc(id)+'" data-mode="text"'):'',DayleafReader.isEpub(m)&&book.mode==='text'?button('openReader','Try original EPUB','book','outline','data-id="'+esc(id)+'" data-mode="epub"'):'',button('close','Done'))+'</section>',null,true)
+    if(typeof DayleafReadingExperience!=='undefined')DayleafReadingExperience.mount(r,{dialog:modal,state:()=>readerState(material(r.id)),persist,move,prev:()=>actions.readerPrev(),next:()=>actions.readerNext(),toast,fail})
     $('#reader-section-select').onchange=e=>move(r,Number(e.target.value),0)
     $('#reader-page').onchange=e=>{const n=e.target.valueAsNumber,pdf=r.book.mode==='pdf',max=pdf?r.book.chapters.length:r.current.pages.length;if(!Number.isInteger(n)||n<1||n>max){e.target.value=String((pdf?r.index:r.page)+1);return}if(pdf)move(r,n-1,0);else move(r,r.index,n-1)}
     $('#reader-font').onchange=async e=>{const font=Number(e.target.value);if(![16,18,20,24].includes(font)||r.busy)return;r.font=font;$('#reader-content').style.setProperty('--reader-font',font+'px');try{await persist(r)}catch(error){fail(error)}}

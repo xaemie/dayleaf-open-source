@@ -1,0 +1,186 @@
+/* Dayleaf redesign gallery · account and settings.
+   Plain page surfaces, raised transparent artwork, slim accessible rows.
+   The current learning world's accent stays intact; all values come from live state. */
+html[data-design-world] dialog.profile-refined:has(.gallery-account){
+  --ga-surface:color-mix(in srgb,#081b15 83%,var(--theme-secondary,#16382a));
+  --ga-deep:color-mix(in srgb,#050e0c 86%,var(--theme-deep,#07150f));
+  --ga-text:#f1f5f1;--ga-muted:#b7c8c0;--ga-accent:#b7f18d;
+  color:var(--ga-text);background:linear-gradient(145deg,var(--ga-surface),var(--ga-deep) 78%)!important;
+  width:min(1160px,calc(100vw - 70px));max-width:none;
+  max-height:calc(100dvh - 42px);border:1px solid #83a89522;border-radius:22px;
+  box-shadow:0 20px 60px #0005;overflow:auto;scrollbar-width:thin;
+}
+html[data-design-world="secret-drawer"] dialog.profile-refined:has(.gallery-account),
+html[data-design-world="leaf-leather"] dialog.profile-refined:has(.gallery-account),
+html[data-design-world="paper-theatre"] dialog.profile-refined:has(.gallery-account){
+ --ga-surface:#231b13;--ga-deep:#10140e;--ga-accent:#efdc9e;
+}
+html[data-design-world="living-book"] dialog.profile-refined:has(.gallery-account),
+html[data-design-world="silk-current"] dialog.profile-refined:has(.gallery-account),
+html[data-design-world="emerald-stitch"] dialog.profile-refined:has(.gallery-account){
+ --ga-surface:color-mix(in srgb,#281d28 40%,#0b2119);--ga-deep:#10120e;--ga-accent:#c4ecad;
+}
+html[data-design-world] dialog.profile-refined:has(.gallery-account) .dialog-head{
+ background:transparent!important;border:0;box-shadow:none;padding:9px clamp(18px,3.2vw,36px) 0;justify-content:flex-end;
+}
+html[data-design-world] dialog.profile-refined:has(.gallery-account) .dialog-head h2{
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+html[data-design-world] dialog.profile-refined:has(.gallery-account) .dialog-head .iconbtn{
+ color:var(--ga-text);background:transparent;box-shadow:none;border:0;
+}
+html[data-design-world] dialog.profile-refined:has(.gallery-account) form{
+ display:block;padding:0 clamp(18px,5.8vw,72px) clamp(28px,5.5vw,70px);background:transparent;
+}
+.gallery-account{min-width:0;max-width:1016px;margin-inline:auto}
+.gallery-account-back{margin-bottom:clamp(24px,5vw,70px);min-height:36px;display:flex;align-items:center}
+html[data-design-world] dialog.profile-refined .gallery-account-back .btn{
+ min-height:44px;min-width:0;padding:0 8px 0 0;background:none!important;color:var(--ga-accent)!important;border:0!important;box-shadow:none!important;font-size:.88rem;
+}
+.gallery-account-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,7vw,110px);align-items:start}
+.gallery-account-intro,.gallery-account-content{min-width:0}
+.gallery-account-title{
+ margin:8px 0 12px!important;font-family:Georgia,'Times New Roman',serif!important;
+ font-size:clamp(2.05rem,4vw,3.25rem)!important;font-weight:400!important;line-height:1.08!important;
+ letter-spacing:-.04em;color:var(--ga-text)!important
+}
+.gallery-account .kicker,.gallery-account-section{
+ color:var(--ga-accent)!important;text-transform:uppercase;letter-spacing:.145em!important;
+ font-family:var(--sans,system-ui)!important;font-weight:650;font-size:.67rem!important;margin:0 0 10px;line-height:1.45;
+}
+.gallery-account-section{color:var(--ga-muted)!important;margin:3px 0 20px!important}
+.gallery-account p,.gallery-account .hint,.gallery-account .notice,.gallery-account small{color:var(--ga-muted)!important;line-height:1.55}
+.gallery-account-intro>p{max-width:40ch;font-size:.98rem;margin:0 0 18px}
+.gallery-account-art{
+ display:block;max-width:100%;width:min(94%,300px);height:clamp(150px,21vw,295px);object-fit:contain;
+ margin:clamp(22px,5vw,55px) auto 0;background:none!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 15px 19px #0006);
+}
+.gallery-account-content{display:grid;gap:14px;align-content:start}
+.gallery-account-rows,.gallery-account .profile-hub-grid{display:grid;grid-template-columns:1fr;gap:3px;margin:0}
+.gallery-account-row{
+ all:unset;display:grid;grid-template-columns:42px minmax(0,1fr) 20px;align-items:center;gap:13px;
+ padding:10px 6px 10px 0;color:var(--ga-text);font:inherit;min-height:49px;
+ border-radius:12px;cursor:pointer;box-sizing:border-box;text-align:left;min-width:0;
+ transition:background .18s ease
+}
+.gallery-account-row:hover,.gallery-account-row:focus-visible{
+ background:color-mix(in srgb,var(--ga-accent) 8%,transparent);outline:2px solid transparent
+}
+.gallery-account-row:focus-visible{outline-color:var(--ga-accent);outline-offset:2px}
+.gallery-account-icon{
+ width:38px;height:38px;border-radius:50%;color:#c3e5d3;background:color-mix(in srgb,#7eae9b 19%,transparent);
+ display:grid;place-items:center;flex:none
+}
+.gallery-account-arrow{color:var(--ga-muted);display:grid;place-items:center}
+.gallery-account-copy{display:grid;gap:3px;min-width:0}
+.gallery-account-copy strong{font-size:1rem;font-weight:650;color:var(--ga-text);line-height:1.25;overflow-wrap:anywhere}
+.gallery-account-copy small{font-size:.88rem;line-height:1.35;overflow-wrap:anywhere}
+html[data-design-world] dialog.profile-refined .gallery-account :is(.profile-hub-card,.profile-option,.profile-device-summary,.profile-goal-card,.notice,.gallery-setting-controls,.gallery-install-status){
+ background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:var(--ga-text)!important;
+ padding:8px 0!important;margin:0!important;min-width:0
+}
+.gallery-account .profile-device-summary{display:grid;grid-template-columns:auto 1fr}
+.gallery-account .profile-device-summary h3,.gallery-account h3:not(.gallery-account-section){color:var(--ga-text)!important}
+.gallery-account .profile-option summary{border-bottom:1px solid #a6cbb51d!important}
+.gallery-account .profile-option dl{min-width:0}
+.gallery-account .profile-option dd{overflow-wrap:anywhere}
+.gallery-account label{color:var(--ga-text)!important;gap:9px;font-size:.93rem}
+html[data-design-world] dialog.profile-refined .gallery-account :is(input:not([type=checkbox],[type=radio]),select,textarea){
+ color:var(--ga-text)!important;background:#162a25!important;border:1px solid #8cb8a34a!important;border-radius:11px!important;box-shadow:none!important;
+ min-height:44px
+}
+.gallery-account option{color:#fff;background:#162a25}
+.gallery-account :is(input[type=checkbox],input[type=radio]){accent-color:var(--ga-accent);width:21px;height:21px;flex:none}
+.gallery-account input:focus-visible,.gallery-account select:focus-visible,.gallery-account textarea:focus-visible{outline:2px solid var(--ga-accent);outline-offset:2px}
+.gallery-account label.choice{display:flex;align-items:center;gap:13px;min-height:44px;padding:8px 0}
+.gallery-account label.choice>span{display:grid;gap:4px}
+.gallery-account .fields{display:grid;gap:15px;grid-template-columns:1fr}
+.gallery-account .actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+html[data-design-world] dialog.profile-refined .gallery-account .btn:not(.primary):not(.danger){
+ color:var(--ga-accent)!important;background:transparent!important;border:0!important;box-shadow:none!important;
+ min-height:44px;border-radius:100px;padding:7px 10px;text-decoration:none
+}
+html[data-design-world] dialog.profile-refined .gallery-account .btn.primary{
+ flex:1 1 auto;min-height:46px;line-height:1.2;padding:9px 20px!important;font-size:.94rem!important;
+ border:1px solid #e3ffbd!important;border-radius:100px!important;background:linear-gradient(180deg,#d9ffb4,var(--ga-accent) 70%,#a4e976)!important;
+ color:#14250e!important;box-shadow:none!important;text-shadow:none!important;font-weight:700
+}
+html[data-design-world] dialog.profile-refined .gallery-account .btn.primary::before,
+html[data-design-world] dialog.profile-refined .gallery-account .btn.primary::after{display:none!important}
+.gallery-account .btn:focus-visible{outline:2px solid var(--ga-accent);outline-offset:3px}
+.gallery-style-screen>p{margin:0 0 25px}
+.gallery-style-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin:24px 0 25px}
+.gallery-style-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-width:0}
+.gallery-style-card img{grid-column:1/-1;display:block;width:100%;aspect-ratio:1.35;object-fit:contain;background:none!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 8px 10px #0005)}
+.gallery-style-card h3{font-family:Georgia,'Times New Roman',serif!important;font-weight:400;font-size:1.25rem!important;margin:0!important}
+.gallery-style-card p{font-size:.88rem;margin:5px 0 0}
+.gallery-style-status{display:block;width:19px;height:19px;border-radius:50%;border:1px solid #8a9f9566}
+.is-current .gallery-style-status{color:#173618;background:var(--ga-accent);border-color:transparent;display:grid;place-items:center}
+.gallery-style-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.gallery-style-actions>.btn.primary{flex:0 1 260px!important}
+.gallery-style-screen>.gallery-account-rows{max-width:520px;margin-bottom:12px}
+.gallery-world-choices{display:grid;grid-template-columns:1fr;gap:9px}
+.gallery-world-choice{display:grid;grid-template-columns:22px 54px minmax(0,1fr);align-items:center;gap:12px!important;cursor:pointer;min-height:64px;border-radius:12px;padding:5px 0}
+.gallery-world-choice:focus-within{outline:2px solid var(--ga-accent);outline-offset:2px}
+.gallery-world-choice strong,.gallery-world-choice small{display:block;overflow-wrap:anywhere}
+.gallery-world-choice small{font-size:.81rem;line-height:1.35;margin-top:4px}
+.gallery-world-swatch{width:48px;height:48px;border-radius:50%;background:radial-gradient(ellipse at 25% 15%,#b6ffcf,#236a56 43%,#05251c 86%);border:1px solid #bce2c566;box-shadow:inset 0 0 10px #ffffff23}
+.gallery-world-swatch[data-world="light-prism"]{background:linear-gradient(140deg,#fff,#ccebe7 50%,#618d7e 51%,#132f2c)}
+.gallery-world-swatch[data-world="obsidian-observatory"],.gallery-world-swatch[data-world="ink-garden"]{background:linear-gradient(145deg,#51615c,#101313 55%,#040907)}
+.gallery-world-swatch[data-world="jade-dominoes"]{background:radial-gradient(ellipse at 15% 10%,#d6ffe0,#689875 60%,#406348)}
+.gallery-world-swatch[data-world="magnetic-desk"]{background:repeating-linear-gradient(125deg,#839b97 0 2px,#c4d5d1 3px,#8caaa2 5px)}
+.gallery-world-swatch[data-world="secret-drawer"]{background:repeating-linear-gradient(135deg,#a47755 0 6px,#9c6747 8px,#795136 14px)}
+.gallery-world-swatch[data-world="leaf-leather"],.gallery-world-swatch[data-world="pressed-nature"]{background:linear-gradient(145deg,#a7ba80,#687a45 50%,#324423)}
+.gallery-world-swatch[data-world="paper-theatre"],.gallery-world-swatch[data-world="pearl-garden"]{background:linear-gradient(145deg,#fff8e1,#e6d7b5 60%,#b09d8b)}
+.gallery-world-swatch[data-world="living-book"]{background:linear-gradient(145deg,#ead3ac,#b29070 55%,#82694c)}
+.gallery-world-swatch[data-world="silk-current"]{background:linear-gradient(120deg,#92d9c5,#447e71,#94c6b0,#234b42)}
+.gallery-world-swatch[data-world="emerald-stitch"]{background:repeating-linear-gradient(135deg,#2d654a 0 3px,#2f6c52 4px,#184733 6px)}
+.gallery-world-swatch[data-world="botanical-porcelain"]{background:radial-gradient(ellipse at 22% 15%,#fff,#dcf4eb 50%,#8bac9f 80%)}
+.gallery-readable-example{color:var(--ga-text);background:none;padding:14px 0}
+.gallery-readable-example p{font-size:1rem}
+.gallery-readable-example[data-size="Large"] p{font-size:1.23rem}
+.gallery-readable-example[data-size="Extra large"] p{font-size:1.45rem}
+html[data-design-world] dialog.profile-refined:has(.gallery-account) .error:not([hidden]){margin:0 0 18px}
+/* Existing edit and lesson feedback stay functional, using the same spacing and type. */
+html[data-design-world] dialog.profile-edit-dialog,html[data-design-world] dialog.profile-feedback-dialog{
+ --dl-profile-paper:color-mix(in srgb,var(--theme-paper) 82%,var(--theme-deep));
+}
+html[data-design-world] dialog.profile-edit-dialog .profile-option{background:transparent;box-shadow:none;border:0;border-bottom:1px solid var(--theme-edge);border-radius:0}
+html[data-design-world] dialog.profile-refined .theme-raised-cutout{object-fit:contain;background:none!important;box-shadow:none!important;border:0!important}
+@media(max-width:740px){
+ html[data-design-world] dialog.profile-refined:has(.gallery-account){width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;min-height:0;border:0;border-radius:0;margin:0;box-shadow:none}
+ html[data-design-world] dialog.profile-refined:has(.gallery-account) .dialog-head{padding:9px 14px 0}
+ html[data-design-world] dialog.profile-refined:has(.gallery-account) form{padding:0 21px 37px}
+ .gallery-account-back{margin-bottom:21px}
+ .gallery-account-body{grid-template-columns:minmax(0,1fr);gap:26px}
+ .gallery-account-intro{display:grid;grid-template-columns:78px minmax(0,1fr);gap:7px 12px;align-items:center}
+ .gallery-account-intro>.kicker,.gallery-account-intro>.gallery-account-title{grid-column:1/-1}
+ .gallery-account-title{font-size:2.1rem!important;margin:2px 0 10px!important}
+ .gallery-account-intro>p{grid-column:2;grid-row:3;margin:0;font-size:.95rem}
+ .gallery-account-intro:not(:has(.gallery-account-art))>p{grid-column:1/-1}
+ .gallery-account-intro>.gallery-account-art{grid-column:1;grid-row:3;align-self:center;width:76px;height:88px;margin:0}
+ .gallery-account-section{margin-bottom:4px!important}
+ .gallery-account-row{padding-block:12px;min-height:65px;grid-template-columns:40px minmax(0,1fr) 15px;gap:11px}
+ .gallery-account-copy strong{font-size:.98rem}
+ .gallery-account-copy small{font-size:.86rem}
+ .gallery-account-content{gap:12px}
+ .gallery-account .actions{display:grid;grid-template-columns:minmax(0,1fr)}
+ .gallery-style-grid{grid-template-columns:minmax(0,1fr);gap:20px;margin:20px 0 30px}
+ .gallery-style-card{grid-template-columns:86px minmax(0,1fr) auto;gap:15px}
+ .gallery-style-card img{grid-column:auto;width:86px;height:76px;aspect-ratio:auto}
+ .gallery-style-actions{flex-direction:column;align-items:stretch}
+ .gallery-style-actions>.btn.primary{flex:1 1 auto!important}
+}
+@media(prefers-reduced-motion:reduce){.gallery-account-row{transition:none}}
+html.reduce-motion .gallery-account-row{transition:none}
+@media(forced-colors:active){
+ html[data-design-world] dialog.profile-refined:has(.gallery-account){--ga-surface:Canvas;--ga-deep:Canvas;--ga-text:CanvasText;--ga-muted:CanvasText;--ga-accent:LinkText;color:CanvasText!important;background:Canvas!important;border:1px solid CanvasText}
+ html[data-design-world] dialog.profile-refined .gallery-account .btn.primary{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important}
+ .gallery-account-art,.gallery-style-card img{filter:none}
+ .gallery-account-row:focus-visible{outline-color:Highlight}
+}
+.gallery-account .gallery-restore-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;min-height:54px}
+.gallery-account .gallery-restore-row strong{color:var(--ga-text);font-size:1rem}
+.gallery-account .gallery-restore-row span{font-weight:600;color:var(--ga-accent);font-size:.92rem}
+.gallery-account .gallery-restore-row small{grid-column:1/-1;font-size:.86rem}
+.gallery-preferences-preview{display:none}

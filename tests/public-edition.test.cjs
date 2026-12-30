@@ -31,3 +31,14 @@ test('public edition excludes OCR and speech runtimes, keeps PDF reader and manu
  const extractor=read('dist/extractors.js');
  assert.doesNotMatch(extractor,/vendor\/(?:ocr|vosk)\//);
 });
+
+test('new public art is only local generic web images; no private tutorials, originals or runtime assets',()=>{
+ const dir=path.join(root,'dist/artwork');
+ const names=fs.readdirSync(dir).filter(n=>n!=='nav');
+ assert.equal(names.length,13);
+ assert.ok(names.every(n=>n.endsWith('.webp')));
+ assert.equal(fs.readdirSync(path.join(dir,'nav')).length,6);
+ assert.equal(fs.readdirSync(path.join(root,'dist')).some(n=>n.endsWith('.jpg')||n.endsWith('.vtt')||n.endsWith('.mp4')),false);
+ const server=read('scripts/serve.cjs');
+ assert.ok(server.includes(String.raw`artwork\/(?:nav\/)?[a-zA-Z0-9_-]+\.webp`));
+});

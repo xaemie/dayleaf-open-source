@@ -1,0 +1,371 @@
+/* Dayleaf section dividers: one quiet line colour, pulled from the current
+   world ink, and deliberate gutters. No decorative marks or border boxes. */
+html[data-design-world]:root {
+ --dayleaf-section-line:color-mix(in srgb,var(--ink),transparent 78%);
+ --dayleaf-section-space:clamp(18px,3vw,38px);
+}
+@media(forced-colors:active){html[data-design-world]:root{--dayleaf-section-line:CanvasText}}
+/* Calendar and agenda are two distinct work areas. Group their management
+   controls beneath a horizontal rule. Keep all native calendar controls. */
+html[data-design-world]:root #main .schedule-page .schedule-refined{
+ --schedule-cross-gap:clamp(26px,6vw,76px);column-gap:var(--schedule-cross-gap);position:relative;
+}
+@media(min-width:761px){
+ html[data-design-world]:root #main .schedule-page .schedule-refined::after{
+  content:"";position:absolute;pointer-events:none;top:0;bottom:0;
+  left:calc(54% - .04 * var(--schedule-cross-gap));width:1px;background:var(--dayleaf-section-line);
+ }
+}
+html[data-design-world]:root #main .schedule-page .gallery-schedule-quick{border-top:1px solid var(--dayleaf-section-line);padding-top:var(--dayleaf-section-space)}
+html[data-design-world]:root #main .schedule-page :is(.schedule-util,.schedule-allplans){border-top:1px solid var(--dayleaf-section-line)!important;padding-top:var(--dayleaf-section-space)!important}
+@media(max-width:760px){
+ html[data-design-world]:root #main .schedule-page .schedule-refined>.schedule-month{border-top:1px solid var(--dayleaf-section-line)!important;padding-top:26px!important}
+}
+html[data-design-world]:root #modal .gallery-planning-layout{
+ --plan-divider-gap:clamp(24px,5vw,70px);position:relative;column-gap:var(--plan-divider-gap);
+}
+@media(min-width:761px){
+ html[data-design-world]:root #modal .gallery-planning-layout::after{
+  content:"";position:absolute;pointer-events:none;top:0;bottom:0;
+  left:calc(42.5% + .075 * var(--plan-divider-gap));width:1px;background:var(--dayleaf-section-line);
+ }
+}
+@media(max-width:760px){
+ html[data-design-world]:root #modal .gallery-planning-layout>.gallery-planning-controls{
+  border-top:1px solid var(--dayleaf-section-line);padding-top:18px;
+ }
+}
+/* Library & reading separators: match the single-pixel, low-contrast Today cross.
+   Never draw lines around individual books, buttons, pictures or search results. */
+html[data-design-world]:root :is(#main[data-view="library"],#modal:has(.gallery-library-tool-screen,.library-import,.quick-find,.library-evidence-status,#library-group-list,#library-bulk-count)){
+ --gallery-library-divider-ink:color-mix(in srgb,var(--ink),transparent 78%);
+}
+/* Keep the library's title, tabs and search controls together; separate the whole
+   control header from actual results, not from an empty or no-match message. */
+html[data-design-world]:root #main[data-view="library"] .library-top:has(+.library-results>.library-bookshelf,+.library-results>.reader-shelf,+.library-results .source-row,+.library-results .output-row,+.library-results .saved-output){
+ margin-bottom:clamp(12px,2vw,24px);padding-bottom:clamp(10px,1.5vw,18px);
+ border-bottom:1px solid var(--gallery-library-divider-ink)!important;
+}
+/* A genuine in-progress book is its own section only if other books exist below.
+   The extra horizontal gutter is section-level; do not outline the hero or covers. */
+html[data-design-world]:root #main[data-view="library"] .reader-shelf:has(>.gallery-reader-recent~.reader-book){
+ row-gap:clamp(28px,4vw,54px);
+}
+html[data-design-world]:root #main[data-view="library"] .reader-shelf>.gallery-reader-recent:has(~.reader-book)::after{
+ content:"";position:absolute;pointer-events:none;top:auto;
+ bottom:calc(-.5 * clamp(28px,4vw,54px));left:0;right:0;width:auto!important;
+ height:1px;transform:none;opacity:1;border-radius:0;box-shadow:none;
+ background:var(--gallery-library-divider-ink);
+}
+/* On wide tools dialogs the description and artwork are one panel and actual
+   tools are another. The divider belongs in the gutter, not against the artwork. */
+html[data-design-world]:root #modal .gallery-library-tool-screen{
+ --gallery-library-tools-gap:clamp(20px,4vw,44px);
+ gap:var(--gallery-library-tools-gap);
+}
+html[data-design-world]:root #modal .gallery-library-tool-list{
+ position:relative;
+}
+@media(min-width:651px){
+ html[data-design-world]:root #modal .gallery-library-tool-list::before{
+  content:"";position:absolute;pointer-events:none;top:0;bottom:0;
+  left:calc(-.5 * var(--gallery-library-tools-gap));width:1px;
+  background:var(--gallery-library-divider-ink);
+ }
+}
+@media(max-width:650px){
+ html[data-design-world]:root #modal .gallery-library-tool-screen{
+  --gallery-library-tools-gap:22px;
+ }
+ html[data-design-world]:root #modal .gallery-library-tool-list::before{
+  content:"";position:absolute;pointer-events:none;left:0;right:0;
+  top:calc(-.5 * var(--gallery-library-tools-gap));height:1px;
+  background:var(--gallery-library-divider-ink);
+ }
+}
+/* In each import mode, distinguish the one introductory section from the form.
+   Tabs remain borderless apart from their existing active-tab marker. */
+html[data-design-world]:root #modal .library-import>.gallery-import-intro{
+ padding-bottom:clamp(14px,2.5vw,24px);
+ border-bottom:1px solid var(--gallery-library-divider-ink);
+}
+/* Material details: reading/lesson actions and readiness belong together;
+   the independent original-file/notes section begins immediately after that row.
+   Only add when actual source actions exist, so empty wrappers gain no divider. */
+html[data-design-world]:root #modal:has(.library-evidence-status) #form>.library-source-tools:has(>.btn){
+ padding-bottom:clamp(14px,2.4vw,22px);margin-bottom:clamp(12px,2vw,18px);
+ border-bottom:1px solid var(--gallery-library-divider-ink);
+}
+/* Find anything has a distinct search/filter section and results region.
+   A divider before the count is enough; no extra row dividers or borders. */
+html[data-design-world]:root #modal .quick-find:has(.quick-find-results>.quick-find-row) .quick-find-count{
+ border-top:1px solid var(--gallery-library-divider-ink);padding-top:15px;
+}
+/* Group browsing and bulk organising contain search/selection and result
+   sections. Divide only before a nonempty list or after real selections. */
+html[data-design-world]:root #modal #library-group-list:has(>.library-tool-row){
+ border-top:1px solid var(--gallery-library-divider-ink);padding-top:12px;
+}
+html[data-design-world]:root #modal #library-bulk-count+.library-tool-list:has(>.library-bulk-item){
+ border-top:1px solid var(--gallery-library-divider-ink);padding-top:12px;
+}
+/* The reader already has a single footer separator. Keep it quiet and
+   book-paper themed; a cross or vertical rule would split the reading text. */
+html[data-design-world]:root #modal.reader-immersive .reader-bottom{
+ border-top:1px solid color-mix(in srgb,var(--rr-ink),transparent 78%);
+}
+@media(forced-colors:active){
+ html[data-design-world]:root :is(#main[data-view="library"],#modal:has(.gallery-library-tool-screen,.library-import,.quick-find,.library-evidence-status,#library-group-list,#library-bulk-count)){
+  --gallery-library-divider-ink:CanvasText;
+ }
+ html[data-design-world]:root #modal.reader-immersive .reader-bottom{border-color:CanvasText}
+}
+
+/* Match Today's fine section dividers, not card outlines or individual controls. */
+html[data-design-world]:root dialog#modal:is(:has(.gallery-lesson-room),:has(.lesson-kit-dialog),:has(.gallery-lesson-history),:has(.tactile-plan-immediate),.audio-studio-dialog,.saved-audio-dialog){
+  --lesson-divider-ink:color-mix(in srgb,var(--ink),transparent 78%);
+  --lesson-divider-space:clamp(18px,2.5vw,28px);
+}
+/* One vertical gutter line separates the source summary from teaching tools.
+   The lesson starts with an actual source; optional content remains on the right. */
+@media(min-width:721px){
+  html[data-design-world]:root dialog#modal .gallery-lesson-room>.gallery-lesson-intro{
+    position:relative!important;align-self:stretch!important;align-content:start!important;
+    align-items:start!important;max-width:none!important;
+  }
+  html[data-design-world]:root dialog#modal .gallery-lesson-room>.gallery-lesson-intro>div{
+    max-width:38ch;min-width:0;
+  }
+  html[data-design-world]:root dialog#modal .gallery-lesson-room>.gallery-lesson-intro::after{
+    content:"";position:absolute;pointer-events:none;top:0;bottom:0;
+    right:calc(-.5 * var(--gallery-lesson-gap));width:1px;background:var(--lesson-divider-ink);
+  }
+  html[data-design-world]:root dialog#modal .gallery-lesson-room:has(>.session-room-ready)>.session-route-card{
+    border-top:1px solid var(--lesson-divider-ink)!important;padding-top:var(--lesson-divider-space)!important;
+  }
+}
+/* Horizontal divisions mark changes of purpose, not every list item. */
+html[data-design-world]:root dialog#modal .gallery-lesson-room>.session-study-kit,
+html[data-design-world]:root dialog#modal .gallery-lesson-room>.session-next,
+html[data-design-world]:root dialog#modal .gallery-lesson-room>.session-disclosure:not(.session-other-output){
+  border-top:1px solid var(--lesson-divider-ink)!important;padding-top:var(--lesson-divider-space)!important;
+}
+/* NotebookLM source review, instruction review and output attachment remain
+   grouped. A line between the two big steps makes the disclosure easier to find. */
+html[data-design-world]:root dialog#modal .gallery-lesson-room .manual-route .gallery-manual-step+.gallery-manual-step{
+  border-top:1px solid var(--lesson-divider-ink)!important;padding-top:12px!important;margin-top:12px;
+}
+/* Notes and history: section boundaries only, never a rule per excerpt. */
+html[data-design-world]:root dialog#modal .lesson-kit-dialog>:is(.study-kit-points,.study-kit-examples,.session-next,.study-kit-recall,.lesson-scenes),
+html[data-design-world]:root dialog#modal .gallery-lesson-history>.session-disclosure{
+  border-top:1px solid var(--lesson-divider-ink)!important;padding-top:var(--lesson-divider-space)!important;
+}
+/* Audio creation: three mic cutouts remain a single uninterrupted group.
+   Estimate and creation form one group; the optional studio tools form another. */
+html[data-design-world]:root dialog#modal.audio-studio-dialog .as-workspace>.as-format-panel+.as-create,
+html[data-design-world]:root dialog#modal.audio-studio-dialog .as-shell>.gallery-audio-options,
+html[data-design-world]:root dialog#modal.audio-studio-result .as-shell>.as-keep,
+html[data-design-world]:root dialog#modal.audio-studio-result .as-shell>.as-result-next{
+  border-top:1px solid var(--lesson-divider-ink)!important;
+  padding-top:var(--lesson-divider-space)!important;
+}
+/* Saved audio: leave artwork and playback together. The practice section
+   marks the change from listening to doing. Related controls stay grouped. */
+html[data-design-world]:root dialog#modal.saved-audio-dialog .saved-listener>.session-next{
+  border-top:1px solid var(--lesson-divider-ink)!important;
+  padding-top:var(--lesson-divider-space)!important;
+}
+/* Immediate study: duration, choices and advanced learning goal.
+   Do not place rules between duration chips or between each format control. */
+html[data-design-world]:root dialog#modal .tactile-plan-immediate>.quick-duration,
+html[data-design-world]:root dialog#modal .tactile-plan-immediate>.schedule-form-options#start-now-goal{
+  border-top:1px solid var(--lesson-divider-ink)!important;padding-top:var(--lesson-divider-space)!important;
+}
+@media(max-width:720px){
+  html[data-design-world]:root dialog#modal .gallery-lesson-room>.session-room-ready,
+  html[data-design-world]:root dialog#modal .gallery-lesson-room>.session-route-card{
+    border-top:1px solid var(--lesson-divider-ink)!important;padding-top:var(--lesson-divider-space)!important;
+  }
+}
+@media(forced-colors:active){
+  html[data-design-world]:root dialog#modal:is(:has(.gallery-lesson-room),:has(.lesson-kit-dialog),:has(.gallery-lesson-history),:has(.tactile-plan-immediate),.audio-studio-dialog,.saved-audio-dialog){--lesson-divider-ink:CanvasText}
+}
+
+/* Match the Today v0.9.6 separator: a single fine theme-coloured line
+   in the space between major content groups, never around individual cards. */
+html[data-design-world]:root #main :is(.gallery-progress-overview,.gallery-study-history,.gallery-study-details,.progress-map-intro+.progress-block,.gallery-practice-landing,.ps-workspace,.dl-games){
+ --dayleaf-section-divider:color-mix(in srgb,var(--ink),transparent 78%);
+ --dayleaf-section-col-gap:clamp(36px,5vw,64px);
+ --dayleaf-section-row-gap:clamp(28px,4vw,54px);
+}
+
+/* Overview / practice library / knowledge map / live practice / active game. */
+@media(min-width:701px){
+ html[data-design-world]:root #main :is(.gallery-progress-overview,.gallery-practice-landing,.ps-workspace .ps-layout,.dl-games .dl-game-board,.evidence-branches:not(.review-branches)){
+  column-gap:var(--dayleaf-section-col-gap)!important;
+ }
+ html[data-design-world]:root #main :is(.gallery-progress-next,.gallery-practice-sets,.ps-workspace .ps-side,.dl-games .gallery-game-play,.evidence-branches:not(.review-branches)>.knowledge-group+.knowledge-group){
+  position:relative;align-self:stretch;align-content:start;
+ }
+ html[data-design-world]:root #main :is(.gallery-progress-next,.gallery-practice-sets,.ps-workspace .ps-side,.dl-games .gallery-game-play,.evidence-branches:not(.review-branches)>.knowledge-group+.knowledge-group)::before{
+  content:"";position:absolute;pointer-events:none;
+  inset-block:0;left:calc(-.5 * var(--dayleaf-section-col-gap));width:1px;
+  background:var(--dayleaf-section-divider);
+ }
+}
+
+/* Same thin rule becomes horizontal on screens where the panels stack. */
+@media(max-width:700px){
+ html[data-design-world]:root #main :is(.gallery-progress-overview,.gallery-practice-landing,.ps-workspace .ps-layout,.dl-games .dl-game-board,.evidence-branches:not(.review-branches)){
+  row-gap:26px!important;
+ }
+ html[data-design-world]:root #main :is(.gallery-progress-next,.gallery-practice-sets,.ps-workspace .ps-side,.dl-games .gallery-game-play,.evidence-branches:not(.review-branches)>.knowledge-group+.knowledge-group){
+  border-top:1px solid var(--dayleaf-section-divider)!important;padding-top:26px!important;
+ }
+}
+
+/* Distinct history sections and expanded journals; no individual metric borders. */
+html[data-design-world]:root #main :is(.gallery-study-history,.gallery-study-details){
+ border-top:1px solid var(--dayleaf-section-divider)!important;
+ border-inline:0!important;border-bottom:0!important;border-radius:0!important;
+}
+html[data-design-world]:root #main .gallery-study-history[open]>.progress-block+.progress-block,
+html[data-design-world]:root #main .gallery-study-details[open]>.progress-evidence-journal,
+html[data-design-world]:root #main .gallery-study-details[open] .progress-evidence-journal>.progress-block+.progress-block{
+ margin-top:var(--dayleaf-section-row-gap)!important;
+ padding-top:var(--dayleaf-section-row-gap)!important;
+ border-top:1px solid var(--dayleaf-section-divider)!important;
+}
+/* Game lobby: divide only the three game-room groupings, not rows or tiles. */
+html[data-design-world]:root #main .dl-games :is(.dl-game-feature-title,.dl-game-more,.gallery-sample-game){
+ border-top:1px solid var(--dayleaf-section-divider)!important;
+ border-inline:0!important;border-bottom:0!important;border-radius:0!important;
+ padding-top:24px!important;
+ margin-top:22px!important;
+}
+@media(forced-colors:active){
+ html[data-design-world]:root #main :is(.gallery-progress-overview,.gallery-study-history,.gallery-study-details,.progress-map-intro+.progress-block,.gallery-practice-landing,.ps-workspace,.dl-games){
+  --dayleaf-section-divider:CanvasText;
+ }
+}
+
+/* Profile and account sections: same fine, theme-aware line as Today.
+   A line belongs in the gutter between independent panels, never between every menu item. */
+html[data-design-world]:root dialog#modal.profile-refined{
+ --account-divider-ink:color-mix(in srgb,var(--gallery-account-ink,var(--ga-text,var(--ink))),transparent 78%);
+ --account-divider-gap:clamp(36px,5vw,64px);
+}
+html[data-design-world]:root dialog#modal.profile-refined .gallery-account-body{
+ position:relative;
+}
+@media(min-width:741px){
+ html[data-design-world]:root dialog#modal.profile-refined .gallery-account-body{
+  column-gap:var(--account-divider-gap);
+ }
+ html[data-design-world]:root dialog#modal.profile-refined .gallery-account-body::after{
+  content:"";position:absolute;pointer-events:none;width:1px;left:50%;top:0;bottom:0;
+  transform:translateX(-50%);background:var(--account-divider-ink);
+ }
+}
+@media(max-width:740px){
+ html[data-design-world]:root dialog#modal.profile-refined .gallery-account-body{
+  row-gap:26px;
+ }
+ html[data-design-world]:root dialog#modal.profile-refined .gallery-account-intro+.gallery-account-content{
+  border-top:1px solid var(--account-divider-ink);padding-top:26px!important;
+ }
+}
+/* Style selection and its follow-on preferences are distinct sections.
+   The four style choices and ordinary navigation rows remain visually clean. */
+html[data-design-world]:root dialog#modal.profile-refined .gallery-style-screen>.gallery-style-actions{
+ border-bottom:1px solid var(--account-divider-ink);padding-bottom:clamp(20px,3vw,32px);margin-bottom:clamp(20px,3vw,32px);
+}
+html[data-design-world]:root dialog#modal.profile-refined .gallery-style-screen>.gallery-account-rows+.profile-option{
+ border-top:1px solid var(--account-divider-ink)!important;padding-top:16px!important;
+}
+/* Separate summaries and explanation panels from the controls that follow. */
+html[data-design-world]:root dialog#modal.profile-refined .gallery-account .profile-option summary{
+ border-bottom-color:var(--account-divider-ink)!important;
+}
+html[data-design-world]:root dialog#modal.profile-data-dialog .gallery-account-content>.profile-device-summary{
+ border-bottom:1px solid var(--account-divider-ink)!important;padding-bottom:22px!important;margin-bottom:8px!important;
+}
+html[data-design-world]:root dialog#modal.profile-support-gallery-dialog .gallery-account-content>.profile-goal-card,
+html[data-design-world]:root dialog#modal.profile-goal-dialog .gallery-account-content>.profile-goal-card{
+ border-bottom:1px solid var(--account-divider-ink)!important;padding-bottom:22px!important;margin-bottom:8px!important;
+}
+html[data-design-world]:root dialog#modal.profile-accessibility-dialog .gallery-setting-controls+.gallery-readable-example{
+ border-top:1px solid var(--account-divider-ink)!important;padding-top:22px!important;margin-top:4px;
+}
+html[data-design-world]:root dialog#modal.profile-install-dialog .gallery-account-content>.gallery-install-status{
+ border-bottom:1px solid var(--account-divider-ink)!important;padding-bottom:16px!important;margin-bottom:4px!important;
+}
+html[data-design-world]:root dialog#modal.profile-sync-dialog .gallery-sync-controls+.gallery-account-row{
+ border-top:1px solid var(--account-divider-ink);border-radius:0;padding-top:20px;
+}
+html[data-design-world]:root dialog#modal.profile-help-dialog .gallery-account-rows+.gallery-note-detail{
+ border-top:1px solid var(--account-divider-ink)!important;padding-top:16px!important;
+}
+/* The result's learning-style explanation and its independent dashboard preview
+   are distinct blocks; the quiz question and answer choices stay untouched. */
+html[data-design-world]:root dialog#modal.quick-result-dialog .profile-dashboard-preview{
+ position:relative;margin-top:24px;
+}
+html[data-design-world]:root dialog#modal.quick-result-dialog .profile-dashboard-preview::before{
+ content:"";position:absolute;left:0;right:0;height:1px;top:-12px;pointer-events:none;background:var(--account-divider-ink);
+}
+/* The help guide's actual two videos are independent panels, not a long menu. */
+html[data-design-world]:root dialog#modal:has(.studio-video-grid){
+ --account-divider-ink:color-mix(in srgb,var(--ink),transparent 78%);
+}
+html[data-design-world]:root dialog#modal:has(.studio-video-grid) .studio-video-section{
+ border-top:1px solid var(--account-divider-ink);padding-top:22px;margin-top:16px;
+}
+@media(min-width:621px){
+ html[data-design-world]:root dialog#modal:has(.studio-video-grid) .studio-video-grid{
+  position:relative;column-gap:32px;
+ }
+ html[data-design-world]:root dialog#modal:has(.studio-video-grid) .studio-video-grid::after{
+  content:"";position:absolute;left:50%;width:1px;top:0;bottom:0;pointer-events:none;background:var(--account-divider-ink);
+ }
+}
+@media(max-width:620px){
+ html[data-design-world]:root dialog#modal:has(.studio-video-grid) .studio-video-grid{
+  row-gap:26px;
+ }
+ html[data-design-world]:root dialog#modal:has(.studio-video-grid) .studio-video+.studio-video{
+  position:relative;
+ }
+ html[data-design-world]:root dialog#modal:has(.studio-video-grid) .studio-video+.studio-video::before{
+  content:"";position:absolute;left:0;right:0;height:1px;top:-13px;pointer-events:none;background:var(--account-divider-ink);
+ }
+}
+@media(forced-colors:active){
+ html[data-design-world]:root dialog#modal:is(.profile-refined,:has(.studio-video-grid)){
+  --account-divider-ink:CanvasText;
+ }
+}
+
+/* Audio uses the same section-level gutter on desktop; don't put a
+   horizontal line above the right column when the panels are side by side. */
+@media(min-width:721px){
+ html[data-design-world]:root dialog#modal.audio-studio-dialog .as-workspace{
+  --audio-divider-gap:clamp(28px,4vw,58px);
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
+  column-gap:var(--audio-divider-gap)!important;
+ }
+ html[data-design-world]:root dialog#modal.audio-studio-dialog .as-workspace>.as-format-panel+.as-create{
+  border-top:0!important;padding-top:0!important;position:relative;align-self:stretch;align-content:start;
+ }
+ html[data-design-world]:root dialog#modal.audio-studio-dialog .as-workspace>.as-format-panel+.as-create::before{
+  content:"";position:absolute;pointer-events:none;top:0;bottom:0;left:calc(-.5 * var(--audio-divider-gap));
+  width:1px;background:var(--lesson-divider-ink,var(--dayleaf-section-line));
+ }
+}
+@media(max-width:720px){
+ html[data-design-world]:root dialog#modal.audio-studio-dialog .as-workspace{grid-template-columns:minmax(0,1fr)!important}
+}
+/* On narrower tablets keep the dividers on the actual stacked layouts. */
+@media(max-width:700px){
+ html[data-design-world]:root #main :is(.gallery-progress-next,.gallery-practice-sets,.ps-workspace .ps-side,.dl-games .gallery-game-play){border-top:1px solid var(--dayleaf-section-line)!important}
+}

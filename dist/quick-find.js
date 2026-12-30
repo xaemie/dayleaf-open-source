@@ -38,15 +38,16 @@ else{
  const icon={page:'search',material:'book',lesson:'schedule',saved:'audio'};
  function finder(){
   if(!data?.profile||saving)return;
-  let shown=[];
-  show('Find anything','<section class="quick-find"><label for="quick-find-input">Find a page, lesson, material or saved file</label><input id="quick-find-input" type="search" placeholder="Try ‘profit’, ‘audio’ or ‘games’" maxlength="120" autofocus autocomplete="off"><p class="hint">All searches stay on this device.</p><div class="quick-find-count" id="quick-find-count" role="status" aria-live="polite"></div><div id="quick-find-results" class="quick-find-results"></div><p class="hint">Tip: press <kbd>/</kbd> from any main page to open this.</p></section>');
+  let shown=[],category='all';
+  show('Find anything','<section class="quick-find"><label for="quick-find-input">Find a page, lesson, material or saved file</label><input id="quick-find-input" type="search" placeholder="Try ‘profit’, ‘audio’ or ‘games’" maxlength="120" autofocus autocomplete="off"><div class="gallery-find-tabs" aria-label="Filter search results"><button type="button" data-category="all" aria-pressed="true">All</button><button type="button" data-category="material" aria-pressed="false">Materials</button><button type="button" data-category="lesson" aria-pressed="false">Lessons</button><button type="button" data-category="page" aria-pressed="false">Pages</button></div><p class="hint">All searches stay on this device.</p><div class="quick-find-count" id="quick-find-count" role="status" aria-live="polite"></div><div id="quick-find-results" class="quick-find-results"></div><p class="hint">Tip: press <kbd>/</kbd> from any main page to open this.</p></section>');
   const input=$('#quick-find-input'),list=$('#quick-find-results'),count=$('#quick-find-count');
   const paint=()=>{
-   shown=DayleafFind.results(data,input.value,s=>nextDate(s),14);
+   const query=input.value.trim();const all=category==='all'?DayleafFind.results(data,input.value,s=>nextDate(s),14):query?DayleafFind.results(data,input.value,s=>nextDate(s),Infinity):DayleafFind.entries(data,s=>nextDate(s));
+   shown=all.filter(x=>category==='all'||x.kind===category||(category==='lesson'&&x.kind==='saved')).slice(0,14);
    count.textContent=shown.length?(input.value.trim()?shown.length+' matching results':'Quick places to go'):'No matches. Try a different word.';
    list.innerHTML=shown.map((x,i)=>'<button type="button" class="quick-find-row" data-find="'+i+'"><span class="quick-find-icon" aria-hidden="true">'+I(icon[x.kind],19)+'</span><span><strong>'+esc(x.title)+'</strong><small>'+esc(label[x.kind]+' · '+x.detail)+'</small></span><span aria-hidden="true" class="quick-find-hint">↵</span></button>').join('');
   };
-  input.addEventListener('input',paint);paint();
+  input.addEventListener('input',paint);document.querySelector?.('.gallery-find-tabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;document.querySelectorAll('.gallery-find-tabs [data-category]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));paint()});paint();
   list.addEventListener('click',async e=>{
    const b=e.target.closest('[data-find]');if(!b)return;const x=shown[Number(b.dataset.find)];if(!x)return;
    try{const action=actions[x.action];if(!action)throw Error('This destination is not ready. Try again.');hide();await action({dataset:{id:x.id,day:x.day}})}catch(err){fail(err)}

@@ -79,7 +79,7 @@ if(typeof document!=='undefined'){
       const nextTime=next?P.wall(next.wake,zone()):null
       const summary=next?'<div class="schedule-reminder-summary"><span class="kicker">Next local reminder</span><h3>'+esc(next.s.title)+'</h3><strong>'+shortDate(nextTime.slice(0,10))+' · '+D.timeLabel(nextTime.slice(11,16))+'</strong><p class="hint">'+esc(zone().replaceAll('_',' '))+' · While Dayleaf is open</p></div>':
         '<div class="schedule-reminder-summary"><span class="kicker">Local reminders</span><h3>'+(enabled?'No upcoming alerts':'Reminders are off')+'</h3><p class="hint">'+(enabled?'No upcoming alert matches your current plan and rest hours.':'Choose a notice time and turn on reminders below. Your lessons remain on your plan.')+'</p></div>'
-      show('Remind me',summary+hint('Reminders are optional. Set when you want an alert and keep rest hours quiet.')+
+      show('Remind me','<div class="gallery-planning-layout gallery-reminder-layout"><aside class="gallery-planning-lead"><span class="kicker">Notification settings</span><h3>Reminders</h3><img src="raised-leaf.webp" alt="" decoding="async"><p>Choose when Dayleaf can remind you. In-app reminders work while Dayleaf is open.</p></aside><div class="gallery-planning-controls">'+summary+hint('Reminders are optional. Set when you want an alert and keep rest hours quiet.')+
         select('reminder','Minutes before a session',['0','5','10','15','30'],String(prefs.reminder))+hint('0 switches reminders off. No alerts during your quiet hours.')+
         '<label class="check"><input type="checkbox" name="inApp" '+(c.inApp?'checked':'')+'> Show reminders inside Dayleaf while it is open</label>'+
         '<label class="check"><input type="checkbox" name="system" '+(c.system?'checked':'')+' '+(perm==='granted'?'':'disabled')+'> Show private device notifications while Dayleaf is open</label>'+
@@ -90,7 +90,7 @@ if(typeof document!=='undefined'){
         '<div class="week">'+[1,2,3,4,5,6,0].map(d=>'<label class="choice"><input type="checkbox" name="days" value="'+d+'" '+(prefs.days.includes(d)?'checked':'')+'>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]+'</label>').join('')+'</div>'+
         '<div class="fields">'+field('quietStart','Rest / quiet starts',prefs.quietStart,'type=time required')+field('quietEnd','Rest / quiet ends',prefs.quietEnd,'type=time required')+'</div></details>'+
         note('For alerts while Dayleaf is closed, use a calendar app. Save or import events there and enable its reminders. Dayleaf does not send emails or texts.')+
-        foot(button('calendarLive','Google Calendar'),data.sessions.length?button('export','Download calendar','download','text'):'',button('close','Cancel'),submit('Save my choices')),async fd=>{
+        foot(button('calendarLive','Google Calendar'),data.sessions.length?button('export','Download calendar','download','text'):'',button('close','Cancel'),submit('Save reminders'))+'</div></div>',async fd=>{
           const days=fd.getAll('days').map(Number);if(!days.length)throw Error('Choose at least one study day.')
           const n=Number(fd.get('reminder'))
           if(![0,5,10,15,30].includes(n))throw Error('Choose a valid notice time.')

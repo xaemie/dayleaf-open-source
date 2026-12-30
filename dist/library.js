@@ -13,8 +13,8 @@ function kindOptions(kind) {
 function addMaterial(mode='files',record=null) {
   const m=record||{},files=mode==='files'&&!record
   let queuedFiles=[],queueNotice=''
-  const tabs=`<div class="segmented library-import-tabs" aria-label="Material format">${[['files','Files','upload'],['note','Write a note','edit'],['link','Web link','link']].map(([key,name,ic])=>button('addMode',name,ic,'chip '+(mode===key?'active':''),'data-mode="'+key+'" aria-pressed="'+(mode===key)+'"')).join('')}</div>`
-  const content='<div class="library-import">'+(record?'':tabs)+
+  const tabs=`<div class="segmented library-import-tabs" aria-label="Material format">${[['files','Files','upload'],['note','Note','edit'],['link','Link','link']].map(([key,name,ic])=>button('addMode',name,ic,'chip '+(mode===key?'active':''),'data-mode="'+key+'" aria-pressed="'+(mode===key)+'"')).join('')}</div>`
+  const content='<div class="library-import">'+(record?'':`<aside class="gallery-import-intro"><p>${files?'Add books, notes and recordings. Your original files stay on this device.':mode==='link'?'Save a web address and the passage you want to study.':'Write a thought while it is fresh. You can use it in a lesson later.'}</p><img src="artwork/${mode==='link'?'material-link':'material-notes'}.webp" alt="" width="320" height="320"></aside>`+tabs)+
     (files?`<label class="drop library-drop" id="drop">${I('upload',24)}<strong>Choose files or drop them here</strong>
       <span>Books, notes, pictures, audio and video · Up to 100 files per batch</span>
       <input type="file" accept="${acceptFiles}" name="media" multiple aria-label="Choose files to add"></label>
@@ -422,7 +422,7 @@ function libraryFiltersDialog(){
       const choice=fd.get('filter-kind'),progress=fd.get('filter-progress')
       kind=choice==='all'||Object.hasOwn(D.kinds,choice)?choice:'all'
       Object.assign(materialFilters,{subject:String(fd.get('filter-subject')||'').trim(),progress:['new','started'].includes(progress)?progress:'all',since:String(fd.get('filter-since')||'')})
-      hide();render();$('[data-act=libraryFilters]')?.focus()
+      hide();render();$('[data-act=libraryTools]')?.focus()
     })
 }
 function materialSearchRows(items, query, kind){
@@ -457,7 +457,7 @@ function libraryComparePick(){
 }
 Object.assign(actions,{
  cancelExtract:()=>{if(extractController){extractController.abort();toast('Text extraction skipped. Original files will still be saved.')}},
- libraryFilters:libraryFiltersDialog,libraryClearFilters:()=>{kind='all';resetMaterialFilters();hide();render();$('[data-act=libraryFilters]')?.focus()},
+ libraryFilters:libraryFiltersDialog,libraryClearFilters:()=>{kind='all';resetMaterialFilters();hide();render();$('[data-act=libraryTools]')?.focus()},
  sourcePassage:async b=>{
   const m=material(b.dataset.id),index=Number(b.dataset.index),p=m&&Materials.passages(m)[index]
   if(!p)return
@@ -521,12 +521,23 @@ function libraryPassageMatches(m,query=''){
 }
 function libraryGroupText(type,name){return type==='ungrouped'?libraryGroupNames.ungrouped:libraryGroupNames[type]+': '+name}
 function libraryWorkbench(items,matches){
-  const saved=items.reduce((n,m)=>n+libraryParts(m).length,0),ready=libraryReadable(items).length
-  return `<div class="library-workbench" aria-label="Library study tools">
-    <div class="library-workbench-actions">${button('libraryGroups','Browse groups','library','outline')}${button('libraryBulk','Organise materials','','text')}${button('librarySavedParts','Saved parts'+(saved?' ('+saved+')':''),'book','text')}${button('libraryReadiness',ready+' of '+items.length+' have text','','text','aria-haspopup="dialog"')}</div>
-    ${materialFilters.groupType?`<div class="library-active-group"><span>${esc(libraryGroupText(materialFilters.groupType,materialFilters.groupName))}</span>${button('libraryClearGroup','Clear group','','text')}</div>`:''}
-  </div>`
+  return materialFilters.groupType?`<div class="library-workbench" aria-label="Library study tools"><div class="library-active-group"><span>${esc(libraryGroupText(materialFilters.groupType,materialFilters.groupName))}</span>${button('libraryClearGroup','Clear group','','text')}</div></div>`:''
 }
+function libraryGalleryTools(){
+  const saved=data.materials.reduce((n,m)=>n+libraryParts(m).length,0),ready=libraryReadable(data.materials).length
+  const rows=[
+    ['libraryFilters','Search options','File type, subject and reading status','search'],
+    ...(libraryFilterCount()?[['libraryClearFilters','Reset options','Show all materials','close']]:[]),
+    ['libraryGroups','Browse groups','Folders, collections and tags','library'],
+    ['libraryBulk','Organise materials','Move several materials together','edit'],
+    ['librarySavedParts','Saved parts',plural(saved,'saved part'),'book'],
+    ['connectionPick','Compare materials','Choose two to eight readable sources','book'],
+    ['libraryReadiness','Ready to study',ready+' of '+data.materials.length+' have text','check'],
+    ['data','My backups','Save or restore your library','download']
+  ];
+  show('Library tools',`<section class="gallery-library-tool-screen"><aside><p>Find a group, revisit a passage or see which files are ready for a lesson.</p><img src="artwork/material-books.webp" width="320" height="320" alt="" loading="lazy"></aside><div class="gallery-library-tool-list">${rows.map(([act,title,desc,icon])=>`<button type="button" data-act="${act}" class="gallery-library-tool"><span class="gallery-tool-icon">${I(icon,18)}</span><span><strong>${esc(title)}</strong><small>${esc(desc)}</small></span>${I('right',16)}</button>`).join('')}</div></section>`,null,true)
+}
+actions.libraryTools=libraryGalleryTools;
 function libraryGroupBrowser(){
   const groups=libraryGroups(data.materials)
   const paint=q=>{

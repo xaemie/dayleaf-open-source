@@ -32,26 +32,27 @@ function studio(s,day,format) {
   const outputAction=o=>button('output',o.file&&o.format==='audio'?(o.resume?.finished||o.runtimeSeconds>0&&o.resume?.seconds>=o.runtimeSeconds-.15?'Play again':o.resume?.seconds>0?'Keep listening':'Let’s listen'):'Open lesson',o.format==='audio'?'headphones':'book','primary','data-id="'+esc(o.id)+'"')
   const local= format==='audio'
   const manualPrimary=!newest&&!local
-  show(s.title,`<div class="session-room">
+  show(s.title,`<div class="session-room gallery-lesson-room">
     <div class="row session-summary">${I(D.period(s.time),19)}${shortDate(day)} · ${D.timeLabel(s.time)} · Study time: ${s.minutes} min ${s.days.length?'<span class="sample">Session '+(index+1)+' of '+all.length+'</span>':''}</div>
     ${s.demo?note('Sample session · This preview uses an example learning profile. Set up your profile to make it yours.') : ''}
-    <section class="session-room-intro"><div><span class="session-kicker">Your lesson</span><h3>${esc(s.focus||s.title)}</h3><p>${esc(s.goal||'Learn from your selected materials.')}</p></div><span class="session-stat"><strong>${materials.length}</strong> ${materials.length===1?'source':'sources'}</span></section>
+    <section class="session-room-intro gallery-lesson-intro"><div><span class="session-kicker">Your lesson</span>${s.focus&&s.focus!==s.title?'<h3>'+esc(s.focus)+'</h3>':''}<p>${esc(s.goal||'Learn from your selected materials.')}</p><div class="gallery-lesson-source"><img src="artwork/material-notes.webp" alt="" draggable="false" width="320" height="320"><div><span class="session-kicker">In your library</span><strong>${esc(materials[0]?.title||'Study material')}</strong><small>${materials.length} ${materials.length===1?'source':'sources'}</small></div></div></div></section>
     ${newest?`<section class="session-room-ready"><span class="session-kicker">Ready to use</span><h3>${esc(newest.title)}</h3><p>${esc(D.formats[newest.format].name)}${['audio','video'].includes(newest.format)?' · '+esc(Lessons.runtime(newest.runtimeSeconds)):''}${newest.resume?.finished?' · Played to end':newest.resume?.seconds>0?' · Saved place '+Math.floor(newest.resume.seconds/60)+':'+String(Math.floor(newest.resume.seconds%60)).padStart(2,'0'):''}</p>${outputAction(newest)}</section>`:''}
     ${otherOutput.length?'<details class="session-disclosure session-other-output"><summary>Other saved lessons ('+otherOutput.length+')</summary>'+otherOutput.map(o=>outputRow(o)+(['audio','video'].includes(o.format)?hint(Lessons.runtime(o.runtimeSeconds)):'')).join('')+'</details>':''}
-    <section class="session-study-kit"><div><span class="session-kicker">Study your way</span><h3>Make a little study kit</h3><p>Read the exact ideas, try an example and check what you remember. Keep the notes or plan a video from the same material.</p></div><div class="study-kit-actions">${button('lessonStudyGuide','Open study notes','book','outline')}${button('lessonVideoPlan','Plan a video','picture','outline')}</div></section>
+    <section class="session-study-kit"><div><span class="session-kicker">Study your way</span><h3>Study notes</h3><p>Read the main ideas and try an example.</p></div><div class="study-kit-actions">${button('lessonStudyGuide','Open study notes','book','outline')}${button('lessonVideoPlan','Plan a video','picture','outline')}</div></section>
     <section class="session-route-card">
       <span class="session-kicker">Pick your way to learn</span><div class="segmented formats">${s.formats.map(v=>button('format',D.formats[v].label,D.formats[v].icon,'chip '+(v===format?'active':''),'data-format="'+v+'"')).join('')}</div>
       ${local?'<div class="session-local"><div><h3>Make audio in Day Leaf</h3><p>Podcast, two-host debate or solo. Creates a recording on this device from readable parts of your selected sources. The listening time depends on the material.</p></div>'+button('audioWorkshop',newest?'Make another audio':'Make my audio','headphones',newest?'outline':'primary')+'</div>':''}
       <details class="session-disclosure manual-route" ${local?'':'open'}><summary>Use NotebookLM <small>You make it in NotebookLM</small></summary>
         <p>Make a ${esc(f.name)} in your own NotebookLM account. Day Leaf prepares a prompt; you choose which files and text to share there.</p>
         <div class="notice"><strong>${esc(job.status)}</strong> · ${automation?esc(automation.label):'Manual route'}.</div>
-        <p><strong>1. Choose the sources</strong></p>${materials.map(sourceRow).join('')}
+        <details class="session-disclosure gallery-manual-step" open><summary>1. Review your sources</summary>${materials.map(sourceRow).join('')}
         ${materials.some(m=>m.body)?button('packet','Download all notes together','download','outline'):''}
-        ${button('sourcePack','Download study materials','download','outline')}
-        <p><strong>2. Copy your prompt</strong></p>
+        ${button('sourcePack','Download study materials','download','outline')}</details>
+        <details class="session-disclosure gallery-manual-step"><summary>2. Review prompt <small>Read or edit your instructions</small></summary>
         <label class="check"><input id="compact" type="checkbox">Short version</label>
         <label class="prompt-label">${f.name} · ${esc(s.path)} · ${esc(s.goal)}<textarea id="prompt" rows="6" spellcheck="false">${esc(prompt)}</textarea></label>
-        <div class="row">${button('copy','Copy instructions','copy',manualPrimary?'primary':'outline')}${external(s.link||notebook,s.link?'Open saved link':'Open NotebookLM')}${smallBtn('savePrompt','Download instructions','download')}${s.demo?'':button('keepPrompt','Save my changes','check')+(saved.full||saved.short?button('refreshPrompt','Reset instructions','edit','text'):'')}</div>
+        <div class="row">${smallBtn('savePrompt','Download instructions','download')}${s.demo?'':button('keepPrompt','Save my changes','check')+(saved.full||saved.short?button('refreshPrompt','Reset instructions','edit','text'):'')}</div></details>
+        <div class="row gallery-prompt-action">${button('copy','Copy instructions','copy',manualPrimary?'primary':'outline')}${external(s.link||notebook,s.link?'Open saved link':'Open NotebookLM')}</div>
         <p><strong>3. Create in NotebookLM</strong> · Choose ${esc(f.name)} in Studio. ${format==='mindmap'?'If there is no custom prompt box, prepare the outline in notebook chat.':'Paste the prompt and generate.'}</p>
         <p><strong>4. Bring your lesson back</strong> · Check the result and its actual length. ${s.demo?'Personalise this session to save a result.':'Save the finished file or link below.'}</p>
         ${s.demo?'':button('attach','Add my finished lesson','plus','outline')}
@@ -232,11 +233,15 @@ function generationStatus(){
 }
 function notebookQueue(){
   const rows=NotebookJobs.entries(data.lessonJobs).filter(j=>session(j.session))
-  show('Lesson history',hint('Local history · status is recorded per lesson and format, and is not a live Google feed.')+
-    (rows.length?rows.map(j=>'<div class="guide"><div class="row spread"><strong>'+esc(session(j.session).title)+'</strong><span>'+esc(D.formats[j.format].label)+'</span></div>'+
+  const active=current?.s
+  const saved=active?data.outputs.filter(o=>o.session===active.id):data.outputs
+  show('Lesson history',`<div class="gallery-lesson-history"><p class="hint">Open a saved lesson or check a request. NotebookLM activity is recorded on this device, not a live Google feed.</p>
+    <section class="gallery-history-saved"><span class="session-kicker">Saved on this device</span>${saved?.length?saved.map(o=>'<div class="gallery-history-entry">'+outputRow(o)+(['audio','video'].includes(o.format)?hint(Lessons.runtime(o.runtimeSeconds)):'')+'</div>').join(''):note('No saved lessons yet.')}</section>
+    <details class="session-disclosure" ${rows.length?'':'open'}><summary>NotebookLM activity (${rows.length})</summary>
+    ${rows.length?rows.map(j=>'<div class="guide"><div class="row spread"><strong>'+esc(session(j.session).title)+'</strong><span>'+esc(D.formats[j.format].label)+'</span></div>'+
        hint(P.pretty(j.day)+' · '+esc(j.status)+(j.automation?' · '+esc(j.automation.label):''))+
-       button('openNotebookJob','Open lesson','book','outline',attrs({id:j.session},j.day)+' data-format="'+esc(j.format)+'"')+'</div>').join(''):note('No recorded requests yet. Open a lesson and visit Check lesson progress to start.'))+
-    foot(button('resume','Back to lesson')),null,true)
+       button('openNotebookJob','Open lesson','book','outline',attrs({id:j.session},j.day)+' data-format="'+esc(j.format)+'"')+'</div>').join(''):note('No recorded requests yet. Open a lesson and visit Check lesson progress to start.')}</details>
+    ${foot(button('resume','Back to lesson'),active&&!active.demo?button('attach','Attach a finished lesson','plus','primary'):'')}</div>`,null,true)
 }
 async function businessNotebook(){
   const lesson=current
