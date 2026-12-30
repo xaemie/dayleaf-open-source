@@ -1,0 +1,122 @@
+/* Calm page architecture, shared across the learning worlds.
+   Mood and material treatments are owned by the scoped world styles. */
+.layout-menu{position:relative;min-width:0;flex:none;margin:0}
+.layout-menu>summary,.layout-panel-disclosure>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 14px;color:var(--ink);font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--theme-panel);white-space:normal}
+.layout-menu>summary::-webkit-details-marker,.layout-panel-disclosure>summary::-webkit-details-marker{display:none}
+.layout-menu>summary::after,.layout-panel-disclosure>summary::after{content:'▾';color:var(--muted);flex:none}
+.layout-menu[open]>summary::after,.layout-panel-disclosure[open]>summary::after{content:'▴'}
+.layout-menu>summary:focus-visible,.layout-panel-disclosure>summary:focus-visible{outline:3px solid var(--theme-a);outline-offset:3px}
+.layout-menu-body{display:grid;gap:4px;padding:10px;min-width:min(240px,72vw);background:var(--theme-panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 25px #0002;position:absolute;inset-inline-start:0;top:calc(100% + 8px);z-index:20}
+.layout-menu:not([open])>.layout-menu-body{display:none}
+.layout-menu-body .btn{justify-content:flex-start;text-align:start;width:100%;min-height:44px;white-space:normal;border:0;box-shadow:none}
+.account-menu .layout-menu-body,.library-menu .layout-menu-body{inset-inline-start:auto;inset-inline-end:0}
+.account-menu summary{font-size:.9rem}
+#main .returning-home{gap:clamp(26px,4vw,48px);padding:clamp(16px,3vw,30px) 0 56px;max-width:1180px;margin-inline:auto}
+#main .returning-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,40px);padding:clamp(20px,3.5vw,42px);border-radius:24px;background:var(--theme-panel);min-height:0;overflow:visible}
+#main .returning-hero h1{max-width:20ch;line-height:1.1}
+#main .returning-hero .returning-outcome{max-width:52ch}
+#main .returning-hero .returning-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#main .returning-hero-art img{height:clamp(150px,27vw,280px);object-fit:contain}
+#main .returning-day-list{display:grid;gap:12px}
+#main .returning-day-row{padding:12px;border-radius:16px}
+#main .returning-row-open{gap:16px;min-height:64px}
+#main .returning-row-copy{gap:5px}
+#main .returning-below{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:stretch;gap:clamp(18px,3vw,32px)}
+#main .returning-below>section{padding:clamp(16px,2.4vw,28px);background:var(--theme-panel);border-radius:20px;min-width:0}
+#main .returning-recent .source-row{margin:6px 0}
+#main .library-top{gap:18px;margin-bottom:22px}
+#main .library-quicktools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+#main .library-menu .library-compare-tools{display:grid;gap:2px}
+#main .library-menu .library-compare-tools .library-filter-note{padding:0 12px 8px}
+#main .library-quicktools .library-count{margin-inline-start:auto}
+#main .library-results{padding:clamp(14px,2.5vw,28px)}
+#main .library-results .source-row{min-height:64px;padding-block:12px}
+#main .schedule-page{gap:28px}
+#main .schedule-refined{gap:clamp(16px,3vw,30px)}
+#main .schedule-page .panel{padding:clamp(16px,2.6vw,28px)}
+#main .schedule-page .schedule-util>summary{padding:0;border:0;background:transparent;font-size:1.18rem}
+#main .schedule-util[open]>summary{margin-bottom:18px}
+#main .schedule-util-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+#main .schedule-page .schedule-heading>.row{display:flex;width:auto}
+#main .schedule-page .schedule-heading>.row .btn{padding-inline:16px}
+#main .schedule-calendar-options{gap:12px}
+#main .schedule-page .schedule-agenda-row{padding-block:12px}
+@media(max-width:760px){
+  #main .returning-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px}
+  #main .returning-hero-art{grid-row:1;margin:0;justify-self:center}
+  #main .returning-hero-art img{height:135px;width:min(100%,240px)}
+  #main .returning-below{grid-template-columns:1fr}
+  #main .returning-day-row{padding:10px}
+  #main .returning-row-open{gap:10px}
+  #main .returning-scene{width:60px;height:52px}
+  #main .library-searchline{display:grid;grid-template-columns:1fr;gap:12px}
+  #main .library-searchline .btn{justify-self:start}
+  #main .library-quicktools{justify-content:space-between}
+  #main .library-quicktools .library-count{margin:0;flex-basis:100%}
+  #main .schedule-refined{grid-template-columns:1fr}
+  #main .schedule-refined>.schedule-selected,#main .schedule-refined>.schedule-month{grid-column:1;grid-row:auto}
+  #main .schedule-page .schedule-heading>.row{width:100%}
+  #main .schedule-calendar-options{grid-template-columns:1fr}
+}
+@media(max-width:380px){#main .returning-hero{padding:16px}#main .returning-hero h1{font-size:1.85rem}}
+
+/* A calm single-action surface; extras stay behind one readable disclosure. */
+.quiet-options{border:0;background:transparent;margin-block:14px;min-width:0}
+.quiet-options>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--ink);font-weight:700;cursor:pointer;min-height:48px;padding:13px 0;border-radius:12px;list-style:none}
+.quiet-options>summary::-webkit-details-marker{display:none}
+.quiet-options>summary::after{content:'▾';color:var(--muted);margin-inline-start:auto}
+.quiet-options[open]>summary::after{content:'▴'}
+.quiet-options>summary:focus-visible{outline:2px solid var(--theme-a);outline-offset:4px}
+.quiet-options[open]>summary{margin-bottom:10px}
+.quiet-options summary small{font-size:.9rem;color:var(--muted);font-weight:400}
+.quiet-options>.as-options,.quiet-options>.ps-side-buttons{padding:14px 0 6px}
+.progress-head{margin-bottom:22px;gap:24px}
+.progress-nav{gap:12px;align-items:center;margin-bottom:30px}
+.progress-hero{gap:clamp(20px,4vw,40px);padding:clamp(24px,4vw,42px);margin-bottom:28px}
+.progress-metrics{gap:18px;margin-block:26px}
+.progress-detail-grid{gap:24px;align-items:stretch}
+.progress-detail-grid>.progress-block{padding:clamp(20px,3vw,32px)}
+.ps-layout{gap:clamp(24px,4vw,44px)}
+.ps-sheet{padding:clamp(22px,4vw,38px)}
+.ps-side{gap:18px;align-content:start}
+.ps-side .ps-art{margin-bottom:16px}
+.ps-side-options{margin-top:0}
+.dl-games .dl-game-grid{gap:20px;align-items:stretch}
+.dl-game-feature-title{font-size:1.12rem;margin:24px 0 16px;color:var(--ink)}
+.dl-game-more{margin-top:24px}
+.dl-game-more .dl-game-grid{margin-top:14px}
+.dl-games .dl-game-card{min-width:0;align-content:stretch}
+.audio-studio-dialog .as-customise.quiet-options{display:block;padding-top:6px}
+.audio-studio-dialog .as-customise.quiet-options:not([open])>.as-options{display:none}
+.audio-studio-dialog .as-workspace{gap:clamp(18px,3vw,34px)}
+.session-room,.saved-listener{gap:24px}
+@media(max-width:760px){.progress-nav{gap:4px;margin-bottom:22px}.progress-hero{padding:22px;gap:18px}.progress-metrics{gap:12px;margin-block:20px}.progress-detail-grid{grid-template-columns:1fr;gap:18px}.progress-detail-grid>.progress-block{padding:22px}.ps-layout{grid-template-columns:1fr;gap:24px}.dl-games .dl-game-grid{grid-template-columns:1fr;gap:14px}.quiet-options>summary{flex-wrap:wrap}.session-room,.saved-listener{gap:18px}}
+@media(max-width:760px){#main .returning-hero-copy{grid-row:1}#main .returning-hero-art{grid-row:2;max-width:150px;margin-inline:auto}#main .returning-hero-art img{height:105px}}
+/* Profile hub and reminders: actions stay in familiar, one-column menus. */
+.profile-refined .profile-hub-primary{margin-block:20px 26px}
+.profile-refined .profile-hub-primary .btn{min-height:48px}
+.profile-refined .profile-hub-grid{grid-template-columns:1fr;gap:14px;margin-bottom:24px}
+.profile-refined .profile-hub-grid .profile-option{padding:0;box-shadow:none;background:transparent;border:1px solid var(--line)}
+.profile-refined .profile-hub-grid .profile-option .actions{margin:0;padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:10px}
+#dayleaf-study-alerts{margin-block:12px 0;min-width:0}
+.study-reminder-fold{border:1px solid var(--line);border-radius:14px;background:var(--theme-panel);padding:0 16px;min-width:0}
+.study-reminder-fold>summary{display:flex;align-items:center;gap:14px;min-height:44px;cursor:pointer;color:var(--ink);font-weight:600;list-style:none}
+.study-reminder-fold>summary::-webkit-details-marker{display:none}
+.study-reminder-fold>summary span{color:var(--muted);font-size:.92rem;white-space:normal;min-width:0;overflow-wrap:anywhere}
+.study-reminder-fold>summary::after{content:'▾';color:var(--muted);margin-left:auto}
+.study-reminder-fold[open]>summary::after{content:'▴'}
+.study-reminder-fold>summary:focus-visible{outline:2px solid var(--theme-a);outline-offset:3px}
+.study-reminder-fold[open]>.notice{margin-bottom:12px}
+@media(max-width:520px){.study-reminder-fold>summary{flex-wrap:wrap;gap:5px 12px;padding:6px 0}.study-reminder-fold>summary strong{font-size:.9rem}}
+/* Five clear destinations in the main nav, with the game room always visible.
+   A balanced 3+2 grid avoids squeezing labels on small screens. */
+@media(max-width:760px){
+  #bar .top nav[aria-label="Main"]{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:100%}
+  #bar .top nav[aria-label="Main"] .navlink{grid-column:span 2;min-width:0;min-height:44px;white-space:normal;overflow-wrap:normal;word-break:normal;padding:8px 4px;line-height:1.25}
+  #bar .top nav[aria-label="Main"] .navlink:nth-child(n+4){grid-column:span 3}
+  #bar .top nav[aria-label="Main"] .navlink[data-act="playLearn"]{flex-direction:row;justify-content:center;gap:5px}
+}
+@media(min-width:761px) and (max-width:1100px){
+  #bar .top nav[aria-label="Main"]{flex-wrap:wrap;justify-content:center;gap:4px}
+  #bar .top nav[aria-label="Main"] .navlink{white-space:normal;padding-inline:8px;min-height:44px}
+}

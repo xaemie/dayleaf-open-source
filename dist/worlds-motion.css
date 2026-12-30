@@ -1,0 +1,117 @@
+/* Dayleaf 0.6.4 — tactile button motion.
+   Load LAST, after the material and typography sheets. The key action and the
+   current navigation have moving highlights on their physical bevel only.
+   The highlight never travels over a label, and nothing moves indefinitely. */
+:root{
+  --dl-button-gleam:#d5ffe9dc;
+  --dl-button-angle:112deg;
+  --dl-button-travel:510ms;
+  --dl-button-lift:-2px;
+  --dl-button-tilt:-10deg;
+  --dl-button-squash:.975;
+  --dl-button-ease:cubic-bezier(.20,.72,.28,1);
+}
+html[data-design-world="emerald-glass"]{--dl-button-gleam:#defff1;--dl-button-angle:106deg;--dl-button-travel:550ms;--dl-button-tilt:-12deg}
+html[data-design-world="light-prism"]{--dl-button-gleam:#effdfb;--dl-button-angle:130deg;--dl-button-travel:620ms;--dl-button-lift:-2px;--dl-button-tilt:9deg}
+html[data-design-world="obsidian-observatory"]{--dl-button-gleam:#90d1ca;--dl-button-angle:85deg;--dl-button-travel:480ms;--dl-button-lift:-1px;--dl-button-tilt:-7deg}
+html[data-design-world="jade-dominoes"]{--dl-button-gleam:#edffe0;--dl-button-angle:92deg;--dl-button-travel:420ms;--dl-button-lift:-3px;--dl-button-squash:.98;--dl-button-tilt:8deg}
+html[data-design-world="magnetic-desk"]{--dl-button-gleam:#e5efe4c9;--dl-button-angle:100deg;--dl-button-travel:440ms;--dl-button-lift:-2px;--dl-button-tilt:0deg}
+html[data-design-world="secret-drawer"]{--dl-button-gleam:#fff0bc;--dl-button-angle:78deg;--dl-button-travel:560ms;--dl-button-lift:-2px;--dl-button-tilt:-7deg}
+html[data-design-world="ink-garden"]{--dl-button-gleam:#c6f0c3;--dl-button-angle:77deg;--dl-button-travel:480ms;--dl-button-lift:-2px;--dl-button-tilt:-11deg}
+html[data-design-world="leaf-leather"]{--dl-button-gleam:#dce5a4;--dl-button-angle:100deg;--dl-button-travel:530ms;--dl-button-lift:-1px;--dl-button-squash:.965;--dl-button-tilt:-8deg}
+html[data-design-world="paper-theatre"]{--dl-button-gleam:#4f8964;--dl-button-angle:115deg;--dl-button-travel:470ms;--dl-button-lift:-3px;--dl-button-tilt:11deg}
+html[data-design-world="living-book"]{--dl-button-gleam:#83b387;--dl-button-angle:72deg;--dl-button-travel:570ms;--dl-button-lift:-2px;--dl-button-tilt:13deg}
+html[data-design-world="silk-current"]{--dl-button-gleam:#b6e8c5;--dl-button-angle:140deg;--dl-button-travel:650ms;--dl-button-lift:-1px;--dl-button-tilt:-10deg}
+html[data-design-world="emerald-stitch"]{--dl-button-gleam:#bce7a6;--dl-button-angle:90deg;--dl-button-travel:520ms;--dl-button-lift:-2px;--dl-button-tilt:7deg}
+html[data-design-world="pearl-garden"]{--dl-button-gleam:#ffffff;--dl-button-angle:126deg;--dl-button-travel:615ms;--dl-button-lift:-2px;--dl-button-tilt:-8deg}
+html[data-design-world="botanical-porcelain"]{--dl-button-gleam:#39724a;--dl-button-angle:105deg;--dl-button-travel:500ms;--dl-button-lift:-2px;--dl-button-squash:.985;--dl-button-tilt:9deg}
+html[data-design-world="pressed-nature"]{--dl-button-gleam:#bde9ae;--dl-button-angle:95deg;--dl-button-travel:480ms;--dl-button-lift:-2px;--dl-button-tilt:-12deg}
+
+/* Keep the real leaf sprigs and the current-world surfaces intact. These
+   selector groups are app-scoped, and deliberately exclude quiet menu rows. */
+html[data-design-world] :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.progress-tab,.btn.chip):not(.layout-menu-body .btn){
+  position:relative;
+}
+html[data-design-world] :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.progress-tab,.btn.chip):not(.layout-menu-body .btn)::after{
+  content:"";position:absolute;inset:2px 13% auto;height:2px;width:auto;
+  background:linear-gradient(var(--dl-button-angle),transparent 15%,var(--dl-button-gleam) 47%,transparent 77%);
+  background-size:250% 100%;background-repeat:no-repeat;background-position:140% 50%;
+  transform:none;border-radius:999px;pointer-events:none;opacity:0!important;
+  z-index:1;box-shadow:none;
+}
+/* A single raised lip glint, not a full-surface wash: the current text colour
+   is preserved even on a light ceramic button. */
+@keyframes dl-tactile-bevel-pass{
+  0%{clip-path:inset(0 100% 0 0);background-position:140% 50%}
+  17%{clip-path:inset(0);background-position:100% 50%}
+  74%{clip-path:inset(0);background-position:-25% 50%}
+  100%{clip-path:inset(0 0 0 100%);background-position:-100% 50%}
+}
+@keyframes dl-tactile-icon-turn{
+  0%,100%{transform:translateY(0) rotate(0)}
+  34%{transform:translateY(-2px) rotate(var(--dl-button-tilt))}
+  63%{transform:translateY(0) rotate(calc(var(--dl-button-tilt) * -.25))}
+}
+@keyframes dl-tactile-leaf-swish{
+  0%,100%{transform:rotate(var(--slant)) scale(var(--size))}
+  30%{transform:rotate(calc(var(--slant) - 29deg)) rotateY(-25deg) scale(var(--size))}
+  68%{transform:rotate(calc(var(--slant) + 8deg)) rotateY(10deg) scale(var(--size))}
+}
+/* In all motion-enabled modes, keyboard focus receives the exact same brief
+   material response. Buttons remain still after it finishes. */
+@media(prefers-reduced-motion:no-preference){
+  html[data-design-world]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.progress-tab,.btn.chip,.btn.iconbtn,.profilebtn):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]){
+    transition:transform 170ms var(--dl-button-ease),box-shadow 170ms var(--dl-button-ease),filter 170ms var(--dl-button-ease),background-color 170ms,color 170ms,border-color 170ms;
+  }
+  /* Previous design sheets deliberately blanked these pseudo elements with
+     !important. Override ONLY the new narrow bevel animation, never the old
+     full-button shine or background surface. */
+  html[data-design-world]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.progress-tab,.btn.chip):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):is(:focus-visible,:active)::after{
+    opacity:1!important;
+    animation:dl-tactile-bevel-pass var(--dl-button-travel) var(--dl-button-ease) 1 both!important;
+  }
+  html[data-design-world]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.progress-tab,.btn.chip,.btn.iconbtn,.profilebtn):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):is(:focus-visible,:active)>.icon{
+    animation:dl-tactile-icon-turn 490ms var(--dl-button-ease) 1 both;
+    transform-origin:50% 65%;
+  }
+  html[data-design-world]:not(.reduce-motion) :is(#main,#bar,dialog) .leaf-button:not(:disabled):not([aria-disabled="true"]):is(:focus-visible,:active) .sprig i{
+    animation:dl-tactile-leaf-swish 420ms var(--dl-button-ease) var(--delay,0ms) 1 both;
+  }
+  /* Touch devices do not depend on hover: physical compression on press. */
+  html[data-design-world]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.progress-tab,.btn.chip,.btn.iconbtn,.profilebtn):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):active{
+    transform:translateY(1px) scale(var(--dl-button-squash));
+    box-shadow:inset 0 2px 4px #07130950;
+    filter:none;
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html[data-design-world]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.progress-tab,.btn.chip):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):hover:not(:active){
+    transform:translateY(var(--dl-button-lift));
+    filter:brightness(1.06);
+  }
+  html[data-design-world]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.progress-tab,.btn.chip):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):hover:not(:active)::after{
+    opacity:1!important;
+    animation:dl-tactile-bevel-pass var(--dl-button-travel) var(--dl-button-ease) 1 both!important;
+  }
+  html[data-design-world]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.progress-tab,.btn.chip,.btn.iconbtn,.profilebtn):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):hover:not(:active)>.icon{
+    animation:dl-tactile-icon-turn 490ms var(--dl-button-ease) 1 both;
+    transform-origin:50% 65%;
+  }
+  html[data-design-world]:not(.reduce-motion) :is(#main,#bar,dialog) .leaf-button:not(:disabled):not([aria-disabled="true"]):hover:not(:active) .sprig i{
+    animation:dl-tactile-leaf-swish 420ms var(--dl-button-ease) var(--delay,0ms) 1 both;
+  }
+}
+/* Static response is still visible when animation is reduced. Keep platform
+   focus rings and do not animate system-colour controls in forced colours. */
+@media(prefers-reduced-motion:reduce){
+  html[data-design-world] :is(#main,#bar,dialog) :is(.btn,.as-play,.progress-tab,.profilebtn,.chip):active{transform:none!important;animation:none!important;outline:2px solid currentColor;outline-offset:2px}
+  html[data-design-world] :is(#main,#bar,dialog) :is(.btn,.as-play,.progress-tab,.profilebtn,.chip)::after{animation:none!important;opacity:0!important}
+}
+html[data-design-world].reduce-motion :is(#main,#bar,dialog) :is(.btn,.as-play,.progress-tab,.profilebtn,.chip):active{transform:none!important;animation:none!important;outline:2px solid currentColor;outline-offset:2px}
+html[data-design-world].reduce-motion :is(#main,#bar,dialog) :is(.btn,.as-play,.progress-tab,.profilebtn,.chip)::after{animation:none!important;opacity:0!important}
+@media(forced-colors:active){
+  html[data-design-world] :is(#main,#bar,dialog) :is(.btn,.as-play,.progress-tab,.profilebtn,.chip){transform:none!important;filter:none!important;animation:none!important}
+  html[data-design-world] :is(#main,#bar,dialog) :is(.btn,.as-play,.progress-tab,.profilebtn,.chip)::after{animation:none!important;opacity:0!important}
+  html[data-design-world] :is(#main,#bar,dialog) :is(.btn,.as-play,.progress-tab,.profilebtn,.chip)>.icon,
+  html[data-design-world] :is(#main,#bar,dialog) .leaf-button .sprig i{animation:none!important;transition:none!important}
+}

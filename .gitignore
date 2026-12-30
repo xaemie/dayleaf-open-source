@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.env*
+*.ics
+*.dayleaf
+*.zip
+*.bundle
+*.log
+
+# Optional downloaded engine belongs to the device, never the repository.
+/models/*.onnx

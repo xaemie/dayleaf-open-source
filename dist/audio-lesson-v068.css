@@ -1,0 +1,43 @@
+/* v0.6.8: optional tools for real learning, scoped to lesson and audio dialogs. */
+.session-room .session-study-kit{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;border-radius:20px;background:var(--theme-secondary);min-width:0}
+.session-study-kit>div:first-child{flex:1 1 240px;min-width:0}
+.study-kit-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;align-items:center}
+.study-kit-actions .btn,.audio-bookmarks .btn,.audio-queue-row .btn,.audio-chapter .btn{min-height:44px;white-space:normal}
+.lesson-kit-dialog{display:grid;gap:16px;min-width:0}
+.lesson-kit-dialog .session-room-intro{padding-bottom:6px}
+.lesson-kit-dialog .lesson-kit-point,.lesson-kit-dialog .lesson-scenes li{background:var(--theme-secondary);padding:16px;border-radius:16px;margin-block:10px;min-width:0;overflow-wrap:anywhere}
+.lesson-kit-dialog .lesson-kit-point .reading,.lesson-kit-dialog .lesson-scenes .reading{padding:10px 12px;margin-block:8px;background:var(--theme-field);border-radius:10px}
+.lesson-kit-dialog .lesson-kit-point>strong{display:block;margin-bottom:10px}
+.lesson-kit-dialog .lesson-scenes{list-style:none;padding:0;margin:0}
+.lesson-kit-dialog .lesson-scenes h3{font-size:1.05rem;margin:10px 0 5px}
+.lesson-kit-dialog .actions{flex-wrap:wrap}
+.lesson-kit-dialog .session-disclosure>summary{min-height:44px;padding-block:8px}
+.audio-studio-dialog .as-target-choice{display:flex;flex-wrap:wrap;gap:6px}
+.audio-studio-dialog .as-target-choice .btn{min-height:44px;white-space:normal;font-size:.82rem;padding:9px 11px}
+.audio-studio-dialog .as-target-choice .btn[aria-pressed=true]{border-color:var(--theme-edge);color:var(--ink);background:var(--theme-secondary)}
+.audio-studio-dialog .as-file-estimate{font-size:.79rem;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
+.audio-chapter-list,.audio-bookmark-list{display:grid;gap:8px;min-width:0;margin-block:8px}
+.audio-chapter{background:var(--theme-field);border-radius:12px;padding:10px 12px;min-width:0}
+.audio-chapter>summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.audio-chapter>summary>span{font-variant-numeric:tabular-nums;flex:none;color:var(--theme-a)}
+.audio-chapter>summary>strong{min-width:0;overflow-wrap:anywhere}
+.audio-chapter-text{display:grid;gap:8px;padding-block:9px;line-height:1.55;overflow-wrap:anywhere}
+.audio-chapter-text .btn{justify-self:start}
+.audio-bookmark-row,.audio-queue-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:10px 0;flex-wrap:wrap}
+.audio-bookmark-row .btn:first-child,.audio-queue-row>div{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.audio-queue-row strong,.audio-queue-row small{display:block;overflow-wrap:anywhere}
+.audio-queue-row small{color:var(--muted);font-size:.84rem}
+.audio-bookmarks>summary small,.audio-replay-queue>summary small{font-weight:400;color:var(--muted);display:block;font-size:.82rem;margin-top:3px}
+.audio-bookmarks input{margin-block:6px}
+@media(max-width:600px){
+ .session-room .session-study-kit{padding:15px;align-items:flex-start;flex-direction:column;gap:9px}
+ .session-study-kit>div:first-child{flex:1 1 auto}
+ .study-kit-actions{width:100%}
+ .study-kit-actions .btn,.lesson-kit-dialog .actions .btn{flex:1 1 135px}
+ .audio-studio-dialog .as-target-choice .btn{flex:1 1 100px}
+ .audio-chapter>summary{align-items:flex-start}
+ .audio-chapter-text .btn{width:100%}
+ .audio-bookmark-row .btn,.audio-queue-row .btn{flex:1 1 120px}
+ .lesson-kit-dialog .lesson-kit-point,.lesson-kit-dialog .lesson-scenes li{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){.lesson-kit-dialog *,.audio-chapter-list *,.audio-bookmarks *,.audio-replay-queue *{transition:none!important;animation:none!important}}

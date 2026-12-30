@@ -1,0 +1,33 @@
+VIDEO 1 — Discovery · Explorer introduction (35–45 seconds)
+
+Create a polished horizontal 16:9 video for Day Leaf, a private learning studio. Use the supplied actual Day Leaf screen recordings or screenshots as the exact interface reference. Preserve the raised Day Leaf wordmark, Glacial Indifference type, real visible button labels, layout and theme photographs. Keep the interface crisp and legible. Use a warm, natural speaking voice at a clear pace. Include readable captions matching the narration. Keep the calm background sound below the voice and use gentle visual transitions with enough time to read each label. Use a fresh synthetic learner and example materials. Refer to the preference as an adjustable way of learning, rather than a fixed label about ability. Show the four main navigation labels Today, Library, Schedule and Progress exactly as they appear. Theme direction: the main objects are raised transparent cutouts above the dashboard; use the matching full studio photographs for cinematic transitions and the distinct lesson artwork for study cards. Deep teal, glossy sea glass and the original brass compass and atlas photograph. Raised green leaves gently open to the sides. Use lightly moving reflections as the cursor passes over the rounded teal buttons.
+
+0–6 seconds: Open on the real Day Leaf wordmark and the supplied theme photograph. The raised botanical leaves move gently. Narration: “Welcome to Day Leaf.”
+
+6–14 seconds: Show the real learning-test result with the exact profile name. Narration: “You learn by asking why. Day Leaf helps you follow a question, find connections and apply ideas to real life.”
+
+14–25 seconds: Reveal the personalised dashboard and its main learning panel. Show its meaningful main action. Narration: “If you already have two notes, start by connecting them. Otherwise add your first material.”
+
+25–35 seconds: Briefly show selecting a material in Library, opening a study session from Today and checking Progress. Narration: “Your books, notes and recordings have a place. Make a lesson that fits your day and see what you learn.”
+
+35–42 seconds: Return to the same dashboard. End on the real Day Leaf wordmark and this exact caption: “Start with a question. End with something useful.”
+
+Deliver with clear voice, steady pacing, readable captions and real device-friendly screen proportions.
+
+VIDEO 2 — Discovery · Explorer navigation guide (60–80 seconds)
+
+Create a polished horizontal 16:9 video for Day Leaf, a private learning studio. Use the supplied actual Day Leaf screen recordings or screenshots as the exact interface reference. Preserve the raised Day Leaf wordmark, Glacial Indifference type, real visible button labels, layout and theme photographs. Keep the interface crisp and legible. Use a warm, natural speaking voice at a clear pace. Include readable captions matching the narration. Keep the calm background sound below the voice and use gentle visual transitions with enough time to read each label. Use a fresh synthetic learner and example materials. Refer to the preference as an adjustable way of learning, rather than a fixed label about ability. Show the four main navigation labels Today, Library, Schedule and Progress exactly as they appear. Theme direction: the main objects are raised transparent cutouts above the dashboard; use the matching full studio photographs for cinematic transitions and the distinct lesson artwork for study cards. Deep teal, glossy sea glass and the original brass compass and atlas photograph. Raised green leaves gently open to the sides. Use lightly moving reflections as the cursor passes over the rounded teal buttons.
+
+Open on the personalised Today dashboard. Explain that the quiz suggests the learner’s setup and it can be changed from the learning profile.
+
+Scene 2 · 10–22 seconds. Start with a question. Show the actual control labelled “Explore connections” and its genuine resulting screen. Narration: “Open Explore connections to compare two or more readable sources. If you have fewer than two, use Add study material.”
+
+Scene 3 · 23–35 seconds. Build your discovery library. Show the actual control labelled “Library” and its genuine resulting screen. Narration: “Open Library to add books, notes, videos and audio. Add a focus for the part you want to learn.”
+
+Scene 4 · 36–48 seconds. Turn an idea into a lesson. Show the actual control labelled “New session” and its genuine resulting screen. Narration: “Choose New session, pick the materials and a time, then open the lesson from Today.”
+
+Scene 5 · 49–61 seconds. Discover what you remember. Show the actual control labelled “Progress” and its genuine resulting screen. Narration: “Open Progress to see practice and recall questions. Return to a source when an idea needs more work.”
+
+Final scene: Show the four navigation buttons and the learning profile menu. Narration: “You can come back to Today at any time. Your materials stay in your library. Open Progress to see what you remember. You can change your learning style or appearance whenever you want.”
+
+Export a 16:9 version with captions and a second tall 9:16 composition adapted to the real mobile layout. Keep button presses visible without staging fake clicks. The free local audio engine needs its one-time model setup; other external integrations must be described as optional.

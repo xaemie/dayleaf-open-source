@@ -1,0 +1,19 @@
+/* Shared pointer coordinates. Effects remain on the material, never on the text.
+   The world-specific styles loaded next choose their own highlight and depth. */
+:root{
+ --dl-pointer-x:50%;
+ --dl-pointer-y:50%;
+ --dl-pull-x:0px;
+ --dl-pull-y:0px;
+}
+/* A visible active icon-button response without adding competing decorations. */
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ html[data-design-world]:not(.reduce-motion) :is(#main,#bar,dialog) .as-mode:not(:disabled):hover{
+  transform:translateY(-2px);
+  transition:transform 180ms var(--dl-button-ease),box-shadow 180ms var(--dl-button-ease);
+ }
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){
+ html[data-design-world] :is(#main,#bar,dialog) .as-mode{animation:none!important;transition:none!important;transform:none!important}
+}
+html[data-design-world].reduce-motion :is(#main,#bar,dialog) .as-mode{animation:none!important;transition:none!important;transform:none!important}

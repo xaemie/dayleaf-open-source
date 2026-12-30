@@ -1,0 +1,140 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs')
+const D=require('../dist/core.js'),P=require('../dist/calendar.js')
+global.Dayleaf=D;global.Planner=P
+const S=require('../dist/storage.js'),themes=require('../dist/themes.js')
+const source=fs.readFileSync(require.resolve('../dist/profile.js'),'utf8')
+function harness(existing){
+ const state=S.empty();state.profile=existing||null
+ const events=[],view={},actions={}
+ const ctx={D,P,S,data:state,actions,DayleafThemes:themes,deviceZone:'Africa/Lagos',selectedDay:null,afterProfile:null,
+  modal:{classList:{add(...classes){view.classes=classes}}},show(title,html,submit){Object.assign(view,{title,html,submit})},
+  esc:v=>String(v??''),hint:x=>'<p>'+x+'</p>',foot:(...x)=>x.join(' '),button:(id,label)=>'<button data-act="'+id+'">'+label+'</button>',submit:x=>'<button type="submit">'+x+'</button>',
+  I:()=>'',zone:()=>state.profile?.zone||'Africa/Lagos',today:()=>'2026-12-30',hide:()=>events.push('hide'),toast:x=>events.push(x),
+  update:async cb=>cb(state),$ :()=>null,plural:(n,word)=>n+' '+word+(n===1?'':'s'),bytes:n=>n+' B',note:x=>x}
+ vm.createContext(ctx);vm.runInContext(source,ctx)
+ return {ctx,state,view,events,actions,begin:()=>vm.runInContext('quiz()',ctx)}
+}
+test('three required quick answers lead directly to a usable, private profile',async()=>{
+ const h=harness();h.begin()
+ assert.match(h.view.html,/Question 1 of 3/)
+ assert.equal(h.state.profile,null)
+ assert.throws(()=>h.view.submit({get:()=>null}),/Choose one answer/)
+ for(let i=0;i<3;i++){
+  assert.match(h.view.html,new RegExp('Question '+(i+1)+' of 3'))
+  assert.equal((h.view.html.match(/type="radio"/g)||[]).length,4)
+  await h.view.submit({get:name=>{assert.equal(name,'q'+i);return '2'}})
+ }
+ assert.match(h.view.html,/The Maker/)
+ assert.match(h.view.html,/That’s me!/)
+ assert.match(h.view.html,/Tweak my style/)
+ assert.doesNotMatch(h.view.html,/Sample session|deep0/)
+ assert.equal(h.state.profile,null)
+ await h.view.submit({})
+ S.validate(JSON.parse(JSON.stringify(h.state)))
+ assert.equal(h.state.profile.type,2)
+ assert.equal(h.state.profile.language,'English')
+ assert.equal(h.state.profile.shareBackground,false)
+ assert.deepEqual(Array.from(h.state.profile.answers),[2,2,2])
+ assert.ok(h.events.includes('hide'))
+})
+test('back keeps selected quiz answers and result can be retaken without saving',async()=>{
+ const h=harness();h.begin()
+ await h.view.submit({get:()=>'1'})
+ h.actions.quizBack()
+ assert.match(h.view.html,/Question 1 of 3/)
+ assert.match(h.view.html,/value="1" checked/)
+ await h.view.submit({get:()=>'0'});await h.view.submit({get:()=>'0'});await h.view.submit({get:()=>'0'})
+ h.actions.quizAgain()
+ assert.match(h.view.html,/Question 1 of 3/)
+ assert.match(h.view.html,/value="0" checked/)
+ assert.equal(h.state.profile,null)
+})
+test('retaking a quiz keeps learner details, appearance and sharing choice',async()=>{
+ const h0=harness();h0.begin()
+ for(let i=0;i<3;i++)await h0.view.submit({get:()=>'0'})
+ await h0.view.submit({})
+ const h=harness({...h0.state.profile,name:'Learner',language:'French',studyMinutes:45,interests:'Business',shareBackground:true,visualTheme:'original'})
+ h.begin();for(let i=0;i<3;i++)await h.view.submit({get:()=>'3'})
+ await h.view.submit({})
+ S.validate(JSON.parse(JSON.stringify(h.state)))
+ assert.equal(h.state.profile.type,3)
+ assert.equal(h.state.profile.studyMinutes,45)
+ assert.equal(h.state.profile.language,'French')
+ assert.equal(h.state.profile.shareBackground,true)
+ assert.equal(h.state.profile.visualTheme,'auto')
+ assert.equal(h.state.profile.interests,'Business')
+})
+test('first-use restore remains available and replacement is explicitly reviewed',async()=>{
+ const h=harness();await vm.runInContext('manageData()',h.ctx)
+ assert.match(h.view.html,/Restore by replacing this library/)
+ assert.match(h.view.html,/<details class="profile-option" open>/)
+ assert.match(h.view.html,/Back up now/)
+ assert.match(h.view.html,/Review backup/)
+ await assert.rejects(h.view.submit({get:()=>null}),/Choose a backup file/)
+})
+test('quick quiz exposes its progress and rejects empty and invalid answers',()=>{
+ const h=harness();h.begin()
+ assert.match(h.view.html,/role="progressbar"[^>]*aria-valuemin="0"[^>]*aria-valuemax="3"[^>]*aria-valuenow="1"/)
+ for(const invalid of ['', ' ', '2.5', '4', 'hello'])assert.throws(()=>h.view.submit({get:()=>invalid}),/Choose one answer/)
+ assert.match(h.view.html,/Question 1 of 3/)
+})
+test('result shows a readable layout and independent appearance for each learning style',async()=>{
+ for(let type=0;type<4;type++){
+  const h=harness();h.begin()
+  for(let i=0;i<3;i++)await h.view.submit({get:()=>String(type)})
+  assert.match(h.view.html,/profile-style-card/)
+  assert.match(h.view.html,/profile-card-title/)
+  assert.match(h.view.html,/profile-card-description/)
+  assert.match(h.view.html,/theme-raised-cutout/)
+  assert.match(h.view.html,/Appearance/)
+  assert.match(h.view.html,/That’s me!/)
+  assert.equal(h.state.profile,null)
+  assert.equal(typeof h.actions.quizResultBack,'function')
+ }
+})
+test('native appearance chooser shows only three matching worlds and maps legacy selection',()=>{
+ const h=harness()
+ const html=vm.runInContext("worldOptions(0,'explorer')",h.ctx)
+ assert.equal((html.match(/<optgroup/g)||[]).length,1)
+ assert.equal((html.match(/<option /g)||[]).length,4)
+ assert.match(html,/value="emerald-glass" selected/)
+ assert.match(html,/value="auto"/)
+ assert.doesNotMatch(html,/value="pressed-nature"|value="jade-dominoes"|value="paper-theatre"/)
+ const automatic=vm.runInContext("worldOptions(3,'auto')",h.ctx)
+ assert.match(automatic,/value="auto" selected>Match my learning style · Living Book/)
+})
+test('retaking the quiz changes a mismatched design world to its new profile default',async()=>{
+ const first=harness();first.begin()
+ for(let i=0;i<3;i++)await first.view.submit({get:()=>'0'})
+ await first.view.submit({})
+ const h=harness({...first.state.profile,visualTheme:'paper-theatre'})
+ h.begin()
+ for(let i=0;i<3;i++)await h.view.submit({get:()=>'3'})
+ assert.match(h.view.html,/The Storyteller/)
+ assert.match(h.view.html,/Living Book/)
+ await h.view.submit({})
+ assert.equal(h.state.profile.type,3)
+ assert.equal(h.state.profile.visualTheme,'auto')
+ S.validate(JSON.parse(JSON.stringify(h.state)))
+ const p={...h.state.profile,visualTheme:'auto'}
+ assert.equal(themes.resolve(p).worldId,'living-book')
+})
+
+test('an unchanged quiz keeps the chosen design world from its own group',async()=>{
+ const first=harness();first.begin()
+ for(let i=0;i<3;i++)await first.view.submit({get:()=>'1'})
+ await first.view.submit({})
+ const h=harness({...first.state.profile,visualTheme:'secret-drawer'})
+ h.begin();for(let i=0;i<3;i++)await h.view.submit({get:()=>'1'})
+ assert.match(h.view.html,/Secret Drawer/)
+ await h.view.submit({})
+ assert.equal(h.state.profile.type,1);assert.equal(h.state.profile.visualTheme,'secret-drawer')
+})
+test('cross-profile appearance values fall back safely and the edit form has no manual profile switch',()=>{
+ const h=harness()
+ const html=vm.runInContext("worldOptions(0,'secret-drawer')",h.ctx)
+ assert.match(html,/value="auto" selected/)
+ assert.doesNotMatch(html,/secret-drawer/)
+ assert.doesNotMatch(source,/<select name="type">/)
+ assert.match(source,/type:p.type/)
+})

@@ -1,0 +1,127 @@
+/* Play & Learn: responsive raised cards, with touch and keyboard controls. */
+.dl-games{--dl-game-accent:var(--paper-accent,var(--green,#316d50));--dl-game-paper:var(--paper-tint,rgba(80,160,100,.09));max-width:1120px;margin:0 auto 50px}
+.dl-games :focus-visible{outline:3px solid var(--dl-game-accent);outline-offset:3px}
+.dl-game-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:135px;margin:0 0 16px}
+.dl-game-hero .dl-game-heading{font-size:clamp(1.65rem,3.3vw,3rem);line-height:1.12;letter-spacing:-.035em;margin:8px 0}
+.dl-game-hero p{line-height:1.6;margin:4px 0;max-width:600px}
+.dl-game-hero img{width:clamp(100px,18vw,240px);height:auto;max-height:190px;object-fit:contain;flex:none;filter:drop-shadow(0 9px 12px rgba(0,0,0,.15))}
+.dl-game-mini,.dl-game-note{color:var(--muted);font-size:.94rem}
+.dl-game-settings{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;max-width:760px}
+.dl-game-settings label{display:flex;flex-direction:column;flex:1 1 200px;gap:5px;font-weight:700;min-width:0}
+.dl-game-settings select,.dl-game-board input{min-height:46px;width:100%;box-sizing:border-box}
+.dl-game-notes{padding:12px 15px;margin:10px 0 20px;border-radius:14px;background:var(--dl-game-paper)}
+.dl-game-notes summary,.dl-game-source summary{cursor:pointer;font-weight:700;min-height:34px}
+.dl-game-notes p{margin:6px 0;line-height:1.5}
+.dl-game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.dl-game-card{display:grid;grid-template-columns:44px 1fr;gap:12px;align-content:start;min-width:0;padding:17px;border-radius:20px;background:var(--surface,rgba(255,255,255,.025));border:1px solid var(--line,rgba(120,150,130,.22));box-shadow:0 8px 22px rgba(0,0,0,.035)}
+.dl-game-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--dl-game-paper);font-size:1.45rem;font-weight:700;color:var(--dl-game-accent)}
+.dl-game-card h3{font-size:1.13rem;margin:2px 0 6px;line-height:1.2}
+.dl-game-card p{font-size:.94rem;line-height:1.45;margin:0 0 8px}
+.dl-game-card small{font-size:.85rem;color:var(--muted);line-height:1.4;display:block;min-height:2.4em}
+.dl-game-card button{grid-column:1/-1;min-height:44px;width:100%;margin:0}
+.dl-game-card button:disabled{opacity:.72;cursor:default}
+.dl-game-back{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:4px 0 14px;color:var(--muted)}
+.dl-game-board,.dl-game-result{padding:clamp(16px,3vw,32px);border-radius:24px;background:var(--surface,rgba(255,255,255,.035));border:1px solid var(--line,rgba(120,150,130,.2));max-width:900px;margin:0 auto}
+.dl-game-top{display:flex;align-items:center;gap:12px}.dl-game-top .dl-game-heading{margin:0;line-height:1.2}.dl-game-top p{margin:4px 0;font-size:.94rem}
+.dl-game-board h3{font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.35;margin:16px 0}
+.dl-game-meter{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:.9rem}
+.dl-game-meter progress{height:9px;flex:1;accent-color:var(--dl-game-accent);min-width:50px}
+.dl-game-message:not(:empty){padding:10px 13px;border-radius:12px;background:var(--dl-game-paper);font-weight:700;margin:10px 0}
+.dl-game-options,.dl-game-pairs>div{display:grid;gap:8px;margin:12px 0}
+.dl-game-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.dl-games button.dl-game-option,.dl-games button.dl-memory-card{min-height:58px;border:1px solid var(--line,rgba(120,150,130,.22));border-radius:14px;padding:12px;text-align:left;justify-content:center;color:inherit;background:var(--dl-game-paper);white-space:normal;overflow-wrap:anywhere;line-height:1.4;font-size:1rem}
+.dl-games button.dl-game-option.selected{outline:2px solid var(--dl-game-accent)}
+.dl-games button.dl-game-option:disabled,.dl-games button.dl-memory-card:disabled{opacity:.7}
+.dl-memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.dl-games button.dl-memory-card{min-height:106px;text-align:center}
+.dl-memory-card.revealed{background:var(--surface,var(--dl-game-paper))}
+.dl-game-order{padding-left:25px;line-height:1.7}
+.dl-game-letters{font-size:1.35rem;font-weight:700;letter-spacing:.08em;margin:12px 0}
+.dl-game-board label{display:flex;flex-direction:column;gap:6px;margin:16px 0 12px}
+.dl-game-source{background:var(--dl-game-paper);padding:12px 16px;border-radius:14px;margin:14px 0}
+.dl-game-source p{font-size:.9rem;color:var(--muted)}.dl-game-source blockquote{font-size:1rem;line-height:1.55;margin:8px 0}
+.dl-game-feedback{margin:16px 0}.dl-game-feedback h3{color:var(--dl-game-accent)}
+.dl-game-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.dl-game-actions button,.dl-game-board>button,.dl-game-feedback>button{min-height:44px}
+.dl-game-result{text-align:center}.dl-game-result .dl-game-icon{margin:auto}.dl-game-result .dl-game-actions{justify-content:center}
+.dl-game-score{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0}
+.dl-game-score div{padding:12px;border-radius:15px;background:var(--dl-game-paper);min-width:140px}
+.dl-game-score strong,.dl-game-score span{display:block}.dl-game-score strong{font-size:1.7rem;color:var(--dl-game-accent)}
+.dl-game-score span{font-size:.87rem;margin-top:4px}
+@media(max-width:860px){.dl-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .dl-game-hero{min-height:0}.dl-game-hero img{width:95px}.dl-game-hero .dl-game-heading{font-size:1.6rem}
+ .dl-game-grid{grid-template-columns:1fr}.dl-game-card{padding:13px;grid-template-columns:40px minmax(0,1fr) auto;align-items:center}
+ .dl-game-card button{grid-column:auto;width:auto;min-width:65px}.dl-game-card small{min-height:0}
+ .dl-game-pairs{gap:8px}.dl-games button.dl-game-option,.dl-games button.dl-memory-card{padding:9px;font-size:.94rem}
+ .dl-game-pairs h3{font-size:1rem}.dl-memory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dl-game-board{padding:14px}.dl-game-meter{margin:8px 0}.dl-game-meter span{font-size:.79rem}
+}
+@media(prefers-reduced-motion:reduce){.dl-games *, .dl-games *::before,.dl-games *::after{transition:none!important;animation:none!important}}
+
+/* Small, polished study cards; ready games stay easy to see and play. */
+.dl-games{--dl-game-paper:color-mix(in srgb,var(--theme-panel,var(--panel)) 78%,transparent)}
+.dl-game-hero{min-height:105px;margin-bottom:8px;align-items:center}
+.dl-game-hero .dl-game-heading{font-size:clamp(1.85rem,3.6vw,3rem);margin:5px 0}
+.dl-game-hero p{font-size:.98rem;line-height:1.45}
+.dl-game-hero img{width:clamp(105px,17vw,210px);max-height:150px}
+.dl-game-filter{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.dl-game-filter .btn{min-height:44px;padding:9px 15px}
+.dl-game-grid{gap:12px}
+.dl-game-card{border-color:var(--theme-edge,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--theme-panel,var(--panel)) 65%,transparent),var(--surface));box-shadow:inset 0 1px 0 #ffffff12,0 6px 18px #0002;padding:15px;grid-template-columns:40px minmax(0,1fr);gap:10px;border-radius:19px}
+.dl-game-card.is-locked{background:transparent;box-shadow:none}
+.dl-game-card.is-ready:hover{border-color:var(--theme-a,var(--green));transform:translateY(-2px);transition:transform .2s,border-color .2s}
+.dl-game-icon{width:40px;height:40px;border-radius:12px;color:var(--theme-a,var(--green));background:linear-gradient(140deg,var(--theme-panel,var(--panel)),var(--surface));box-shadow:inset 0 1px 1px #ffffff16,0 3px 7px #0003}
+.dl-game-card h3{font-size:1.1rem}
+.dl-game-card p{font-size:.9rem;margin:0 0 5px}
+.dl-game-card small{min-height:0;font-size:.78rem}
+.dl-game-card .btn{font-size:.9rem}
+.dl-game-board,.dl-game-result{background:linear-gradient(145deg,color-mix(in srgb,var(--theme-panel,var(--panel)) 42%,transparent),var(--surface));border-color:var(--theme-edge,var(--line));box-shadow:inset 0 1px 0 #ffffff12,0 9px 25px #0002}
+.dl-game-board h3{margin:13px 0;overflow-wrap:anywhere}
+.dl-game-board .dl-game-notes{margin:8px 0 12px}
+.dl-game-meter{margin:10px 0}
+.dl-game-message:not(:empty){margin:7px 0;padding:9px 12px;line-height:1.4}
+.dl-game-feedback{border-radius:17px;padding:14px;background:var(--dl-game-paper);border:1px solid var(--theme-edge,var(--line))}
+.dl-game-feedback.is-right{border-color:var(--theme-a,var(--green))}
+.dl-game-feedback h3{display:flex;align-items:center;gap:10px;font-size:1.24rem;margin:0 0 12px;color:var(--ink)}
+.dl-game-feedback h3 .dl-game-icon{flex:none}
+.dl-game-reward{margin:0 auto 16px!important;width:74px;height:74px;border-radius:50%;box-shadow:inset 0 1px 2px #fff3,0 8px 28px #0003;animation:dl-reward .45s ease-out}
+.dl-game-reward svg{width:40px;height:40px}
+@keyframes dl-reward{from{transform:scale(.86);opacity:.65}to{transform:scale(1);opacity:1}}
+.dl-game-letters{display:flex;flex-wrap:wrap;gap:7px;letter-spacing:normal;font-size:inherit}
+.dl-games .dl-letter{min-width:44px;min-height:44px;padding:9px 13px;border-radius:11px;font-weight:700}
+.dl-games .dl-letter:disabled{opacity:.42}
+.dl-game-letter-tools{display:flex;flex-wrap:wrap;gap:8px}
+.dl-game-letter-tools>.btn{min-height:44px}
+.dl-games .dl-memory-card{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.dl-game-score span{max-width:170px;line-height:1.4}
+@media(max-width:560px){
+ .dl-game-card{grid-template-columns:38px minmax(0,1fr) auto;padding:12px;gap:8px}
+ .dl-game-card h3{font-size:1rem}.dl-game-card p{font-size:.86rem}
+ .dl-game-card button{min-width:60px;font-size:.83rem;padding:8px 10px}
+ .dl-game-hero img{width:88px}.dl-game-hero{min-height:0}
+ .dl-game-filter{gap:6px;margin-bottom:10px}.dl-game-filter .btn{font-size:.86rem;padding:8px 12px;flex:1 1 auto}
+ .dl-game-settings{margin-bottom:7px;gap:6px}
+ .dl-game-board,.dl-game-result{border-radius:18px;padding:13px}
+ .dl-game-board h3{font-size:1.15rem}
+ .dl-game-back{margin-bottom:8px}
+ .dl-game-feedback{padding:12px}
+ .dl-game-feedback h3{font-size:1.12rem}
+ .dl-game-actions .btn{flex:1 1 auto;white-space:normal}
+}
+/* Equal-height shelf cards: the action sits on the bottom edge even when
+   translated descriptions or lesson availability wrap to another line. */
+.dl-game-grid{align-items:stretch}
+.dl-game-card{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;align-items:start;min-height:166px}
+.dl-game-card>.btn{align-self:end}
+@media(max-width:560px){
+ .dl-game-card{grid-template-rows:auto;align-items:center;min-height:0}
+ .dl-game-card>.btn{align-self:center}
+}
+
+/* The replay notebook shows only questions missed in this real game round. */
+.dl-game-review-notes{max-width:100%;text-align:left;padding:12px 15px;margin:16px 0;border-radius:14px;background:var(--dl-game-paper)}
+.dl-game-review-notes summary{min-height:40px;display:flex;align-items:center;cursor:pointer;font-weight:700;overflow-wrap:anywhere}
+.dl-game-review-row{padding:11px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.dl-game-review-row>p{margin:6px 0;line-height:1.45}
+.dl-game-review-row .dl-game-source{margin:8px 0}

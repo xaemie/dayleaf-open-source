@@ -1,0 +1,20 @@
+/* A calm, evidence-based progress story. Inherits each selected world's palette. */
+#main .progress-story-wins{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#main .progress-story-wins li{display:flex;align-items:center;gap:9px;padding:10px 12px;color:var(--ink);background:var(--theme-secondary);border-radius:12px;font-size:.92rem;line-height:1.35;overflow-wrap:anywhere}
+#main .progress-story-wins li>span{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;color:var(--theme-a);border:1px solid var(--line);border-radius:50%}
+#main .progress-story .progress-hero-next{margin-top:16px}
+dialog .checkin-story{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--theme-panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 22px}
+dialog .checkin-story>div{min-width:0}
+dialog .checkin-story h3{margin:6px 0 9px;font-size:1.35rem;line-height:1.2}
+dialog .checkin-story p{margin:0;overflow-wrap:anywhere;color:var(--muted)}
+dialog .checkin-moods{padding:0;border:0;display:grid;gap:10px;margin:12px 0 20px}
+dialog .checkin-mood{display:grid;grid-template-columns:auto 38px 1fr;align-items:center;gap:12px;border:1px solid var(--line);background:var(--theme-panel);padding:12px;border-radius:14px;cursor:pointer;margin:0;min-height:68px}
+dialog .checkin-mood:has(input:checked){outline:2px solid var(--theme-a);outline-offset:-2px}
+dialog .checkin-mood:focus-within{outline:2px solid var(--theme-a);outline-offset:2px}
+dialog .checkin-mood>input{width:20px;min-height:20px;height:20px;margin:0}
+dialog .checkin-mood-icon{display:grid;place-items:center;background:var(--theme-secondary);color:var(--theme-a);width:38px;height:38px;border-radius:12px}
+dialog .checkin-mood strong,dialog .checkin-mood small{display:block;line-height:1.4}
+dialog .checkin-mood small{color:var(--muted)}
+dialog .checkin-suggestion{padding:12px;border-radius:12px;background:var(--theme-panel);font-weight:600;line-height:1.45}
+dialog .checkin-saved h3{font-size:clamp(2rem,7vw,3rem)}
+@media(max-width:520px){#main .progress-story-wins{grid-template-columns:1fr}dialog .checkin-story{align-items:flex-start;flex-direction:column}dialog .checkin-mood{gap:9px;padding:10px}}

@@ -1,0 +1,452 @@
+[
+  {
+    "world": "emerald-glass",
+    "family": "Vein Sans",
+    "weight": 400,
+    "file": "VeinSans-Regular.woff2",
+    "shape": [
+      1.005,
+      1.005,
+      0.004,
+      0.006,
+      0.002,
+      0.006,
+      0.003
+    ]
+  },
+  {
+    "world": "emerald-glass",
+    "family": "Vein Sans",
+    "weight": 700,
+    "file": "VeinSans-Bold.woff2",
+    "shape": [
+      1.005,
+      1.005,
+      0.004,
+      0.006,
+      0.002,
+      0.006,
+      0.003
+    ]
+  },
+  {
+    "world": "light-prism",
+    "family": "Prismata",
+    "weight": 400,
+    "file": "Prismata-Regular.woff2",
+    "shape": [
+      1.045,
+      1.015,
+      0.012,
+      -0.003,
+      0.0,
+      -0.005,
+      0.006
+    ]
+  },
+  {
+    "world": "light-prism",
+    "family": "Prismata",
+    "weight": 700,
+    "file": "Prismata-Bold.woff2",
+    "shape": [
+      1.045,
+      1.015,
+      0.012,
+      -0.003,
+      0.0,
+      -0.005,
+      0.006
+    ]
+  },
+  {
+    "world": "obsidian-observatory",
+    "family": "Orbit Soft",
+    "weight": 400,
+    "file": "OrbitSoft-Regular.woff2",
+    "shape": [
+      1.065,
+      0.985,
+      0.0,
+      0.004,
+      0.005,
+      -0.004,
+      0.008
+    ]
+  },
+  {
+    "world": "obsidian-observatory",
+    "family": "Orbit Soft",
+    "weight": 700,
+    "file": "OrbitSoft-Bold.woff2",
+    "shape": [
+      1.065,
+      0.985,
+      0.0,
+      0.004,
+      0.005,
+      -0.004,
+      0.008
+    ]
+  },
+  {
+    "world": "jade-dominoes",
+    "family": "Jadecut",
+    "weight": 400,
+    "file": "Jadecut-Regular.woff2",
+    "shape": [
+      0.965,
+      1.01,
+      0.0,
+      -0.005,
+      -0.002,
+      0.015,
+      0.002
+    ]
+  },
+  {
+    "world": "jade-dominoes",
+    "family": "Jadecut",
+    "weight": 700,
+    "file": "Jadecut-Bold.woff2",
+    "shape": [
+      0.965,
+      1.01,
+      0.0,
+      -0.005,
+      -0.002,
+      0.015,
+      0.002
+    ]
+  },
+  {
+    "world": "magnetic-desk",
+    "family": "Magnetica",
+    "weight": 400,
+    "file": "Magnetica-Regular.woff2",
+    "shape": [
+      0.975,
+      1.02,
+      0.029,
+      0.001,
+      0.003,
+      -0.006,
+      0.003
+    ]
+  },
+  {
+    "world": "magnetic-desk",
+    "family": "Magnetica",
+    "weight": 700,
+    "file": "Magnetica-Bold.woff2",
+    "shape": [
+      0.975,
+      1.02,
+      0.029,
+      0.001,
+      0.003,
+      -0.006,
+      0.003
+    ]
+  },
+  {
+    "world": "secret-drawer",
+    "family": "Drawer Sans",
+    "weight": 400,
+    "file": "DrawerSans-Regular.woff2",
+    "shape": [
+      1.015,
+      0.995,
+      0.0,
+      -0.004,
+      0.001,
+      0.006,
+      0.009
+    ]
+  },
+  {
+    "world": "secret-drawer",
+    "family": "Drawer Sans",
+    "weight": 700,
+    "file": "DrawerSans-Bold.woff2",
+    "shape": [
+      1.015,
+      0.995,
+      0.0,
+      -0.004,
+      0.001,
+      0.006,
+      0.009
+    ]
+  },
+  {
+    "world": "ink-garden",
+    "family": "Inkbud",
+    "weight": 400,
+    "file": "Inkbud-Regular.woff2",
+    "shape": [
+      1.0,
+      1.01,
+      0.035,
+      0.006,
+      0.004,
+      -0.005,
+      0.002
+    ]
+  },
+  {
+    "world": "ink-garden",
+    "family": "Inkbud",
+    "weight": 700,
+    "file": "Inkbud-Bold.woff2",
+    "shape": [
+      1.0,
+      1.01,
+      0.035,
+      0.006,
+      0.004,
+      -0.005,
+      0.002
+    ]
+  },
+  {
+    "world": "leaf-leather",
+    "family": "Softgrain",
+    "weight": 400,
+    "file": "Softgrain-Regular.woff2",
+    "shape": [
+      1.055,
+      0.99,
+      0.003,
+      0.005,
+      0.006,
+      0.0,
+      0.004
+    ]
+  },
+  {
+    "world": "leaf-leather",
+    "family": "Softgrain",
+    "weight": 700,
+    "file": "Softgrain-Bold.woff2",
+    "shape": [
+      1.055,
+      0.99,
+      0.003,
+      0.005,
+      0.006,
+      0.0,
+      0.004
+    ]
+  },
+  {
+    "world": "paper-theatre",
+    "family": "Papercurve",
+    "weight": 400,
+    "file": "Papercurve-Regular.woff2",
+    "shape": [
+      0.995,
+      1.015,
+      0.005,
+      -0.008,
+      0.003,
+      0.008,
+      0.008
+    ]
+  },
+  {
+    "world": "paper-theatre",
+    "family": "Papercurve",
+    "weight": 700,
+    "file": "Papercurve-Bold.woff2",
+    "shape": [
+      0.995,
+      1.015,
+      0.005,
+      -0.008,
+      0.003,
+      0.008,
+      0.008
+    ]
+  },
+  {
+    "world": "living-book",
+    "family": "Pagefold",
+    "weight": 400,
+    "file": "Pagefold-Regular.woff2",
+    "shape": [
+      0.985,
+      0.995,
+      0.018,
+      -0.003,
+      0.005,
+      0.003,
+      0.006
+    ]
+  },
+  {
+    "world": "living-book",
+    "family": "Pagefold",
+    "weight": 700,
+    "file": "Pagefold-Bold.woff2",
+    "shape": [
+      0.985,
+      0.995,
+      0.018,
+      -0.003,
+      0.005,
+      0.003,
+      0.006
+    ]
+  },
+  {
+    "world": "silk-current",
+    "family": "Silkline",
+    "weight": 400,
+    "file": "Silkline-Regular.woff2",
+    "shape": [
+      1.015,
+      1.025,
+      0.026,
+      0.007,
+      0.001,
+      -0.003,
+      0.006
+    ]
+  },
+  {
+    "world": "silk-current",
+    "family": "Silkline",
+    "weight": 700,
+    "file": "Silkline-Bold.woff2",
+    "shape": [
+      1.015,
+      1.025,
+      0.026,
+      0.007,
+      0.001,
+      -0.003,
+      0.006
+    ]
+  },
+  {
+    "world": "emerald-stitch",
+    "family": "Threadform",
+    "weight": 400,
+    "file": "Threadform-Regular.woff2",
+    "shape": [
+      0.97,
+      0.985,
+      0.002,
+      0.005,
+      -0.004,
+      0.009,
+      0.005
+    ]
+  },
+  {
+    "world": "emerald-stitch",
+    "family": "Threadform",
+    "weight": 700,
+    "file": "Threadform-Bold.woff2",
+    "shape": [
+      0.97,
+      0.985,
+      0.002,
+      0.005,
+      -0.004,
+      0.009,
+      0.005
+    ]
+  },
+  {
+    "world": "pearl-garden",
+    "family": "Pearlform",
+    "weight": 400,
+    "file": "Pearlform-Regular.woff2",
+    "shape": [
+      1.075,
+      1.0,
+      0.0,
+      0.006,
+      0.005,
+      -0.005,
+      0.007
+    ]
+  },
+  {
+    "world": "pearl-garden",
+    "family": "Pearlform",
+    "weight": 700,
+    "file": "Pearlform-Bold.woff2",
+    "shape": [
+      1.075,
+      1.0,
+      0.0,
+      0.006,
+      0.005,
+      -0.005,
+      0.007
+    ]
+  },
+  {
+    "world": "botanical-porcelain",
+    "family": "Glaze",
+    "weight": 400,
+    "file": "Glaze-Regular.woff2",
+    "shape": [
+      1.035,
+      1.025,
+      0.001,
+      -0.005,
+      -0.001,
+      0.006,
+      0.004
+    ]
+  },
+  {
+    "world": "botanical-porcelain",
+    "family": "Glaze",
+    "weight": 700,
+    "file": "Glaze-Bold.woff2",
+    "shape": [
+      1.035,
+      1.025,
+      0.001,
+      -0.005,
+      -0.001,
+      0.006,
+      0.004
+    ]
+  },
+  {
+    "world": "pressed-nature",
+    "family": "Fernprint",
+    "weight": 400,
+    "file": "Fernprint-Regular.woff2",
+    "shape": [
+      1.005,
+      0.99,
+      0.014,
+      -0.007,
+      0.003,
+      0.007,
+      0.005
+    ]
+  },
+  {
+    "world": "pressed-nature",
+    "family": "Fernprint",
+    "weight": 700,
+    "file": "Fernprint-Bold.woff2",
+    "shape": [
+      1.005,
+      0.99,
+      0.014,
+      -0.007,
+      0.003,
+      0.007,
+      0.005
+    ]
+  }
+]

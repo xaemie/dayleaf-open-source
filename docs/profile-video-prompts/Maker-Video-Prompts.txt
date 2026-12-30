@@ -1,0 +1,33 @@
+VIDEO 1 — The Workshop · Maker introduction (35–45 seconds)
+
+Create a polished horizontal 16:9 video for Day Leaf, a private learning studio. Use the supplied actual Day Leaf screen recordings or screenshots as the exact interface reference. Preserve the raised Day Leaf wordmark, Glacial Indifference type, real visible button labels, layout and theme photographs. Keep the interface crisp and legible. Use a warm, natural speaking voice at a clear pace. Include readable captions matching the narration. Keep the calm background sound below the voice and use gentle visual transitions with enough time to read each label. Use a fresh synthetic learner and example materials. Refer to the preference as an adjustable way of learning, rather than a fixed label about ability. Show the four main navigation labels Today, Library, Schedule and Progress exactly as they appear. Theme direction: the main objects are raised transparent cutouts above the dashboard; use the matching full studio photographs for cinematic transitions and the distinct lesson artwork for study cards. Warm amber, natural oak and olive-green leaves. Show the authentic paper prototype and real creative tools from the supplied workshop picture. Use tactile raised rectangular amber controls with a soft bevel and short spring-like press animation. Each practice step arrives in a gentle sequence.
+
+0–6 seconds: Open on the real Day Leaf wordmark and the supplied theme photograph. The raised botanical leaves move gently. Narration: “Welcome to Day Leaf.”
+
+6–14 seconds: Show the real learning-test result with the exact profile name. Narration: “You learn by trying things. Day Leaf turns ideas into examples, practice questions and small actions you can actually do.”
+
+14–25 seconds: Reveal the personalised dashboard and its main learning panel. Show its meaningful main action. Narration: “Choose a practical lesson and try the smallest version of the task yourself.”
+
+25–35 seconds: Briefly show selecting a material in Library, opening a study session from Today and checking Progress. Narration: “Your books, notes and recordings have a place. Make a lesson that fits your day and see what you learn.”
+
+35–42 seconds: Return to the same dashboard. End on the real Day Leaf wordmark and this exact caption: “Learn something. Put it to work.”
+
+Deliver with clear voice, steady pacing, readable captions and real device-friendly screen proportions.
+
+VIDEO 2 — The Workshop · Maker navigation guide (60–80 seconds)
+
+Create a polished horizontal 16:9 video for Day Leaf, a private learning studio. Use the supplied actual Day Leaf screen recordings or screenshots as the exact interface reference. Preserve the raised Day Leaf wordmark, Glacial Indifference type, real visible button labels, layout and theme photographs. Keep the interface crisp and legible. Use a warm, natural speaking voice at a clear pace. Include readable captions matching the narration. Keep the calm background sound below the voice and use gentle visual transitions with enough time to read each label. Use a fresh synthetic learner and example materials. Refer to the preference as an adjustable way of learning, rather than a fixed label about ability. Show the four main navigation labels Today, Library, Schedule and Progress exactly as they appear. Theme direction: the main objects are raised transparent cutouts above the dashboard; use the matching full studio photographs for cinematic transitions and the distinct lesson artwork for study cards. Warm amber, natural oak and olive-green leaves. Show the authentic paper prototype and real creative tools from the supplied workshop picture. Use tactile raised rectangular amber controls with a soft bevel and short spring-like press animation. Each practice step arrives in a gentle sequence.
+
+Open on the personalised Today dashboard. Explain that the quiz suggests the learner’s setup and it can be changed from the learning profile.
+
+Scene 2 · 10–22 seconds. Collect useful material. Show the actual control labelled “Library” and its genuine resulting screen. Narration: “Open Library and add a practical guide, note or a short video with readable notes or a transcript.”
+
+Scene 3 · 23–35 seconds. Create a lesson. Show the actual control labelled “New session” and its genuine resulting screen. Narration: “Open New session, choose a material and a practical learning goal. Open the saved lesson from Today.”
+
+Scene 4 · 36–48 seconds. Make it practical. Show the actual control labelled “Create practice” and its genuine resulting screen. Narration: “Select Audio for a worked example, or choose another lesson format. Create practice opens practice questions based on readable sources.”
+
+Scene 5 · 49–61 seconds. Check the result. Show the actual control labelled “Progress” and its genuine resulting screen. Narration: “Use Review now or Progress to see your answers. Revisit what you missed and try again.”
+
+Final scene: Show the four navigation buttons and the learning profile menu. Narration: “You can come back to Today at any time. Your materials stay in your library. Open Progress to see what you remember. You can change your learning style or appearance whenever you want.”
+
+Export a 16:9 version with captions and a second tall 9:16 composition adapted to the real mobile layout. Keep button presses visible without staging fake clicks. The free local audio engine needs its one-time model setup; other external integrations must be described as optional.

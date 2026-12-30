@@ -1,0 +1,417 @@
+/* Dayleaf — additive product polish across Today, Library, Schedule, Progress
+   and Play & Learn. Load after the fifteen tactile world sheets. This file
+   changes only layout, reading rhythm, focus and touch targets; it does not
+   replace any material gradients, textures, animation or app actions. */
+#bar,#main,dialog{--dl-polish-focus:var(--world-focus,var(--theme-a,var(--green)));--dl-polish-gap:clamp(14px,2.3vw,24px)}
+html{scroll-padding-block:16px}
+#main :is(h1,h2,h3),dialog :is(h1,h2,h3){overflow-wrap:anywhere}
+#main :is(.returning-row-copy strong,.library-source-copy strong,.agenda strong,.progress-mini-row strong,.review-node strong,.dl-game-card h3){
+  overflow-wrap:anywhere;word-break:normal;hyphens:auto
+}
+#main :is(.returning-meta,.returning-outcome,.library-filter-note,.schedule-day-total,.progress-section-head p,.dl-game-note),dialog :is(.hint,.notice){
+  line-height:1.5;overflow-wrap:anywhere
+}
+#main .row,#main .section-title,dialog .actions{min-width:0}
+#main .section-title>*,#main .returning-section-title>*,#main .progress-section-head>*{min-width:0}
+#main :is(button,a,input,select,textarea,summary),dialog :is(button,a,input,select,textarea,summary),#bar :is(button,a,summary){
+  scroll-margin-block:18px
+}
+
+/* Native details and text helpers can now be comfortably operated on touch.
+   Icon-only targets are square; text/choice targets may grow with text size. */
+#main :is(.btn.text,.iconbtn,.chart-table>summary,.review-map summary,.review-branches summary,.dl-game-notes summary,.dl-game-source summary,.layout-panel-disclosure>summary,.quiet-options>summary),
+dialog :is(.btn.text,.iconbtn,.as-option>summary,.as-customise>summary,.ps-side-options>summary,.profile-option>summary,.quiet-options>summary){
+  min-height:44px
+}
+#main :is(.chart-table>summary,.dl-game-notes summary,.dl-game-source summary){display:flex;align-items:center;gap:7px;line-height:1.35;padding-block:9px}
+#main :is(.iconbtn,.as-skip),dialog :is(.iconbtn,.as-skip){min-width:44px;min-height:44px;flex-shrink:0}
+dialog .dialog-head .iconbtn{width:44px;height:44px;min-width:44px;flex-shrink:0}
+dialog .dialog-head h2{min-width:0;overflow-wrap:anywhere;line-height:1.2}
+dialog{scroll-padding-block-start:5.7rem;scroll-padding-block-end:20px}
+dialog :is(input,select,textarea){min-width:0;max-width:100%}
+dialog :is(.actions,.row) .btn{white-space:normal;min-height:44px;max-width:100%}
+dialog .actions .btn{justify-content:center}
+dialog .choice,dialog .material-option,dialog .checkin-mood{min-width:0;overflow-wrap:anywhere}
+
+/* Same visible keyboard focus envelope across all light and dark worlds.
+   Use the world's approved contrast token (porcelain is dark green).
+   Do not reset button shadows or material animations. */
+html[data-design-world] :is(#bar,#main,dialog) :is(button,a,input,select,textarea,summary):focus-visible{
+  outline:3px solid var(--dl-polish-focus);outline-offset:3px;
+}
+html[data-design-world] :is(#main,dialog) :is(.choice,.material-option,.checkin-mood):focus-within{
+  outline:2px solid var(--dl-polish-focus);outline-offset:3px
+}
+.skip:focus-visible{outline:3px solid #a9f5c6;outline-offset:3px;z-index:100;color:#fff}
+html:is([data-text-size="Large"],[data-text-size="Extra large"]) :is(#main,dialog) :is(.library-source-copy small,.returning-row-status,.schedule-day-total,.progress-metrics small,.dl-game-card small){font-size:.9rem;line-height:1.45}
+
+/* Header: the old narrow offline rule expected three icon buttons, but the
+   header now contains a single account disclosure. Allow an actual name and
+   offline badge without truncating their controls. */
+#bar .top{min-width:0}
+#bar .top nav[aria-label="Main"]{min-width:0;align-items:stretch}
+#bar .top nav[aria-label="Main"] .navlink{min-height:44px;min-width:0;line-height:1.25;white-space:normal;text-align:center;word-break:normal}
+#bar .top nav[aria-label="Main"] .navlink .icon{flex:none}
+#bar .tools{min-width:0;align-items:center}
+#bar .tools .account-menu{max-width:100%}
+#bar .tools .account-menu>summary{max-width:min(175px,35vw);min-width:0;overflow-wrap:anywhere;white-space:normal;line-height:1.2;min-height:44px}
+#bar .tools .account-menu .layout-menu-body{max-width:min(300px,86vw);min-width:min(230px,75vw);width:max-content}
+#bar .tools:has(.account-menu):has(.offline-chip){display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 7px}
+#bar .tools:has(.account-menu) .offline-chip{display:block;flex:none;white-space:nowrap;max-width:100%}
+#bar .top .layout-menu-body,#main .layout-menu-body{overflow-wrap:anywhere;overscroll-behavior:contain}
+#bar .top .layout-menu-body>.btn,#main .layout-menu-body>.btn{min-height:44px;white-space:normal;text-align:start}
+/* On a long desktop screen, keep the five destinations available during a study
+   scroll. Not on phone/short screens, where persistent header space is costly.
+   Native dialogs remain in the browser's top layer. */
+@media(min-width:1120px) and (min-height:740px){
+  html.known-learner:not([data-text-size="Large"]):not([data-text-size="Extra large"]) #bar{position:sticky;top:0;z-index:35}
+  html.known-learner:not([data-text-size="Large"]):not([data-text-size="Extra large"]){scroll-padding-block-start:105px}
+  #bar .top{grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);gap:clamp(8px,1.4vw,20px)}
+}
+/* At tablet widths the nav gets a whole row. Equal button widths are not
+   forced on five long labels at desktop widths. */
+@media(max-width:1119px){
+  #bar .top{grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:8px 12px}
+  #bar .top nav[aria-label="Main"]{grid-column:1/-1;grid-row:2;justify-content:center;gap:6px}
+  #bar .top .tools{grid-column:2;grid-row:1;justify-content:flex-end}
+  #bar .top .logo{grid-column:1;grid-row:1;justify-self:start}
+}
+@media(max-width:760px){
+  #bar .top{gap:8px;padding-block:9px 12px}
+  #bar .top nav[aria-label="Main"]{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  #bar .top nav[aria-label="Main"] .navlink{grid-column:span 2;padding:8px 5px;min-height:46px;font-size:max(.85rem,13px)}
+  #bar .top nav[aria-label="Main"] .navlink:nth-child(n+4){grid-column:span 3}
+  #bar .top .tools:has(.account-menu):has(.offline-chip){display:grid;grid-template-columns:minmax(0,1fr);gap:3px;justify-items:end}
+  #bar .top .tools:has(.account-menu) .offline-chip{grid-column:1;grid-row:2;justify-self:end}
+  #bar .top .tools:has(.account-menu) .account-menu{grid-column:1;grid-row:1}
+}
+/* Former large-text rule set a two-column grid, but later five-tab layout
+   still made children span two/three columns, causing implicit grid columns.
+   Give each button one grid cell at enlarged text; final odd item spans both. */
+@media(max-width:1200px){
+ html:is([data-text-size="Large"],[data-text-size="Extra large"]) #bar .top{grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:10px}
+ html:is([data-text-size="Large"],[data-text-size="Extra large"]) #bar .top nav[aria-label="Main"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-row:2;grid-column:1/-1;width:100%;gap:7px}
+ html:is([data-text-size="Large"],[data-text-size="Extra large"]) #bar .top nav[aria-label="Main"] .navlink:nth-child(n){grid-column:auto;flex-direction:row;min-height:48px;white-space:normal;padding:9px}
+ html:is([data-text-size="Large"],[data-text-size="Extra large"]) #bar .top nav[aria-label="Main"] .navlink:last-child:nth-child(odd){grid-column:1/-1}
+ html:is([data-text-size="Large"],[data-text-size="Extra large"]) #bar .top .tools{grid-column:2;grid-row:1;justify-content:flex-end}
+}
+@media(max-width:360px){
+ #bar .top{gap:6px}
+ #bar .top .tools .account-menu>summary{max-width:130px;padding-inline:9px;font-size:.84rem}
+ #bar .top nav[aria-label="Main"] .navlink{gap:4px;padding-inline:3px}
+}
+
+/* Today: the lesson and action remain first. Long lesson names and the primary
+   action on a phone fit without forcing the disclosure off the screen. */
+#main .returning-hero-copy,#main .returning-hero-art{min-width:0}
+#main .returning-hero h1{overflow-wrap:anywhere;max-width:min(100%,23ch)}
+#main .returning-actions .btn.primary{white-space:normal;text-align:center;max-width:100%;min-height:48px;line-height:1.25}
+#main .returning-actions .btn.primary .sprig{flex:none}
+#main .returning-actions .layout-menu>summary{min-height:48px}
+#main .returning-day-row{min-width:0;align-items:center}
+#main .returning-row-open{width:100%;min-width:0}
+#main .returning-row-copy{min-width:0;flex:1}
+#main .returning-row-copy strong{line-height:1.35}
+#main .returning-row-open>svg{flex:none}
+#main .returning-recent .section-title{flex-wrap:wrap;align-items:center}
+#main .returning-learning-path>.btn{align-self:flex-start;max-width:100%;white-space:normal}
+#main .returning-section-title>span{line-height:1.4;font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+ #main .returning-hero-copy .returning-actions{gap:8px;align-items:center}
+ #main .returning-hero-copy .returning-actions>.btn.primary{flex:1 1 170px}
+ #main .returning-hero-copy .returning-actions>.layout-menu{flex:0 0 auto}
+ #main .returning-hero-copy .returning-actions>.layout-menu .layout-menu-body{inset-inline-start:auto;inset-inline-end:0}
+}
+
+/* Library: search remains easy to reach; status labels cannot push title or
+   caret out of narrow rows. The original status text is retained. */
+#main .library-title{gap:12px;flex-wrap:wrap}
+#main .library-title h1{margin-block-start:5px}
+#main .library-tabs{max-width:100%;min-width:0}
+#main .library-tabs .btn{min-height:44px;white-space:normal}
+#main .library-searchline,#main .library-searchline>.search{min-width:0}
+#main .library-searchline>.search input{min-width:0;max-width:100%;min-height:44px}
+#main .library-results,#main .library-source-row{min-width:0}
+#main .library-source-row .library-status{max-width:160px;white-space:normal;overflow-wrap:anywhere}
+#main .library-source-copy small{font-size:.88rem;line-height:1.4}
+#main .library-status{font-size:.81rem;line-height:1.35}
+#main .library-quicktools .library-count{white-space:normal}
+#main .library-quicktools .library-menu{max-width:100%}
+@media(max-width:520px){
+ #main .library-results .library-source-row{grid-template-columns:34px minmax(0,1fr) 18px;gap:4px 9px;align-items:center}
+ #main .library-results .library-source-row>.badge{grid-column:1;grid-row:1/3}
+ #main .library-results .library-source-row .library-source-copy{grid-column:2;grid-row:1}
+ #main .library-results .library-source-row .library-status{grid-column:2;grid-row:2;justify-self:start;max-width:100%}
+ #main .library-results .library-source-row>.icon{grid-column:3;grid-row:1/3;justify-self:end}
+ #main .library-title>.btn.primary{max-width:100%;white-space:normal;min-height:46px}
+}
+
+/* Schedule: preserve seven-day orientation and a minimum 44px date target
+   height. At very narrow phone widths the seven columns cannot all be 44px
+   wide; the existing adjacent date input/arrows give full-size alternatives. */
+#main .schedule-refined,#main .schedule-selected,#main .schedule-month,#main .schedule-date-nav{min-width:0}
+#main .schedule-month-summary,#main .schedule-allplans>summary{min-height:44px;line-height:1.35}
+#main .schedule-month .grid{grid-template-columns:repeat(7,minmax(0,1fr));min-width:0;gap:4px}
+#main .schedule-month .day{min-height:44px;min-width:0;line-height:1.25;font-variant-numeric:tabular-nums}
+#main .schedule-month .day small{max-width:100%;padding-inline:2px;font-variant-numeric:tabular-nums}
+#main .schedule-date-input input{min-height:44px;width:100%;min-width:0}
+#main .schedule-agenda-open{min-height:54px;min-width:0}
+#main .schedule-agenda-open>span{min-width:0;overflow-wrap:anywhere}
+#main .schedule-agenda-row .btn{min-height:44px}
+#main .schedule-util-grid .btn{min-height:44px;white-space:normal}
+@media(max-width:450px){
+ #main .schedule-date-nav{grid-template-columns:44px minmax(0,1fr) 44px;gap:7px}
+ #main .schedule-date-nav .schedule-date-input{grid-column:1/-1;grid-row:1}
+ #main .schedule-date-nav [data-focus="previous"]{grid-column:1;grid-row:2}
+ #main .schedule-date-nav [data-focus="next"]{grid-column:3;grid-row:2}
+ #main .schedule-date-nav .schedule-today{grid-column:2;grid-row:2;justify-self:center}
+ #main .schedule-month .grid{gap:3px}
+ #main .schedule-month .day{padding-inline:2px}
+}
+
+/* Progress: make metric cells legible under zoom, keep charts/table scroll
+   inside the card and prevent deeply nested knowledge-map labels from crushing
+   their column. All data, captions, table rows and disclosures remain. */
+#main .progress-head{min-width:0}
+#main .progress-nav{flex-wrap:wrap;gap:8px}
+#main .progress-nav .progress-tab{min-height:44px;white-space:normal;min-width:0}
+#main .progress-metrics article{min-width:0;overflow-wrap:anywhere}
+#main .progress-metrics strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.12}
+#main .progress-metrics small{font-size:.9rem;line-height:1.45}
+#main .progress-detail-grid,#main .progress-block,#main .progress-chart{min-width:0}
+#main .chart-scroll{max-width:100%;overflow:auto;overscroll-behavior-inline:contain}
+#main .chart-table table{min-width:280px}
+#main .chart-table th,#main .chart-table td{white-space:normal;overflow-wrap:anywhere}
+#main .chart-table>summary{max-width:100%;width:fit-content}
+#main .progress-section-head,#main .progress-mini-row{flex-wrap:wrap}
+#main .review-map details,#main .review-map summary,#main .review-node{min-width:0;overflow-wrap:anywhere}
+#main .review-node>div{flex:1 1 150px;min-width:0}
+@media(max-width:520px){
+ #main .progress-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #main .progress-nav .progress-tab{justify-content:center;flex-wrap:wrap;padding-inline:6px;text-align:center;line-height:1.25}
+ #main .progress-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #main .progress-metrics article{padding:15px 12px}
+ #main .progress-metrics strong{font-size:clamp(1.65rem,6.8vw,2.5rem)}
+ #main .progress-detail-grid .progress-block{padding:16px}
+ #main .review-map details details,#main .review-branches>details>details{margin-inline-start:8px;padding-inline:9px}
+ #main .review-branches>details>details::before{left:-7px;width:6px}
+ #main .review-branches>details>details::after{left:-8px}
+}
+html:is([data-text-size="Large"],[data-text-size="Extra large"]) #main .progress-nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))}
+@media(max-width:360px){#main .progress-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#main .progress-nav .progress-tab:last-child{grid-column:1/-1}}
+
+/* Play & Learn: equal-height game choices use aligned action bottoms while
+   every requirement and explanation remains. Full-width answer cards and
+   larger disclosures are easier to tap. */
+#main .dl-games .dl-game-grid{align-items:stretch}
+#main .dl-games .dl-game-card{grid-template-rows:1fr auto;align-content:stretch;align-items:start;gap:12px;min-width:0}
+#main .dl-games .dl-game-card>div{min-width:0}
+#main .dl-games .dl-game-card button{grid-column:1/-1;align-self:end;min-height:48px;white-space:normal}
+#main .dl-games .dl-game-card small{min-height:0;line-height:1.45}
+#main .dl-games .dl-game-settings label{min-width:0}
+#main .dl-games .dl-game-prompt{overflow-wrap:anywhere;line-height:1.38}
+#main .dl-games .dl-game-board{min-width:0}
+#main .dl-games .dl-game-option,#main .dl-games .dl-memory-card{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#main .dl-games .dl-game-letters .dl-letter{min-width:44px;min-height:44px}
+#main .dl-games .dl-game-letter-tools .btn{min-height:44px}
+#main .dl-games .dl-game-actions .btn{min-height:48px;white-space:normal}
+#main .dl-games .dl-game-score>div{min-width:min(140px,100%);max-width:100%;overflow-wrap:anywhere}
+@media(max-width:520px){
+ #main .dl-games .dl-game-hero{gap:10px;align-items:flex-start}
+ #main .dl-games .dl-game-hero>div{min-width:0}
+ #main .dl-games .dl-game-hero img{width:clamp(80px,23vw,112px);height:auto;flex-shrink:0}
+ #main .dl-games .dl-game-card{gap:10px;grid-template-columns:40px minmax(0,1fr);padding:15px}
+ #main .dl-games .dl-game-icon{width:40px;height:40px}
+ #main .dl-games .dl-game-pairs{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main .dl-games .dl-memory-grid{gap:8px}
+ #main .dl-games .dl-game-options{gap:10px}
+}
+@media(max-width:340px){#main .dl-games .dl-game-pairs{grid-template-columns:1fr}}
+
+/* Shared keyboard help, if the functional guidance panel is rendered.
+   This styles real <kbd> markup only; CSS does not invent a shortcut. */
+#main .product-keyboard-guide,dialog .product-keyboard-guide{font-size:.92rem;line-height:1.65;overflow-wrap:anywhere}
+#main .product-keyboard-guide>summary,dialog .product-keyboard-guide>summary{min-height:44px;display:flex;align-items:center;gap:8px}
+#main kbd,dialog kbd{font:600 .88em/1.3 var(--sans);color:var(--ink);border:1px solid var(--line);padding:3px 6px;border-radius:6px;white-space:nowrap;display:inline-block}
+@media(prefers-contrast:more){
+ #bar .top nav[aria-label="Main"] .navlink[aria-current],#main :is(.progress-tab.active,.chip.active,.day.chosen),dialog :is(.as-mode.selected,.choice:has(input:checked)){outline:2px solid currentColor;outline-offset:2px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#main{scroll-behavior:auto}}
+html.reduce-motion{scroll-behavior:auto}
+@media(forced-colors:active){
+ :is(#bar,#main,dialog) :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
+ #bar .top nav[aria-label="Main"] .navlink[aria-current],#main :is(.progress-tab.active,.chip.active,.day.chosen,.dl-game-option.selected),dialog :is(.as-mode.selected,.choice:has(input:checked)){outline:2px solid Highlight;outline-offset:2px}
+}
+
+/* Neater controls: compact silhouettes and aligned labels, not smaller hit
+   areas. Rest-only shadows are softened so each material still lifts, sinks,
+   slides, or changes its own full face when touched. */
+#bar .top{gap:clamp(6px,1.15vw,14px);min-height:68px}
+#bar .top nav[aria-label="Main"]{gap:5px}
+#bar .top nav[aria-label="Main"] .navlink{
+  min-height:44px;padding:7px clamp(7px,1vw,12px);gap:5px;
+  border-radius:12px;line-height:1.25;font-weight:500;
+}
+#bar .top nav[aria-label="Main"] .navlink .icon{width:17px;height:17px;flex-shrink:0}
+#bar .top nav[aria-label="Main"] .navlink[aria-current]{font-weight:650;border-radius:12px}
+#bar .top .account-menu>summary{padding:7px 11px;gap:7px;min-height:44px;border-radius:12px}
+#bar .top nav[aria-label="Main"] .navlink.learn-now{
+  font-weight:650;border-color:var(--world-focus,var(--theme-a,var(--green)));
+  border-radius:12px
+}
+html[data-design-world] #bar .top nav[aria-label="Main"] .navlink:not(:is(:hover,:focus-visible,:active)){
+  box-shadow:inset 0 1px 0 #ffffff18,0 1px 3px #0002
+}
+html[data-design-world] #bar .top nav[aria-label="Main"] .navlink[aria-current]:not(:is(:hover,:focus-visible,:active)){
+  box-shadow:inset 0 1px 0 #ffffff40,0 2px 4px #0003
+}
+html:is([data-design-world="jade-dominoes"],[data-design-world="secret-drawer"]) #bar .top nav[aria-label="Main"] .navlink[aria-current]:not(:is(:hover,:focus-visible,:active)){
+  box-shadow:inset 0 1px 0 #ffffff40,0 2px 0 var(--theme-edge),0 3px 4px #0003
+}
+/* Decorative sprigs remain in their original prominent lesson buttons. Less
+   critical actions simply use a compact label and smaller gap. */
+html[data-design-world] #main :is(.btn.primary,.btn.outline,.btn.open):not(.returning-hero .btn.primary):not(.progress-hero .btn.primary):not(.progress-next .btn.primary):not(.dl-game-board .btn.primary):not(.dl-game-result .btn.primary):not(.layout-menu-body .btn),
+html[data-design-world] dialog:not(.audio-studio-dialog):not(.saved-audio-dialog) :is(.btn.primary,.btn.outline,.btn.open):not(.session-room .btn.primary):not(.profile-result-actions .btn.primary):not(.layout-menu-body .btn){
+  min-height:44px;padding-block:7px;padding-inline:12px;gap:6px;
+  line-height:1.3;white-space:normal;
+  border-radius:min(var(--world-control-radius,16px),16px)
+}
+html[data-design-world] #main :is(.btn.primary,.btn.outline,.btn.open):not(.returning-hero .btn.primary):not(.progress-hero .btn.primary):not(.progress-next .btn.primary):not(.dl-game-board .btn.primary):not(.dl-game-result .btn.primary):not(.layout-menu-body .btn)>.icon,
+html[data-design-world] dialog:not(.audio-studio-dialog):not(.saved-audio-dialog) :is(.btn.primary,.btn.outline,.btn.open):not(.session-room .btn.primary):not(.profile-result-actions .btn.primary):not(.layout-menu-body .btn)>.icon{width:17px;height:17px}
+html[data-design-world] #main :is(.btn.outline,.btn.open):not(.layout-menu-body .btn):not(:is(:hover,:focus-visible,:active)),
+html[data-design-world] dialog:not(.audio-studio-dialog):not(.saved-audio-dialog) :is(.btn.outline,.btn.open):not(.layout-menu-body .btn):not(:is(:hover,:focus-visible,:active)){
+  box-shadow:inset 0 1px 0 #ffffff1d,0 1px 3px #0002
+}
+@media(min-width:1120px){
+ #bar .top nav[aria-label="Main"]:has(.learn-now){flex-wrap:wrap;justify-content:center;row-gap:5px}
+}
+@media(max-width:760px){
+ #bar .top{padding-block:8px 10px;gap:7px}
+ #bar .top nav[aria-label="Main"] .navlink{padding:6px 5px;min-height:44px;gap:4px;flex-direction:row;justify-content:center;line-height:1.22}
+ /* Six links = precisely two rows of three, unlike the previous 3+2 layout.
+    This conditional selector keeps older five-link data states usable. */
+ #bar .top nav[aria-label="Main"]:has(.learn-now){grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #bar .top nav[aria-label="Main"]:has(.learn-now) .navlink:nth-child(n){grid-column:auto}
+ #bar .top nav[aria-label="Main"] .navlink .icon{width:16px;height:16px}
+}
+@media(max-width:1200px){
+ html:is([data-text-size="Large"],[data-text-size="Extra large"]) #bar .top nav[aria-label="Main"]:has(.learn-now){grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ html:is([data-text-size="Large"],[data-text-size="Extra large"]) #bar .top nav[aria-label="Main"]:has(.learn-now) .navlink:nth-child(n){grid-column:auto;min-height:48px;padding:8px;gap:6px}
+ html:is([data-text-size="Large"],[data-text-size="Extra large"]) #bar .top nav[aria-label="Main"]:has(.learn-now) .navlink:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(forced-colors:active){
+ html[data-design-world] #bar .top nav[aria-label="Main"] .navlink:not(:is(:hover,:focus-visible,:active)){box-shadow:none}
+ #bar .top nav[aria-label="Main"] .navlink.learn-now{border-color:ButtonText}
+}
+
+/* v0.7.0 — slender material faces on generous invisible touch regions.
+   A real 30px face plus 7px reserved margin on either side gives a 44px hit
+   area. 32px actions use 6px margins, and the prominent 36px actions use 4px.
+   The empty, transparent ::before belongs to the same real button; it neither
+   creates another focus target nor covers the face with decorative artwork.
+   It is deliberately enabled for hit testing despite opacity zero. */
+html[data-design-world] #bar .top nav[aria-label="Main"] .navlink:nth-child(n){
+  --dl-slim-hit:7px;
+  position:relative;overflow:visible;align-self:center;
+  min-height:30px;height:auto;margin-block:var(--dl-slim-hit);padding:3px 9px;gap:5px;
+  border-radius:9px;font-size:max(.875rem,14px);line-height:1.25;white-space:normal;
+}
+html[data-design-world] #bar .top nav[aria-label="Main"] .navlink .icon{
+  width:15px;height:15px;flex-shrink:0
+}
+html[data-design-world] #bar .top nav[aria-label="Main"] .navlink[aria-current]{border-radius:9px;font-weight:650}
+html[data-design-world] #bar .top nav[aria-label="Main"] .navlink.learn-now{border-radius:9px;font-weight:650}
+html[data-design-world] #bar .top .account-menu>summary{
+  --dl-slim-hit:7px;position:relative;overflow:visible;
+  min-height:30px;height:auto;margin-block:var(--dl-slim-hit);padding:3px 10px;gap:6px;border-radius:9px;
+  font-size:max(.875rem,14px);line-height:1.25
+}
+html[data-design-world] :is(#main,dialog) .layout-menu>summary{
+  --dl-slim-hit:6px;position:relative;overflow:visible;
+  min-height:32px;height:auto;margin-block:var(--dl-slim-hit);padding:4px 10px;gap:6px;border-radius:10px
+}
+/* General material actions, not answer cards, audio modes, audio transport,
+   square icon controls, calendar days or inline text links. */
+html[data-design-world] #main :is(.btn.primary,.btn.outline,.btn.open):not(.layout-menu-body .btn):not(.dl-game-option):not(.dl-memory-card):not(.dl-letter):not(.as-play):not(.as-skip),
+html[data-design-world] dialog:not(.audio-studio-dialog):not(.saved-audio-dialog) :is(.btn.primary,.btn.outline,.btn.open):not(.layout-menu-body .btn):not(.as-mode):not(.dl-game-option):not(.dl-memory-card):not(.dl-letter):not(.as-play):not(.as-skip){
+  --dl-slim-hit:6px;
+  position:relative;overflow:visible;
+  min-height:32px;height:auto;margin-block:var(--dl-slim-hit);
+  padding:4px 11px;gap:5px;border-radius:min(var(--world-control-radius,11px),11px);
+  font-size:max(.875rem,14px);line-height:1.3;white-space:normal
+}
+/* Main calls to action are slightly taller than the surrounding actions.
+   Keeping their material, icon and leaf intact maintains a clear next step. */
+html[data-design-world] #main :is(.returning-hero,.progress-hero,.progress-next,.dl-game-board,.dl-game-result) .btn.primary:not(.layout-menu-body .btn):not(.dl-game-option):not(.dl-memory-card):not(.dl-letter):not(.as-play):not(.as-skip),
+html[data-design-world] dialog:not(.audio-studio-dialog):not(.saved-audio-dialog) :is(.session-room,.profile-result-actions) .btn.primary:not(.layout-menu-body .btn):not(.as-mode):not(.dl-game-option):not(.dl-memory-card):not(.dl-letter):not(.as-play):not(.as-skip){
+  --dl-slim-hit:4px;min-height:36px;height:auto;margin-block:var(--dl-slim-hit);
+  padding:5px 12px;gap:6px;border-radius:12px;font-weight:650;line-height:1.3
+}
+html[data-design-world] #main :is(.btn.primary,.btn.outline,.btn.open):not(.layout-menu-body .btn):not(.dl-game-option):not(.dl-memory-card):not(.dl-letter):not(.as-play):not(.as-skip)>.icon,
+html[data-design-world] dialog:not(.audio-studio-dialog):not(.saved-audio-dialog) :is(.btn.primary,.btn.outline,.btn.open):not(.layout-menu-body .btn):not(.as-mode):not(.dl-game-option):not(.dl-memory-card):not(.dl-letter):not(.as-play):not(.as-skip)>.icon{width:16px;height:16px;flex-shrink:0}
+html[data-design-world] #main .btn.leaf-button:not(.layout-menu-body .btn) .sprig,
+html[data-design-world] dialog:not(.audio-studio-dialog):not(.saved-audio-dialog) .btn.leaf-button:not(.layout-menu-body .btn) .sprig{
+  width:27px;height:22px;margin:0 0 0 1px
+}
+html[data-design-world] #main .btn.leaf-button:not(.layout-menu-body .btn) .sprig i,
+html[data-design-world] dialog:not(.audio-studio-dialog):not(.saved-audio-dialog) .btn.leaf-button:not(.layout-menu-body .btn) .sprig i{
+  width:16px;height:24px;left:calc(50% - 8px)
+}
+/* One invisible hit expansion only: no replacement of existing background
+   gradients, no border ornament, no z-index competition between margins.
+   Geometry is reserved by each matching visible face above. */
+html[data-design-world]:root #bar .top nav[aria-label="Main"] .btn.navlink[data-act]:nth-child(n):not(.layout-menu-body .btn)::before,
+html[data-design-world] #bar .top .account-menu>summary::before,
+html[data-design-world] :is(#main,dialog) .layout-menu>summary::before,
+html[data-design-world] #main :is(.btn.primary,.btn.outline,.btn.open):not(.layout-menu-body .btn):not(.dl-game-option):not(.dl-memory-card):not(.dl-letter):not(.as-play):not(.as-skip)::before,
+html[data-design-world] dialog:not(.audio-studio-dialog):not(.saved-audio-dialog) :is(.btn.primary,.btn.outline,.btn.open):not(.layout-menu-body .btn):not(.as-mode):not(.dl-game-option):not(.dl-memory-card):not(.dl-letter):not(.as-play):not(.as-skip)::before{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:calc(-1 * var(--dl-slim-hit,6px)) 0!important;
+  padding:0!important;width:auto!important;height:auto!important;margin:0!important;
+  z-index:1!important;pointer-events:auto!important;opacity:0!important;
+  transform:none!important;animation:none!important;transition:none!important;
+  clip-path:none!important;mask:none!important;-webkit-mask:none!important;
+}
+/* A fine resting edge rather than a heavy slab. Preserve the original
+   pressed, hovered and focused shadow response of every material world. */
+html[data-design-world] #bar .top nav[aria-label="Main"] .navlink:not(:is(:hover,:focus-visible,:active)){
+  box-shadow:inset 0 1px 0 #ffffff1a,0 1px 2px #0002
+}
+html[data-design-world] #bar .top nav[aria-label="Main"] .navlink[aria-current]:not(:is(:hover,:focus-visible,:active)){
+  box-shadow:inset 0 1px 0 #ffffff3d,0 1px 3px #0003
+}
+html:is([data-design-world="jade-dominoes"],[data-design-world="secret-drawer"]) #bar .top nav[aria-label="Main"] .navlink[aria-current]:not(:is(:hover,:focus-visible,:active)){
+  box-shadow:inset 0 1px 0 #ffffff30,0 1px 0 var(--theme-edge),0 2px 3px #0003
+}
+html[data-design-world] #main :is(.btn.outline,.btn.open):not(.layout-menu-body .btn):not(:is(:hover,:focus-visible,:active)),
+html[data-design-world] dialog:not(.audio-studio-dialog):not(.saved-audio-dialog) :is(.btn.outline,.btn.open):not(.layout-menu-body .btn):not(:is(:hover,:focus-visible,:active)){
+  box-shadow:inset 0 1px 0 #ffffff17,0 1px 2px #0002
+}
+/* Plain text links retain a full target but do not get a raised visual block. */
+#main .btn.text:not(.layout-menu-body .btn),dialog .btn.text:not(.layout-menu-body .btn){
+  min-height:44px;padding-block:5px;padding-inline:8px;gap:5px;line-height:1.3
+}
+@media(max-width:760px){
+ html[data-design-world] #bar .top nav[aria-label="Main"] .navlink:nth-child(n){
+  min-height:30px;padding-inline:5px;gap:4px;line-height:1.25
+ }
+ html[data-design-world] #bar .top nav[aria-label="Main"] .navlink .icon{width:14px;height:14px}
+ #bar .top nav[aria-label="Main"]:has(.learn-now){align-items:center;row-gap:5px}
+}
+@media(max-width:1200px){
+ html[data-design-world]:is([data-text-size="Large"],[data-text-size="Extra large"]) #bar .top nav[aria-label="Main"]:has(.learn-now) .navlink:nth-child(n){
+  min-height:32px;height:auto;padding:4px 7px;gap:4px;font-size:max(.875rem,14px)
+ }
+}
+/* Native button text must be allowed to wrap/grow for longer labels or the
+   enlarged-text setting. Forced colours use real 44px boxes instead of a
+   transparent extension so browser high-contrast themes remain predictable. */
+@media(forced-colors:active){
+ html[data-design-world] #bar .top nav[aria-label="Main"] .navlink:nth-child(n),
+ html[data-design-world] #bar .top .account-menu>summary,
+ html[data-design-world] :is(#main,dialog) .layout-menu>summary,
+ html[data-design-world] #main :is(.btn.primary,.btn.outline,.btn.open):not(.layout-menu-body .btn),
+ html[data-design-world] dialog:not(.audio-studio-dialog):not(.saved-audio-dialog) :is(.btn.primary,.btn.outline,.btn.open):not(.layout-menu-body .btn){
+  --dl-slim-hit:0px!important;min-height:44px!important;margin-block:0!important
+ }
+}

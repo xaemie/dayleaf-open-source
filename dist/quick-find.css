@@ -1,0 +1,14 @@
+.quick-find{display:grid;gap:12px;min-width:0}
+.quick-find input{min-height:46px}
+.quick-find .hint{margin:0}
+.quick-find-count{color:var(--muted);font-size:.88rem}
+.quick-find-results{display:grid;gap:7px;max-height:55vh;overflow:auto;padding:3px}
+.quick-find-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:11px;text-align:left;padding:12px;color:var(--ink);background:var(--world-secondary,var(--theme-secondary,var(--panel)));border:1px solid var(--theme-edge,var(--line));border-radius:13px;min-height:52px;width:100%;font:inherit;cursor:pointer}
+.quick-find-row strong,.quick-find-row small{display:block;overflow-wrap:anywhere}
+.quick-find-row small{font-size:.85rem;color:var(--muted);margin-top:4px}
+.quick-find-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--world-card,var(--theme-panel,var(--panel)));color:var(--ink)}
+.quick-find-hint{font-size:1rem;opacity:.6}
+.quick-find-row:focus-visible{outline:2px solid var(--green,#7bd580);outline-offset:2px}
+.quick-find-row:hover{border-color:var(--green,#7bd580)}
+.quick-find kbd{font:inherit;border:1px solid currentColor;border-radius:4px;padding:0 5px}
+@media(max-width:480px){.quick-find-row{padding:10px;grid-template-columns:28px minmax(0,1fr) auto;gap:8px}.quick-find-results{max-height:54vh}.quick-find-icon{width:28px;height:28px}}

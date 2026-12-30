@@ -1,0 +1,64 @@
+/* Reading room: quiet, tactile shelves and a focused text-reading canvas. */
+#main[data-view="library"] .reader-shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;width:100%;min-width:0}
+#main[data-view="library"] .reader-book{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:8px 12px;min-width:0;padding:16px;border-radius:16px;background:var(--theme-secondary,var(--surface));border:1px solid var(--theme-edge);box-shadow:none}
+.reader-book-art{display:grid;place-items:center;width:46px;height:58px;border-radius:10px;background:linear-gradient(145deg,#789785,#29513a);box-shadow:inset 0 1px 2px #fff7,inset -4px 0 4px #0003;color:white}
+.reader-book-copy{min-width:0}
+.reader-book-copy h3{font-size:1.03rem;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.reader-book-copy p{font-size:.84rem;line-height:1.4;margin:5px 0 0;color:var(--muted)}
+#main[data-view="library"] .reader-book .btn{grid-column:2;justify-self:start;width:auto;max-width:100%;height:auto;min-height:44px;white-space:normal}
+#modal .reader-room{display:grid;gap:12px;min-width:0}
+#modal .reader-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,120px);align-items:end;gap:10px}
+#modal .reader-toolbar label,#modal .reader-pagination label{margin:0;min-width:0;font-size:.83rem}
+#modal .reader-toolbar select,#modal #reader-page{width:100%;min-width:0;box-sizing:border-box;min-height:44px;margin:4px 0 0;padding:8px}
+#modal #reader-location{margin:0;color:var(--muted);font-size:.88rem;text-align:center}
+#modal .reader-paper{color:#243628;background:#fbf8ef;border:1px solid #c2cdb5;border-radius:15px;box-shadow:0 4px 14px #0002;padding:clamp(16px,4vw,36px);min-width:0}
+#modal #reader-section{color:#294b38;line-height:1.4;overflow-wrap:anywhere;font-size:1.1rem;margin:0 0 22px;text-align:center}
+#modal #reader-content{--reader-font:18px;font-family:Georgia,'Times New Roman',serif;font-size:var(--reader-font);line-height:1.8;color:#243628;overflow-wrap:anywhere;max-width:620px;margin:0 auto;outline-offset:4px}
+#modal #reader-content p{font:inherit;line-height:inherit;color:inherit;margin:0 0 1.15em;white-space:pre-wrap}
+#modal #reader-content p:last-child{margin-bottom:0}
+#modal .reader-pagination{display:grid;grid-template-columns:minmax(0,1fr) minmax(58px,78px) minmax(0,1fr);align-items:end;gap:8px}
+#modal .reader-pagination .btn{min-width:0;min-height:44px;width:100%;justify-content:center;white-space:normal;text-align:center}
+#modal .reader-pagination .btn:disabled{opacity:.48;cursor:default}
+#modal #reader-status{margin:0;font-size:.84rem}
+#modal .reader-notes{border:1px solid var(--theme-edge);border-radius:12px;padding:10px 12px;min-width:0}
+#modal .reader-notes summary{font-weight:600;cursor:pointer;padding:7px 0}
+#modal .reader-notes textarea{min-height:70px;width:100%;resize:vertical}
+#modal .reader-notes .btn{min-height:44px;margin-top:10px}
+@media(max-width:520px){
+ #modal .reader-toolbar{grid-template-columns:minmax(0,1fr) 86px}
+ #modal .reader-paper{padding:17px 15px}
+ #modal .reader-pagination{grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:5px}
+ #modal .reader-pagination .btn{padding-inline:7px;font-size:.84rem}
+ #modal .reader-pagination .btn .icon{display:none}
+}
+@media(forced-colors:active){#modal .reader-paper{background:Canvas;color:CanvasText;border-color:CanvasText}#modal #reader-section,#modal #reader-content{color:CanvasText}}
+/* Each reader inherits its own world's material, while the reading text
+   stays on a calm paper surface with high contrast. */
+html[data-design-world]:root #main[data-view="library"] .reader-book{
+ background:color-mix(in srgb,var(--shelf-book,var(--surface)) 22%,var(--theme-secondary,var(--surface)));
+ border-color:color-mix(in srgb,var(--shelf-ledge,var(--theme-edge)) 34%,transparent);
+}
+html[data-design-world]:root #main[data-view="library"] .reader-book-art{
+ color:var(--shelf-ink,#fff);background:linear-gradient(90deg,var(--shelf-spine,#244e3b) 0 8px,#ffffff30 8px 9px,transparent 10px),linear-gradient(140deg,var(--shelf-book,#386955),var(--shelf-book-end,#1f4938));
+ box-shadow:inset -3px 0 0 #ffffff22,0 2px 5px #0003;border-radius:6px 10px 10px 4px
+}
+html[data-design-world]:root #modal .reader-paper{background:var(--reader-paper,#fbf8ef);color:var(--reader-ink,#243628);border-color:var(--reader-edge,#c2cdb5);box-shadow:inset -4px 0 0 #00000005,0 3px 10px #00000012}
+html[data-design-world]:root #modal #reader-content{font-family:var(--sans,Georgia),sans-serif;color:var(--reader-ink,#243628)}
+html[data-design-world]:root #modal #reader-section{color:var(--reader-ink,#243628)}
+html:is([data-learning-theme="explorer"],[data-design-world="emerald-glass"],[data-design-world="light-prism"],[data-design-world="obsidian-observatory"]):root{--reader-paper:#f1f6ec;--reader-ink:#213f33;--reader-edge:#9bbba7}
+html:is([data-learning-theme="planner"],[data-design-world="jade-dominoes"],[data-design-world="magnetic-desk"],[data-design-world="secret-drawer"]):root{--reader-paper:#f7f4e9;--reader-ink:#253a2c;--reader-edge:#88a589}
+html:is([data-learning-theme="maker"],[data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"]):root{--reader-paper:#faf1e3;--reader-ink:#3f3025;--reader-edge:#bc9f80}
+html:is([data-learning-theme="storyteller"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root{--reader-paper:#fff5e9;--reader-ink:#443929;--reader-edge:#9e846a}
+html:is([data-learning-theme="original"],[data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]):root{--reader-paper:#fafaf2;--reader-ink:#25422e;--reader-edge:#bbcdb4}
+#modal .reader-format-note{margin:0;font-size:.83rem;color:var(--muted)}
+@media(forced-colors:active){html[data-design-world]:root #modal .reader-paper{background:Canvas;color:CanvasText;border-color:CanvasText}html[data-design-world]:root #modal #reader-content,html[data-design-world]:root #modal #reader-section{color:CanvasText}}
+/* Original local PDF pages: body remains contained; user-initiated zoom scrolls only the page. */
+#modal .reader-pdf-frame{max-width:100%;min-width:0;overflow:auto;padding:0;border-radius:5px;background:#fff;border:1px solid #cbd4c4}
+#modal .reader-pdf-page{display:block;width:100%;height:auto;max-width:100%;border:0;background:#fff;object-fit:contain}
+#modal .reader-pdf-frame.zoomed .reader-pdf-page{width:200%;max-width:none}
+#modal .reader-pdf-zoom{min-height:44px;margin:10px 0 0;font-size:.86rem}
+#modal .reader-pdf-transcript{border:1px solid #c9d1c2;border-radius:8px;padding:10px 12px;margin-top:12px;color:var(--reader-ink,#243628)}
+#modal .reader-pdf-transcript summary{font-size:.9rem;font-weight:bold;cursor:pointer}
+#modal .reader-pdf-transcript p{margin:12px 0 0}
+#modal .reader-room .actions{display:flex;gap:8px;flex-wrap:wrap}
+#modal .reader-room .actions .btn{min-height:44px;white-space:normal}

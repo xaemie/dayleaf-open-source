@@ -1,0 +1,171 @@
+/* Day Leaf tactile listening room. Only lesson and audio dialogs are affected.
+   Use each world's established material buttons, colours and lighting at rest.
+   Do not add decorative fake waveforms, time, or progress. */
+dialog:is(.audio-studio-dialog,.saved-audio-dialog){
+  --audio-gutter:clamp(18px,3.4vw,36px);
+  width:min(980px,96vw);max-width:96vw;border-radius:30px;
+  overflow:auto;overscroll-behavior:contain
+}
+dialog.audio-studio-dialog .dialog-head{padding:16px var(--audio-gutter) 10px}
+dialog.audio-studio-dialog form{padding:0 var(--audio-gutter) 28px}
+.audio-studio-dialog .as-shell,.saved-audio-dialog .saved-listener{gap:clamp(18px,2.8vw,28px)}
+.audio-studio-dialog .as-hero{
+  grid-template-columns:minmax(0,1fr) minmax(120px,200px);gap:22px;
+  min-height:145px;padding:4px 0 8px
+}
+.audio-studio-dialog .as-hero h3{font-size:clamp(1.75rem,4vw,2.7rem);max-width:24ch;line-height:1.12;letter-spacing:-.035em}
+.audio-studio-dialog .as-hero-copy>p:not(.as-eyebrow){max-width:52ch;line-height:1.55}
+.audio-studio-dialog .as-hero .as-art{height:160px}
+.audio-studio-dialog .as-art::before{display:none}
+.audio-studio-dialog .as-art img,.saved-audio-dialog .saved-listener-art{filter:drop-shadow(0 7px 9px #0005)}
+.audio-studio-dialog .as-privacy{margin-top:8px}
+.audio-studio-dialog .as-workspace{
+  grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(20px,3vw,32px);
+  align-items:start
+}
+.audio-studio-dialog .as-section-heading h3{font-size:1.34rem;line-height:1.25}
+.audio-studio-dialog .as-mode-grid{gap:12px;margin-top:15px}
+.audio-studio-dialog .as-mode{
+  min-height:105px;grid-template-columns:74px minmax(0,1fr) 24px;
+  gap:12px;padding:10px 12px;text-align:left;border-radius:20px;
+  overflow:hidden;align-content:center
+}
+.audio-studio-dialog .as-mode .as-mode-icon{
+  width:74px;height:74px;min-width:0;display:grid;place-items:center;
+  background:none!important;box-shadow:none!important;overflow:visible;border:0
+}
+.audio-studio-dialog .as-mode-icon .as-mode-art{
+  display:block;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 4px 4px #0005);pointer-events:none
+}
+.audio-studio-dialog .as-mode-content strong{font-size:1.08rem;line-height:1.22;overflow-wrap:anywhere}
+.audio-studio-dialog .as-mode-content small{font-size:.85rem;line-height:1.36;white-space:normal}
+.audio-studio-dialog .as-mode-check{width:22px;height:22px;border-radius:50%;background:transparent!important;box-shadow:none!important;color:transparent!important;border-color:currentColor}
+.audio-studio-dialog .as-mode:not(.selected) .as-mode-check{border-color:transparent}
+.audio-studio-dialog .as-mode.selected .as-mode-check{color:currentColor!important;border:1px solid currentColor}
+.audio-studio-dialog .as-mode.selected .as-mode-check svg{width:15px;height:15px}
+.audio-studio-dialog .as-create{
+  gap:12px;justify-content:start;padding:clamp(18px,2.6vw,26px);border-radius:24px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--theme-panel) 78%,var(--theme-paper)),var(--theme-secondary));
+  box-shadow:inset 0 1px 1px #ffffff1c,0 6px 18px #0002
+}
+.audio-studio-dialog .as-create-top{gap:8px;align-items:center}
+.audio-studio-dialog .as-create-top h3{font-size:1.26rem}
+.audio-studio-dialog .as-create-mark{background:none!important;width:26px;height:26px}
+.audio-studio-dialog .as-target-choice{gap:7px}
+.audio-studio-dialog .as-target-choice .btn{min-height:40px;font-size:.82rem;padding:7px 11px;white-space:normal}
+.audio-studio-dialog .as-time{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;
+  align-items:end;padding:12px 0 8px
+}
+.audio-studio-dialog .as-time-value{min-width:0;display:grid;gap:4px}
+.audio-studio-dialog .as-time-value strong{font-size:clamp(1.52rem,3.6vw,2.25rem);line-height:1.1;white-space:normal;overflow-wrap:anywhere}
+.audio-studio-dialog .as-time-value span{font-size:.82rem;line-height:1.25;color:var(--muted)}
+.audio-studio-dialog .as-target strong{font-size:clamp(1.35rem,3vw,1.95rem);color:var(--ink)}
+.audio-studio-dialog .as-guidance,.audio-studio-dialog .as-file-estimate{margin:0;line-height:1.5}
+.audio-studio-dialog .as-create-actions{gap:6px;margin-top:5px}
+.audio-studio-dialog .as-create-actions .primary{min-height:45px;width:100%;font-size:.97rem;padding:10px 16px;border-radius:15px}
+.audio-studio-dialog .as-create-actions .text{min-height:44px}
+.audio-studio-dialog .as-create [data-act=audioRelatedReferences]{width:fit-content;max-width:100%;white-space:normal}
+.audio-studio-dialog .as-create .as-status{font-size:.81rem;margin-top:3px}
+.audio-studio-dialog .as-create .as-status-dot{box-shadow:none}
+.audio-studio-dialog .as-live{font-variant-numeric:tabular-nums}
+.audio-studio-dialog .as-option>summary{padding:13px 15px;min-height:60px;border-radius:14px}
+.audio-studio-dialog .as-option-icon{background:none;box-shadow:none}
+.audio-studio-dialog .as-options{gap:9px}
+.audio-studio-dialog .as-source{background:var(--theme-field);padding:12px 14px;border-radius:12px;overflow-wrap:anywhere}
+.audio-studio-dialog .as-source p{margin-top:3px}
+.audio-studio-dialog .as-player-card,.saved-audio-dialog .saved-listener-player{
+  padding:clamp(18px,4vw,34px);border-radius:26px;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--theme-panel) 80%,var(--theme-paper)),var(--theme-secondary));
+  box-shadow:inset 0 1px 1px #ffffff22,0 8px 22px #0002;border:0
+}
+.audio-studio-dialog .as-player-heading{grid-template-columns:56px minmax(0,1fr);gap:14px}
+.audio-studio-dialog .as-record-emblem{width:56px;height:56px;border-radius:18px}
+.audio-studio-dialog .as-player-ui{gap:18px;max-width:620px;width:100%;margin-inline:auto}
+.audio-studio-dialog .as-seek{width:100%;min-width:0}
+.audio-studio-dialog .as-seek input[type=range]{min-height:44px;margin:0}
+.audio-studio-dialog .as-clock{font-size:.9rem;color:var(--ink)}
+.audio-studio-dialog .as-transport{gap:clamp(15px,6vw,34px)}
+.audio-studio-dialog .as-play{
+  width:82px;height:82px;min-width:72px;min-height:72px;flex:none;
+  display:grid;place-items:center;border-radius:50%;padding:0
+}
+.audio-studio-dialog .as-play svg{width:32px;height:32px}
+.audio-studio-dialog .as-skip{min-width:49px;min-height:49px}
+.audio-studio-dialog .as-player-speed{font-size:.88rem}
+.audio-studio-dialog .as-player-standard{min-height:44px;font-size:.82rem}
+.audio-studio-dialog .as-play-note,.audio-studio-dialog .as-engine-note{font-size:.83rem;color:var(--muted);line-height:1.45}
+.saved-audio-dialog .saved-listener-heading{gap:20px;min-height:130px}
+.saved-audio-dialog .saved-listener-heading h3{font-size:clamp(1.75rem,3.8vw,2.65rem);line-height:1.12}
+.saved-audio-dialog .saved-listener-art{height:140px}
+.saved-audio-dialog .saved-listener-player .hint{font-size:.82rem;margin-top:8px}
+:is(.audio-studio-dialog,.saved-audio-dialog) .audio-chapter,
+.saved-audio-dialog :is(.audio-bookmark-row,.audio-queue-row){
+  padding:12px 14px;border-radius:14px;background:var(--theme-field)
+}
+:is(.audio-studio-dialog,.saved-audio-dialog) .audio-chapter>summary{min-height:40px;gap:12px}
+:is(.audio-studio-dialog,.saved-audio-dialog) .audio-chapter>summary>span{font-variant-numeric:tabular-nums;color:var(--theme-a)}
+.saved-audio-dialog .audio-bookmarks .audio-bookmark-list{gap:9px}
+.saved-audio-dialog .audio-replay-queue .audio-queue-row{margin-top:8px}
+:is(.audio-studio-dialog,.saved-audio-dialog) .session-disclosure>summary{min-height:44px;padding-block:9px}
+:is(.session-room,.saved-listener) .session-next{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:18px 20px;border-radius:18px;background:var(--theme-secondary)
+}
+.session-room{gap:clamp(14px,2.5vw,23px)}
+.session-room .session-room-intro{
+  align-items:flex-end;padding:6px 0 15px;gap:14px
+}
+.session-room .session-room-intro h3{font-size:clamp(1.55rem,3.6vw,2.2rem);line-height:1.16;overflow-wrap:anywhere}
+.session-room .session-stat{background:var(--theme-field);border-radius:14px;font-variant-numeric:tabular-nums}
+.session-room .session-room-ready,
+.session-room .session-route-card,
+.session-room .session-study-kit{
+  padding:clamp(16px,3vw,25px);border-radius:22px;min-width:0;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--theme-panel) 75%,var(--theme-paper)),var(--theme-secondary));
+  box-shadow:inset 0 1px 1px #ffffff15,0 5px 14px #0002
+}
+.session-room .session-route-card .formats{gap:8px}
+.session-room .session-local{padding:9px 0 7px;gap:15px}
+.session-room .session-local>.btn,.session-room .session-room-ready>.btn{margin-top:0;min-height:44px;border-radius:15px}
+.session-room .session-room-ready>p{margin-bottom:12px}
+.session-room .session-study-kit{gap:14px;align-items:center}
+.session-room .session-disclosure>summary,.saved-listener .session-disclosure>summary{min-height:44px}
+.session-room .session-route-card .manual-route{border:0;padding:10px 0 0}
+.lesson-kit-dialog .lesson-kit-point,.lesson-kit-dialog .lesson-scenes li{padding:16px;border-radius:17px}
+@media(max-width:720px){
+ .audio-studio-dialog .as-workspace{grid-template-columns:minmax(0,1fr);gap:20px}
+ .audio-studio-dialog .as-hero{grid-template-columns:minmax(0,1fr) 100px;min-height:0;gap:10px}
+ .audio-studio-dialog .as-hero .as-art{height:105px}
+ .audio-studio-dialog .as-mode{min-height:87px;grid-template-columns:60px minmax(0,1fr) 23px;gap:11px;padding:9px 12px}
+ .audio-studio-dialog .as-mode .as-mode-icon{width:60px;height:60px}
+ .audio-studio-dialog .as-create{gap:10px}
+ .audio-studio-dialog .as-player-heading{grid-template-columns:49px minmax(0,1fr)}
+ .audio-studio-dialog .as-record-emblem{width:49px;height:49px}
+ .audio-studio-dialog .as-play{width:76px;height:76px}
+ .saved-audio-dialog .saved-listener-heading{grid-template-columns:minmax(0,1fr) 85px;min-height:0;gap:10px}
+ .saved-audio-dialog .saved-listener-art{height:95px}
+ .session-room .session-study-kit{flex-direction:column;align-items:stretch}
+ .session-room .session-study-kit>div:first-child{flex:1 1 auto}
+}
+@media(max-width:370px){
+ dialog:is(.audio-studio-dialog,.saved-audio-dialog){--audio-gutter:14px;border-radius:22px}
+ .audio-studio-dialog .as-hero{grid-template-columns:minmax(0,1fr) 72px}
+ .audio-studio-dialog .as-hero .as-art{height:80px}
+ .audio-studio-dialog .as-hero h3{font-size:1.55rem}
+ .audio-studio-dialog .as-mode{grid-template-columns:50px minmax(0,1fr) 20px;padding:8px;gap:8px}
+ .audio-studio-dialog .as-mode .as-mode-icon{width:50px;height:50px}
+ .audio-studio-dialog .as-mode-content strong{font-size:1rem}
+ .audio-studio-dialog .as-mode-content small{font-size:.8rem}
+ .audio-studio-dialog .as-time{gap:7px}
+ .audio-studio-dialog .as-time-value strong{font-size:1.45rem}
+ .saved-audio-dialog .saved-listener-heading{grid-template-columns:minmax(0,1fr) 66px}
+ .saved-audio-dialog .saved-listener-art{height:76px}
+ .audio-studio-dialog .as-transport{gap:13px}
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){
+  dialog:is(.audio-studio-dialog,.saved-audio-dialog) *,.session-room *{animation:none!important;transition:none!important}
+  .audio-studio-dialog .as-mode.selected{outline:2px solid currentColor;outline-offset:2px}
+}
+html.reduce-motion dialog:is(.audio-studio-dialog,.saved-audio-dialog) *,html.reduce-motion .session-room *{animation:none!important;transition:none!important}

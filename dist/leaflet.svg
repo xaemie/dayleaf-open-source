@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 64" fill="none">
+<defs>
+ <linearGradient id="foil" x1=".15" y1=".02" x2=".6" y2="1">
+  <stop stop-color="#d1ff73"/><stop offset=".24" stop-color="#81e430"/><stop offset=".55" stop-color="#2ba822"/><stop offset=".85" stop-color="#036125"/><stop offset="1" stop-color="#013314"/>
+ </linearGradient>
+ <linearGradient id="shade" x1=".2" y1=".8" x2=".9" y2=".1">
+  <stop stop-color="#00210e"/><stop offset=".54" stop-color="#0c7418"/><stop offset=".94" stop-color="#80db24"/>
+ </linearGradient>
+ <linearGradient id="light" x1=".3" y1=".1" x2=".8" y2=".7">
+  <stop stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#f2ffec" stop-opacity=".8"/><stop offset=".8" stop-color="#d7ffb9" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<path d="M16 62 Q15 58 15 54C-8 36 7 19 26 1C26 15 53 34 16 55Z" fill="url(#foil)" stroke="#87ce53" stroke-width=".65"/>
+<path d="M15 55Q14 30 26 1C26 15 53 34 16 55Z" fill="url(#shade)"/>
+<path d="M15 58Q13 30 26 2Q16 30 16 57" fill="#c9f473"/>
+<path fill="url(#light)" d="M6 39Q1 24 25 4C11 22 16 25 6 39"/>
+<path fill="#fff" opacity=".85" d="M7 30Q9 21 18 15Q11 22 11 27Z"/>
+<path d="M31 17Q38 32 26 43Q34 32 31 17" fill="#bdff9c" opacity=".78"/>
+<g stroke="#bafba1" stroke-width=".65" opacity=".48"><path d="M15 46Q20 40 31 33M16 35Q25 28 28 21M15 42Q10 39 7 31M18 27L13 20"/></g>
+</svg>

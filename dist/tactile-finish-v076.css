@@ -1,0 +1,78 @@
+/* The shared finish: reserve physical depth for the actual control and art. */
+html[data-design-world]:root #main[data-view="library"] .library-tabs{
+  background:transparent;box-shadow:none;border:0;padding:0;gap:7px;border-radius:0;
+}
+html[data-design-world]:root #main[data-view="library"] .library-tabs .btn{
+  min-height:34px;margin-block:5px;padding:4px 13px;border-radius:10px;
+  --dl-slim-hit:5px;
+}
+html[data-design-world]:root #main .dl-games .dl-game-featured-grid .dl-game-card{
+  box-shadow:inset 0 1px 0 #ffffff12,0 2px 6px #0000000d;
+}
+html[data-design-world]:root #main .dl-games .dl-game-featured-grid .dl-game-card>.btn.primary{
+  min-height:36px;max-width:100%;width:fit-content;min-width:92px;
+  align-self:flex-start;padding:5px 14px;margin-block:4px;border-radius:11px;
+  --dl-slim-hit:4px;
+}
+html[data-design-world]:root dialog .session-room :is(.session-study-kit,.session-route-card){
+  box-shadow:none;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);
+  border-radius:16px;
+}
+html[data-design-world]:root dialog.audio-studio-dialog .as-create{
+  box-shadow:none;border:1px solid color-mix(in srgb,var(--line) 72%,transparent);
+}
+html[data-design-world]:root dialog.audio-studio-dialog .as-create-actions .btn.primary{
+  min-height:36px;height:auto;padding:5px 13px;margin-block:4px;border-radius:11px;
+  position:relative;overflow:visible;--dl-slim-hit:4px;
+}
+/* A transparent extension preserves the 44px tap target while the material
+   itself is genuinely thinner. It cannot overlap an adjacent target. */
+html[data-design-world]:root #main[data-view="library"] .library-tabs .btn::before,
+html[data-design-world]:root #main .dl-games .dl-game-featured-grid .dl-game-card>.btn.primary::before,
+html[data-design-world]:root dialog.audio-studio-dialog .as-create-actions .btn.primary::before{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:calc(-1 * var(--dl-slim-hit)) 0!important;
+  width:auto!important;height:auto!important;margin:0!important;padding:0!important;
+  z-index:1!important;pointer-events:auto!important;opacity:0!important;
+  transform:none!important;animation:none!important;transition:none!important;
+  clip-path:none!important;mask:none!important;-webkit-mask:none!important;
+}
+html[data-design-world]:root #main[data-view="library"] .library-tabs .btn{position:relative;overflow:visible}
+@media(max-width:520px){html[data-design-world]:root #main .dl-games .dl-game-featured-grid .dl-game-card>.btn.primary{justify-self:start;width:fit-content}}
+@media(forced-colors:active){
+  html[data-design-world]:root #main[data-view="library"] .library-tabs .btn,
+  html[data-design-world]:root #main .dl-games .dl-game-featured-grid .dl-game-card>.btn.primary,
+  html[data-design-world]:root dialog.audio-studio-dialog .as-create-actions .btn.primary{min-height:44px;--dl-slim-hit:0px;margin-block:0;box-shadow:none}
+}
+/* At tablet widths the older one-column placement would otherwise leave a
+   phantom second column. Agenda and month now share the full available lane. */
+@media(max-width:920px){
+  #main .schedule-refined{grid-template-columns:minmax(0,1fr);gap:18px}
+  #main .schedule-refined>.schedule-selected,#main .schedule-refined>.schedule-month{grid-column:1;grid-row:auto;width:100%;max-width:100%}
+}
+@media(max-width:520px){
+  #modal .tactile-plan .plan-steps{gap:8px}
+  #modal .tactile-plan .material-options{gap:6px}
+}
+
+/* Library search: align the input and the action within the same row.
+   The world-specific rules must not squeeze or stretch either control. */
+html[data-design-world]:root #main[data-view="library"] .library-top{grid-template-columns:auto minmax(0,1fr);gap:12px 18px;align-items:center}
+html[data-design-world]:root #main[data-view="library"] :is(.library-title,.library-quicktools,.library-top>.library-count){grid-column:1/-1}
+html[data-design-world]:root #main[data-view="library"] .library-searchline{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;justify-self:stretch;min-width:0;gap:9px}
+html[data-design-world]:root #main[data-view="library"] .library-searchline>.search{display:grid;align-items:center;min-height:44px;min-width:0;width:100%;margin:0;align-self:center;position:relative;background:none;box-shadow:none}
+html[data-design-world]:root #main[data-view="library"] .library-searchline>.search #search{box-sizing:border-box;min-height:44px;height:auto;margin:0;width:100%;padding-block:10px}
+html[data-design-world]:root #main[data-view="library"] .library-searchline>.search .icon{top:50%;transform:translateY(-50%);pointer-events:none}
+html[data-design-world]:root #main[data-view="library"] .library-searchline>.btn{min-height:44px;width:auto;max-width:100%;margin:0;align-self:center;justify-self:end;white-space:normal;text-align:center}
+@media(max-width:920px){html[data-design-world]:root #main[data-view="library"] .library-top{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:520px){html[data-design-world]:root #main[data-view="library"] .library-searchline{grid-template-columns:minmax(0,1fr);gap:8px}html[data-design-world]:root #main[data-view="library"] .library-searchline>.btn{justify-self:start;width:fit-content}}
+
+/* Three library destinations, including the Reading room. When the wider
+   search row can no longer share space with the tabs, give it its own row. */
+html[data-design-world]:root #main[data-view="library"] .library-tabs{
+ display:flex; flex-wrap:wrap; align-items:center; max-width:100%; width:auto; min-width:0; gap:6px
+}
+html[data-design-world]:root #main[data-view="library"] .library-tabs .btn{ white-space:normal; max-width:100%; }
+@media(max-width:1040px){
+ html[data-design-world]:root #main[data-view="library"] .library-top{grid-template-columns:minmax(0,1fr)}
+}

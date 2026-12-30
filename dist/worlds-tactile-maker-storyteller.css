@@ -1,0 +1,234 @@
+/* Dayleaf 0.6.6 — Maker and Storyteller full tactile button faces.
+   Each complete face is painted by actual button background layers, not by a
+   border, mask, pseudo-element or text-covering overlay. The texture is visible
+   at rest and flexes on hover/focus/press. All palette layers are role-specific.
+   Load after worlds-motion.css and worlds-tactile.css. */
+/* ink-garden — default full-face material plus selected and key-action palettes. */
+html[data-design-world="ink-garden"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+  --dl-face-base:#f9f7ec;--dl-face-end:#e6ebd7;--dl-face-text:#162c20;
+  --dl-face-wet:#7e9b6840;--dl-face-shadow:#536e442b;--dl-face-light:#ffffff65;
+  --dl-face-art:radial-gradient(ellipse 70% 105% at var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),var(--dl-face-wet) 0%,var(--dl-face-wet) 19%,var(--dl-face-shadow) 47%,transparent 74%),
+    radial-gradient(ellipse 60% 120% at 12% 100%,var(--dl-face-shadow),transparent 68%),
+    repeating-linear-gradient(94deg,transparent 0 3px,var(--dl-face-light) 4px,transparent 5px 8px),
+    linear-gradient(135deg,var(--dl-face-base),var(--dl-face-end));
+  --dl-face-repeat:no-repeat,no-repeat,repeat,no-repeat;
+  --dl-face-size:100% 100%,100% 100%,28px 100%,100% 100%;
+  --dl-face-motion:dl-ink-face-bleed 710ms cubic-bezier(.18,.67,.26,1) 1 both;
+  --dl-face-press:dl-ink-face-press 280ms ease-out 1 both;
+}
+html[data-design-world="ink-garden"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):is(.btn.primary,.btn.navlink[aria-current],.as-play,.progress-tab.active,.btn.chip.active){
+  --dl-face-base:#2b5036;--dl-face-end:#193d2b;--dl-face-text:#fffdf3;
+  --dl-face-wet:#0d3022bb;--dl-face-shadow:#19371d88;--dl-face-light:#729a6330;
+}
+html[data-design-world="ink-garden"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn).as-mode.selected{
+  --dl-face-base:#d9e5cc;--dl-face-end:#eef3e2;
+}
+/* leaf-leather — default full-face material plus selected and key-action palettes. */
+html[data-design-world="leaf-leather"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+  --dl-face-base:#2d4936;--dl-face-end:#1d3425;--dl-face-text:#fffaf0;
+  --dl-face-wet:#142a1d57;--dl-face-shadow:#0e22194a;--dl-face-light:#8ba47725;
+  --dl-face-art:repeating-linear-gradient(143deg,transparent 0 10px,var(--dl-face-light) 11px,var(--dl-face-shadow) 12px,transparent 14px 23px),
+    repeating-linear-gradient(34deg,transparent 0 16px,var(--dl-face-shadow) 17px,var(--dl-face-light) 19px,transparent 21px 34px),
+    radial-gradient(ellipse 90% 120% at var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),var(--dl-face-light),transparent 66%),
+    linear-gradient(156deg,var(--dl-face-base),var(--dl-face-end));
+  --dl-face-repeat:repeat,repeat,no-repeat,no-repeat;
+  --dl-face-size:69px 46px,91px 61px,100% 100%,100% 100%;
+  --dl-face-motion:dl-leather-face-flex 630ms cubic-bezier(.19,.7,.3,1) 1 both;
+  --dl-face-press:dl-leather-face-press 300ms ease-out 1 both;
+}
+html[data-design-world="leaf-leather"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):is(.btn.primary,.btn.navlink[aria-current],.as-play,.progress-tab.active,.btn.chip.active){
+  --dl-face-base:#e1edc9;--dl-face-end:#bad39f;--dl-face-text:#102619;
+  --dl-face-wet:#2c4d301d;--dl-face-shadow:#30452822;--dl-face-light:#ffffff52;
+}
+html[data-design-world="leaf-leather"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn).as-mode.selected{
+  --dl-face-base:#37563d;--dl-face-end:#253e2b;
+}
+/* paper-theatre — default full-face material plus selected and key-action palettes. */
+html[data-design-world="paper-theatre"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+  --dl-face-base:#fffaf5;--dl-face-end:#e8ddea;--dl-face-text:#392b3c;
+  --dl-face-wet:#98829f32;--dl-face-shadow:#75527c23;--dl-face-light:#ffffff91;
+  --dl-face-art:linear-gradient(141deg,transparent 0 53%,var(--dl-face-shadow) 53.5% 55%,var(--dl-face-light) 56% 68%,transparent 68.5%),
+    linear-gradient(33deg,transparent 0 21%,var(--dl-face-light) 21.5% 34%,var(--dl-face-wet) 34.5% 36%,transparent 37% 100%),
+    conic-gradient(from 222deg at 76% 63%,transparent 0 40deg,var(--dl-face-shadow) 42deg 95deg,transparent 96deg 235deg,var(--dl-face-light) 237deg 269deg,transparent 270deg),
+    linear-gradient(147deg,var(--dl-face-base),var(--dl-face-end));
+  --dl-face-repeat:no-repeat,no-repeat,no-repeat,no-repeat;
+  --dl-face-size:100% 100%,100% 100%,100% 100%,100% 100%;
+  --dl-face-motion:dl-paper-face-unfold 640ms cubic-bezier(.18,.67,.2,1) 1 both;
+  --dl-face-press:dl-paper-face-press 290ms ease-out 1 both;
+}
+html[data-design-world="paper-theatre"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):is(.btn.primary,.btn.navlink[aria-current],.as-play,.progress-tab.active,.btn.chip.active){
+  --dl-face-base:#714b77;--dl-face-end:#4f3156;--dl-face-text:#fffaf7;
+  --dl-face-wet:#3e25499c;--dl-face-shadow:#42294a6f;--dl-face-light:#a983ba30;
+}
+html[data-design-world="paper-theatre"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn).as-mode.selected{
+  --dl-face-base:#e0d0e7;--dl-face-end:#efe4f0;
+}
+/* living-book — default full-face material plus selected and key-action palettes. */
+html[data-design-world="living-book"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+  --dl-face-base:#fff9e9;--dl-face-end:#e5dcc4;--dl-face-text:#28392b;
+  --dl-face-wet:#786e4939;--dl-face-shadow:#75674630;--dl-face-light:#fffdeb96;
+  --dl-face-art:radial-gradient(ellipse 115% 145% at 96% 112%,var(--dl-face-shadow) 0 22%,var(--dl-face-light) 26% 39%,transparent 53%),
+    linear-gradient(92deg,var(--dl-face-shadow),transparent 8% 87%,var(--dl-face-wet) 96%,var(--dl-face-light) 100%),
+    repeating-linear-gradient(0deg,transparent 0 3px,var(--dl-face-shadow) 4px,transparent 5px 8px),
+    linear-gradient(151deg,var(--dl-face-base),var(--dl-face-end));
+  --dl-face-repeat:no-repeat,no-repeat,repeat,no-repeat;
+  --dl-face-size:100% 100%,100% 100%,100% 100%,100% 100%;
+  --dl-face-motion:dl-book-face-curl 690ms cubic-bezier(.25,.65,.28,1) 1 both;
+  --dl-face-press:dl-book-face-press 300ms ease-out 1 both;
+}
+html[data-design-world="living-book"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):is(.btn.primary,.btn.navlink[aria-current],.as-play,.progress-tab.active,.btn.chip.active){
+  --dl-face-base:#2d523c;--dl-face-end:#1e4231;--dl-face-text:#fff9e7;
+  --dl-face-wet:#102c1f78;--dl-face-shadow:#183b2c86;--dl-face-light:#7d9c6f27;
+}
+html[data-design-world="living-book"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn).as-mode.selected{
+  --dl-face-base:#dfd3ac;--dl-face-end:#f1e8ce;
+}
+/* silk-current — default full-face material plus selected and key-action palettes. */
+html[data-design-world="silk-current"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+  --dl-face-base:#fcfff9;--dl-face-end:#cbe3d7;--dl-face-text:#24413a;
+  --dl-face-wet:#6ca5933b;--dl-face-shadow:#4b84702e;--dl-face-light:#ffffffa1;
+  --dl-face-art:radial-gradient(ellipse 70% 135% at var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),var(--dl-face-light),transparent 72%),
+    repeating-linear-gradient(116deg,var(--dl-face-shadow) 0%,var(--dl-face-light) 21%,transparent 39%,var(--dl-face-wet) 57%,var(--dl-face-light) 77%,var(--dl-face-shadow) 100%),
+    radial-gradient(ellipse 120% 130% at 100% 115%,var(--dl-face-wet),transparent 66%),
+    linear-gradient(153deg,var(--dl-face-base),var(--dl-face-end));
+  --dl-face-repeat:no-repeat,repeat,no-repeat,no-repeat;
+  --dl-face-size:100% 100%,180% 130%,100% 100%,100% 100%;
+  --dl-face-motion:dl-silk-face-wave 760ms cubic-bezier(.25,.55,.35,1) 1 both;
+  --dl-face-press:dl-silk-face-press 330ms ease-out 1 both;
+}
+html[data-design-world="silk-current"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):is(.btn.primary,.btn.navlink[aria-current],.as-play,.progress-tab.active,.btn.chip.active){
+  --dl-face-base:#1d5548;--dl-face-end:#123f36;--dl-face-text:#fffef4;
+  --dl-face-wet:#0b392d78;--dl-face-shadow:#143c326f;--dl-face-light:#78b19726;
+}
+html[data-design-world="silk-current"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn).as-mode.selected{
+  --dl-face-base:#c3ddce;--dl-face-end:#e1f1e7;
+}
+/* emerald-stitch — default full-face material plus selected and key-action palettes. */
+html[data-design-world="emerald-stitch"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+  --dl-face-base:#244832;--dl-face-end:#132f23;--dl-face-text:#fff8e9;
+  --dl-face-wet:#132d2066;--dl-face-shadow:#112e1e4b;--dl-face-light:#87a97b25;
+  --dl-face-art:repeating-linear-gradient(47deg,transparent 0 6px,var(--dl-face-shadow) 7px,var(--dl-face-light) 8px 10px,transparent 11px 17px),
+    repeating-linear-gradient(136deg,transparent 0 12px,var(--dl-face-light) 13px,var(--dl-face-shadow) 14px 15px,transparent 16px 24px),
+    repeating-linear-gradient(89deg,var(--dl-face-wet) 0px,transparent 2px,transparent 5px,var(--dl-face-light) 6px 7px),
+    linear-gradient(153deg,var(--dl-face-base),var(--dl-face-end));
+  --dl-face-repeat:repeat,repeat,repeat,no-repeat;
+  --dl-face-size:32px 22px,43px 29px,22px 100%,100% 100%;
+  --dl-face-motion:dl-stitch-face-tighten 650ms cubic-bezier(.2,.65,.2,1) 1 both;
+  --dl-face-press:dl-stitch-face-press 290ms ease-out 1 both;
+}
+html[data-design-world="emerald-stitch"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):is(.btn.primary,.btn.navlink[aria-current],.as-play,.progress-tab.active,.btn.chip.active){
+  --dl-face-base:#dfebcc;--dl-face-end:#accd93;--dl-face-text:#142e20;
+  --dl-face-wet:#41643d27;--dl-face-shadow:#3e5d342b;--dl-face-light:#fff9e15c;
+}
+html[data-design-world="emerald-stitch"]:root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn).as-mode.selected{
+  --dl-face-base:#31553b;--dl-face-end:#244731;
+}
+/* Paint the actual control. No pseudo-element can repaint or obscure a label. */
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+  position:relative;
+  background-color:var(--dl-face-end)!important;
+  background-image:var(--dl-face-art)!important;
+  background-size:var(--dl-face-size);background-repeat:var(--dl-face-repeat);
+  background-position:50% 50%,50% 50%,0 0,0 0;
+  color:var(--dl-face-text)!important;text-shadow:none!important;
+  filter:none!important;background-clip:padding-box;
+}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):is(.btn.navlink[aria-current],.progress-tab.active,.btn.chip.active){
+  box-shadow:var(--world-primary-shadow)!important;font-weight:700;
+}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn).as-mode :is(.as-mode-content strong,.as-mode-content small){
+  color:var(--dl-face-text)!important;text-shadow:none!important;
+}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn).as-mode.selected{
+  border-color:var(--green)!important;box-shadow:inset 0 0 0 1px var(--green),var(--world-btn-shadow)!important;
+}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn)::before,
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn)::after{
+  content:none!important;display:none!important;animation:none!important;opacity:0!important;
+}
+
+@keyframes dl-ink-face-bleed{
+  0%{background-size:65% 65%,95% 100%,28px 100%,100% 100%;background-position:var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),12% 100%,0 0,0 0}
+  48%{background-size:215% 205%,145% 125%,28px 100%,100% 100%;background-position:var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),12% 100%,0 0,0 0}
+  100%{background-size:100% 100%,100% 100%,28px 100%,100% 100%;background-position:50% 50%,50% 50%,0 0,0 0}
+}
+@keyframes dl-ink-face-press{
+  0%{background-size:80% 80%,100% 100%,28px 100%,100% 100%}
+  100%{background-size:160% 155%,125% 115%,28px 100%,100% 100%;background-position:var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),12% 100%,0 0,0 0}
+}
+@keyframes dl-leather-face-flex{
+  0%{background-size:69px 46px,91px 61px,100% 100%,100% 100%;background-position:0 0,0 0,50% 50%,0 0}
+  48%{background-size:78px 36px,81px 72px,140% 110%,100% 100%;background-position:calc(7px + var(--dl-pull-x,0px)) calc(4px + var(--dl-pull-y,0px)),-8px 6px,50% 50%,0 0}
+  100%{background-size:69px 46px,91px 61px,100% 100%,100% 100%;background-position:0 0,0 0,50% 50%,0 0}
+}
+@keyframes dl-leather-face-press{
+  0%{background-size:69px 46px,91px 61px,100% 100%,100% 100%}
+  100%{background-size:57px 34px,77px 53px,128% 110%,100% 100%;background-position:6px -4px,-7px 5px,50% 50%,0 0}
+}
+@keyframes dl-paper-face-unfold{
+  0%{background-size:100% 100%,100% 100%,100% 100%,100% 100%;background-position:50% 50%,50% 50%,0 0,0 0}
+  46%{background-size:195% 148%,165% 155%,145% 135%,100% 100%;background-position:13% 84%,93% 22%,82% 61%,0 0}
+  100%{background-size:100% 100%,100% 100%,100% 100%,100% 100%;background-position:50% 50%,50% 50%,0 0,0 0}
+}
+@keyframes dl-paper-face-press{
+  0%{background-size:100% 100%,100% 100%,100% 100%,100% 100%}
+  100%{background-size:178% 130%,146% 137%,134% 116%,100% 100%;background-position:15% 85%,88% 24%,72% 66%,0 0}
+}
+@keyframes dl-book-face-curl{
+  0%{background-size:100% 100%,100% 100%,100% 100%,100% 100%;background-position:100% 100%,50% 50%,0 0,0 0}
+  44%{background-size:190% 160%,145% 112%,100% 115%,100% 100%;background-position:70% 80%,91% 50%,0 5px,0 0}
+  100%{background-size:100% 100%,100% 100%,100% 100%,100% 100%;background-position:100% 100%,50% 50%,0 0,0 0}
+}
+@keyframes dl-book-face-press{
+  0%{background-size:100% 100%,100% 100%,100% 100%,100% 100%}
+  100%{background-size:170% 145%,135% 111%,100% 113%,100% 100%;background-position:82% 86%,90% 50%,0 3px,0 0}
+}
+@keyframes dl-silk-face-wave{
+  0%{background-size:100% 100%,180% 130%,100% 100%,100% 100%;background-position:50% 50%,110% 35%,0 0,0 0}
+  55%{background-size:160% 135%,225% 155%,125% 110%,100% 100%;background-position:var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),20% 70%,80% 45%,0 0}
+  100%{background-size:100% 100%,180% 130%,100% 100%,100% 100%;background-position:50% 50%,50% 50%,0 0,0 0}
+}
+@keyframes dl-silk-face-press{
+  0%{background-size:100% 100%,180% 130%,100% 100%,100% 100%}
+  100%{background-size:145% 130%,205% 145%,115% 110%,100% 100%;background-position:var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),20% 70%,80% 45%,0 0}
+}
+@keyframes dl-stitch-face-tighten{
+  0%{background-size:32px 22px,43px 29px,22px 100%,100% 100%;background-position:0 0,0 0,0 0,0 0}
+  46%{background-size:24px 16px,34px 21px,17px 100%,100% 100%;background-position:4px 2px,-5px -3px,2px 0,0 0}
+  100%{background-size:32px 22px,43px 29px,22px 100%,100% 100%;background-position:0 0,0 0,0 0,0 0}
+}
+@keyframes dl-stitch-face-press{
+  0%{background-size:32px 22px,43px 29px,22px 100%,100% 100%}
+  100%{background-size:23px 16px,31px 20px,16px 100%,100% 100%;background-position:4px 2px,-5px -3px,2px 0,0 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):not(.reduce-motion):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):focus-visible{
+    animation:var(--dl-face-motion)!important;
+  }
+  html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):not(.reduce-motion):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):active{
+    animation:var(--dl-face-press)!important;
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):not(.reduce-motion):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):hover:not(:active){
+    animation:var(--dl-face-motion)!important;
+  }
+}
+/* Reduced motion retains the full static material. Forced colors retain system colors. */
+@media(prefers-reduced-motion:reduce){
+  html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+    animation:none!important;transition:none!important;transform:none!important;background-size:var(--dl-face-size);background-position:50% 50%,50% 50%,0 0,0 0;
+  }
+}
+html.reduce-motion:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+  animation:none!important;transition:none!important;transform:none!important;background-size:var(--dl-face-size);background-position:50% 50%,50% 50%,0 0,0 0;
+}
+@media(forced-colors:active){
+  html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+    background-image:none!important;background-color:ButtonFace!important;color:ButtonText!important;
+    forced-color-adjust:auto;animation:none!important;transition:none!important;transform:none!important;
+  }
+  html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):is(.navlink[aria-current],.progress-tab.active,.chip.active,.as-mode.selected){
+    outline:2px solid Highlight;outline-offset:-2px;
+  }
+}

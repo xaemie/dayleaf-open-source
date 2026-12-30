@@ -1,0 +1,6 @@
+Day Leaf world typefaces: modified derivatives of Glacial Indifference.
+Original copyright 2021 Alfredo Marco Pradil (https://hanken.co/).
+The original font's internal copyright and reserved name notice are retained.
+All derivative families have new names; distributed under SIL OFL 1.1.
+Derived modifications: gentle outline curvature, proportions, tracking and spacing.
+See OFL.md and scripts/build-world-fonts.py.

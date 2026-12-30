@@ -1,0 +1,1 @@
+Optional free English voice model. Save the exact Dayleaf-Natural-Voice-Model.onnx file here and start Day Leaf normally. The local app will find it automatically. This directory must not contain personal learning material. Download the verified model from the link in the app or from the official repository specified in AUDIO-WORKSHOP.md.

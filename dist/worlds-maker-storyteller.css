@@ -1,0 +1,248 @@
+/* Six Dayleaf design worlds. Original profile and study data are shared;
+   these rules only apply to the matching design-world. All art is CSS-native
+   tactile material, with original Dayleaf art and controls unchanged. */
+
+/* MAKER · INK GARDEN — botanical ink on warm, pressed drawing paper. */
+html[data-design-world="ink-garden"]:root{
+  color-scheme:light;--ink:#21382b;--muted:#4f594e;--green:#2e6042;--line:#87997b70;
+  --theme-paper:#f4f2e7;--theme-deep:#dedfcb;--theme-secondary:#e9eddc;--theme-panel:#fbfaf1;--theme-field:#fffdf5;--theme-shadow:#d5d9c4;
+  --theme-a:#254c37;--theme-b:#afc49b;--theme-c:#73916b;--theme-d:#315d40;--theme-ink:#f9faee;--theme-edge:#75916b82;--theme-glow:#8ca77924;--theme-light:#cdddb64d;
+  --world-canvas:repeating-linear-gradient(94deg,#b8af7911 0px,#b8af7911 1px,transparent 1px,transparent 6px),linear-gradient(135deg,#f9f7eb,#e9ecdb);
+  --world-card:linear-gradient(110deg,#fffdf5,#f1f1e3);--world-secondary:linear-gradient(160deg,#fffdf7,#e7ead8);
+  --world-primary:linear-gradient(175deg,#335b3b,#214a32 58%,#173b29);--world-primary-ink:#fffdf2;
+  --world-btn-border:#687f5c;--world-btn-shadow:inset 0 1px 1px #ffffff90,0 2px 0 #a3a88a,0 4px 9px #26341114;
+  --world-primary-shadow:inset 0 1px 0 #74966b,0 2px 0 #152f22,0 5px 9px #2b4e2d20;
+  --world-card-shadow:0 3px 9px #4b54351a;--world-button-radius:12px;--world-card-radius:18px;
+  --world-main-width:1120px;--world-hero-columns:minmax(0,1.1fr) minmax(0,.9fr);--world-below-columns:minmax(0,1fr) minmax(0,1fr);
+  --world-schedule-columns:minmax(0,1fr) minmax(0,1fr);--world-games-columns:repeat(3,minmax(0,1fr));--world-audio-columns:minmax(0,1.13fr) minmax(0,.87fr);
+}
+/* MAKER · LEAF LEATHER — rounded grain and sculpted hide in moss and olive. */
+html[data-design-world="leaf-leather"]:root{
+  color-scheme:dark;--ink:#f9f3e7;--muted:#cbd5c4;--green:#d2e6b4;--line:#9aaf8765;
+  --theme-paper:#12241a;--theme-deep:#15291d;--theme-secondary:#203829;--theme-panel:#2b4632;--theme-field:#14271c;--theme-shadow:#142419;
+  --theme-a:#e5f1c9;--theme-b:#c5dba5;--theme-c:#a0b883;--theme-d:#d5e9b9;--theme-ink:#1a3020;--theme-edge:#98b0827c;--theme-glow:#68835638;--theme-light:#b1cd8a20;
+  --world-canvas:repeating-linear-gradient(145deg,#b9c69307 0px,transparent 2px,transparent 10px,#030f0a12 12px,transparent 14px),linear-gradient(125deg,#243e2a,#0f1d15);
+  --world-card:linear-gradient(135deg,#38533b,#253f2e 55%,#1c3325);
+  --world-secondary:repeating-linear-gradient(125deg,#f5f2d009 0,transparent 2px,transparent 8px),linear-gradient(#3c543d,#263f2d);
+  --world-primary:repeating-linear-gradient(120deg,#ffffff19 0,transparent 2px,transparent 7px),linear-gradient(160deg,#d8e4b8,#b6cd9c 55%,#a2b989);
+  --world-primary-ink:#162c1e;--world-btn-border:#91a67e;--world-btn-shadow:inset 0 1px 0 #b5c6a02b,inset 0 -3px 5px #0a120a70,0 4px 7px #0006;
+  --world-primary-shadow:inset 0 1px 1px #f6f9de8f,inset 0 -2px 3px #576c4180,0 4px 8px #020b05a0;
+  --world-card-shadow:0 5px 14px #0004;--world-button-radius:18px;--world-card-radius:22px;
+  --world-main-width:1170px;--world-hero-columns:minmax(0,1.3fr) minmax(0,.7fr);--world-below-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  --world-schedule-columns:minmax(0,1.13fr) minmax(0,.87fr);--world-games-columns:repeat(2,minmax(0,1fr));--world-audio-columns:minmax(0,1.05fr) minmax(0,.95fr);
+}
+/* MAKER · PAPER THEATRE — softly folded, chalk-white cardstock with plum ink. */
+html[data-design-world="paper-theatre"]:root{
+  color-scheme:light;--ink:#392b3c;--muted:#615365;--green:#614167;--line:#c2adc380;
+  --theme-paper:#f4edf0;--theme-deep:#e6dce8;--theme-secondary:#efe8ef;--theme-panel:#fff9f5;--theme-field:#fffefa;--theme-shadow:#dfd3e3;
+  --theme-a:#57345c;--theme-b:#d9bfd9;--theme-c:#b797bb;--theme-d:#68456d;--theme-ink:#fffaf6;--theme-edge:#ae8fae8e;--theme-glow:#cfaed433;--theme-light:#e1c9e34d;
+  --world-canvas:linear-gradient(145deg,#fdf7ee 0%,#eee6ef 62%,#f6eef4 100%);
+  --world-card:linear-gradient(148deg,#fffaf6,#f2eaf2);
+  --world-secondary:linear-gradient(145deg,#fffdf9 78%,#dccddd 79%,#eee3ee 84%,#fff8f5 100%);
+  --world-primary:linear-gradient(144deg,#79557e 78%,#56375e 79%,#6f4977 83%,#63416b 100%);--world-primary-ink:#fffdf5;
+  --world-btn-border:#a78caa;--world-btn-shadow:0 2px 0 #d1bdd3,0 4px 9px #56356313;
+  --world-primary-shadow:inset 0 1px 1px #aa80ae7b,0 3px 0 #4c2d55,0 5px 9px #51305926;
+  --world-card-shadow:0 4px 12px #7b5a8914;--world-button-radius:14px;--world-card-radius:20px;
+  --world-main-width:1160px;--world-hero-columns:minmax(0,1fr) minmax(0,1fr);--world-below-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  --world-schedule-columns:minmax(0,1fr) minmax(0,1.1fr);--world-games-columns:repeat(3,minmax(0,1fr));--world-audio-columns:minmax(0,1.2fr) minmax(0,.8fr);
+}
+/* STORYTELLER · LIVING BOOK — natural book cloth, cream paper and linen tabs. */
+html[data-design-world="living-book"]:root{
+  color-scheme:light;--ink:#26372b;--muted:#52594b;--green:#325c43;--line:#a9a3848a;
+  --theme-paper:#ede7d9;--theme-deep:#e0dac6;--theme-secondary:#e9e1cf;--theme-panel:#faf6e9;--theme-field:#fffdf4;--theme-shadow:#d7ccb7;
+  --theme-a:#2f573d;--theme-b:#c9d1ad;--theme-c:#9aaf84;--theme-d:#355940;--theme-ink:#fffaf1;--theme-edge:#8c9c73a0;--theme-glow:#b3a68323;--theme-light:#cdcea857;
+  --world-canvas:repeating-linear-gradient(0deg,#9e8d6d0d 0px,transparent 1px,transparent 4px),repeating-linear-gradient(90deg,#9e8d6d0b 0,transparent 1px,transparent 5px),linear-gradient(155deg,#f4efe1,#e3dbc8);
+  --world-card:linear-gradient(90deg,#e6dfc9 0%,#fbf7ea 2.2%,#fffaf0 98%,#eee6d4 100%);
+  --world-secondary:repeating-linear-gradient(0deg,#776f4710 0px,transparent 1px,transparent 3px),linear-gradient(#f9f5e5,#e8e1cc);
+  --world-primary:repeating-linear-gradient(90deg,#ffffff0c 0px,transparent 1px,transparent 3px),linear-gradient(#3e6745,#2e543a);--world-primary-ink:#fffdf4;
+  --world-btn-border:#899978;--world-btn-shadow:inset 0 1px 0 #fffdfa,0 2px 0 #c0b79c,0 4px 8px #433b2518;
+  --world-primary-shadow:inset 0 1px 1px #7a9b6a,0 2px 0 #1d3b29,0 4px 8px #242f1724;
+  --world-card-shadow:0 4px 11px #5f543c16;--world-button-radius:10px;--world-card-radius:17px;
+  --world-main-width:1100px;--world-hero-columns:minmax(0,1.15fr) minmax(0,.85fr);--world-below-columns:minmax(0,1fr) minmax(0,1fr);
+  --world-schedule-columns:minmax(0,1.2fr) minmax(0,.8fr);--world-games-columns:repeat(2,minmax(0,1fr));--world-audio-columns:minmax(0,1.08fr) minmax(0,.92fr);
+}
+/* STORYTELLER · SILK CURRENT — pearl silk and liquid teal, never glare. */
+html[data-design-world="silk-current"]:root{
+  color-scheme:light;--ink:#24413a;--muted:#4d625d;--green:#245e52;--line:#a1b9b27d;
+  --theme-paper:#edf4f1;--theme-deep:#dbe8e4;--theme-secondary:#e9f2ee;--theme-panel:#f9fcfa;--theme-field:#ffffff;--theme-shadow:#d1e1da;
+  --theme-a:#20574d;--theme-b:#b8dacf;--theme-c:#81ab9e;--theme-d:#2c6255;--theme-ink:#fffef9;--theme-edge:#7fa99e80;--theme-glow:#b2d8cb47;--theme-light:#e0eee7;
+  --world-canvas:radial-gradient(ellipse 90% 47% at 24% -9%,#fffefa,transparent 72%),radial-gradient(ellipse 80% 67% at 100% 75%,#c3e2d79c,transparent 70%),linear-gradient(144deg,#eef5f1,#e0f1ea 53%,#f7faf8);
+  --world-card:linear-gradient(145deg,#fffffb,#e9f5ef);
+  --world-secondary:linear-gradient(136deg,#fbfefa 10%,#d4e7e1 38%,#f6fbf8 62%,#dceee7 100%);
+  --world-primary:linear-gradient(138deg,#2d6b5a,#16534a 42%,#2b6958 72%,#164e45 100%);--world-primary-ink:#fffef7;
+  --world-btn-border:#91b6a9;--world-btn-shadow:inset 0 1px 1px #ffffffb0,inset 0 -1px 1px #8fa9a0a0,0 4px 9px #28584613;
+  --world-primary-shadow:inset 0 1px 1px #7fc3a8b0,0 3px 0 #123f37,0 5px 11px #123f3724;
+  --world-card-shadow:0 4px 14px #20584914;--world-button-radius:999px;--world-card-radius:26px;
+  --world-main-width:1180px;--world-hero-columns:minmax(0,1.2fr) minmax(0,.8fr);--world-below-columns:minmax(0,1fr) minmax(0,1fr);
+  --world-schedule-columns:minmax(0,1fr) minmax(0,1fr);--world-games-columns:repeat(3,minmax(0,1fr));--world-audio-columns:minmax(0,1.2fr) minmax(0,.8fr);
+}
+/* STORYTELLER · EMERALD STITCH — forest velvet and threadwork with ivory details. */
+html[data-design-world="emerald-stitch"]:root{
+  color-scheme:dark;--ink:#f8f5e9;--muted:#c7d3c5;--green:#d0e9bc;--line:#7c9f7872;
+  --theme-paper:#0b251a;--theme-deep:#0f2f20;--theme-secondary:#173c2a;--theme-panel:#244d36;--theme-field:#132f21;--theme-shadow:#0d2a1d;
+  --theme-a:#f0f5d8;--theme-b:#c5dfad;--theme-c:#a1c78d;--theme-d:#d2eac6;--theme-ink:#142e21;--theme-edge:#8fae8278;--theme-glow:#60936a40;--theme-light:#b1d19e20;
+  --world-canvas:repeating-linear-gradient(72deg,#afe2a709 0px,transparent 1px,transparent 4px),radial-gradient(ellipse at 20% 5%,#376343,#102b20 64%,#092119);
+  --world-card:linear-gradient(140deg,#305a3d,#1d422e 57%,#153728);
+  --world-secondary:repeating-linear-gradient(76deg,#effad007 0px,transparent 1px,transparent 3px),linear-gradient(160deg,#416b48,#244d35);
+  --world-primary:repeating-linear-gradient(80deg,#29573212 0px,transparent 1px,transparent 3px),linear-gradient(160deg,#dae8c5,#aacf92);--world-primary-ink:#132e20;
+  --world-btn-border:#a0be8b;--world-btn-shadow:inset 0 0 0 3px #1c4b31,inset 0 0 0 4px #a8c2946b,inset 0 1px 1px #d4e3b83d,0 3px 8px #0006;
+  --world-primary-shadow:inset 0 0 0 3px #a1b786,inset 0 0 0 4px #f1f6d2a8,0 3px 8px #0007;
+  --world-card-shadow:0 4px 15px #041a1280;--world-button-radius:15px;--world-card-radius:21px;
+  --world-main-width:1140px;--world-hero-columns:minmax(0,1.23fr) minmax(0,.77fr);--world-below-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  --world-schedule-columns:minmax(0,1fr) minmax(0,1fr);--world-games-columns:repeat(2,minmax(0,1fr));--world-audio-columns:minmax(0,1fr) minmax(0,1fr);
+}
+
+/* Common material primitives: no unscoped variables or rules. */
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root{
+  --sans:var(--world-font,'Glacial Indifference',Arial,sans-serif);--serif:var(--world-font,'Glacial Indifference',Arial,sans-serif);
+  --paper:var(--theme-paper);--surface:var(--theme-secondary);--field:var(--theme-field);
+  --panel:var(--world-card);--rim:var(--world-card-shadow);
+  --black-glass:var(--world-secondary);--green-glass:var(--world-primary);
+  --black-rim:var(--world-btn-shadow);--green-rim:var(--world-primary-shadow);
+  --paper-accent:var(--green);--paper-tint:var(--theme-secondary);
+  background:var(--paper);color:var(--ink);scrollbar-color:var(--world-btn-border) var(--paper);
+}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root body{background:var(--world-canvas);color:var(--ink)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root #bar{background:var(--world-card);box-shadow:0 2px 10px #00000012}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(main,.wrap){width:min(var(--world-main-width),90%)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(h1,h2,h3,.navlink,.profilebtn){color:var(--ink);text-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.eyebrow,.kicker,.text,.danger,a:not(.btn),.schedule-date-label .kicker,.returning-hero .returning-upnext){color:var(--green);text-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .navlink[aria-current]{background:var(--world-secondary);color:var(--ink);box-shadow:inset 0 0 0 1px var(--world-btn-border);border-radius:var(--world-button-radius)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.badge,.avatar,.as-mode-icon,.as-option-icon,.schedule-agenda-time){color:var(--green)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.btn.outline,.btn.open,.btn.iconbtn,.chip:not(.active)){color:var(--ink);background:var(--world-secondary);border:1px solid var(--world-btn-border);border-radius:var(--world-button-radius);box-shadow:var(--world-btn-shadow);text-shadow:none;min-height:44px}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.btn.primary,.chip.active,.day.chosen,.btn.as-play){background:var(--world-primary);color:var(--world-primary-ink);border:1px solid var(--world-btn-border);border-radius:var(--world-button-radius);box-shadow:var(--world-primary-shadow);text-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.btn.primary,.btn.outline,.btn.open)::before{content:none}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.btn.primary,.btn.outline,.btn.open)::after{background:linear-gradient(105deg,transparent,#ffffff36,transparent)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.btn,.navlink,.choice,.dl-game-option,.dl-memory-card):focus-visible{outline:2px solid var(--green);outline-offset:4px}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.panel,.returning-day-row,.practice-stage,.practice-mode,.review-card,.practice-result,.practice-list,.dl-game-card,.dl-game-board,.dl-game-result,.as-create,.as-format-panel,.reading,.notice){border-radius:var(--world-card-radius);border-color:var(--line);background:var(--world-card);box-shadow:var(--world-card-shadow);color:var(--ink)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.as-mode,.dl-game-option,.dl-memory-card,.practice-confidence label){background:var(--world-secondary);border-color:var(--line);color:var(--ink);border-radius:var(--world-button-radius)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(dialog,.dialog-head){background:var(--world-card);color:var(--ink);border-color:var(--line)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){background:var(--field);color:var(--ink);border-color:var(--world-btn-border)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .schedule-month .day:not(.chosen){border:1px solid var(--line);background:var(--world-secondary);color:var(--ink);text-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .schedule-month .day.outside:not(.chosen){color:var(--muted);background:transparent;box-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .schedule-month .day.current.chosen{outline-color:var(--green)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .audio-studio-dialog .as-mode.selected{border:2px solid var(--green);background:var(--world-secondary)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .audio-studio-dialog .as-mode.selected .as-mode-check{background:var(--world-primary);color:var(--world-primary-ink);border-color:var(--green);box-shadow:none}
+
+/* Intentional alignment: clear rows, equal controls and no unnecessary panels. */
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root #main .returning-home{gap:clamp(24px,4vw,42px)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .returning-hero{grid-template-columns:var(--world-hero-columns);gap:clamp(24px,4vw,46px);padding:24px 0;min-height:230px}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .returning-below{grid-template-columns:var(--world-below-columns);gap:clamp(22px,4vw,42px)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.returning-day-list,.library-top,.review-grid,.practice-mode-grid){gap:14px}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .returning-day-row{padding:12px 14px}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .returning-tools .row{display:flex;gap:10px;flex-wrap:wrap}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .returning-tools .btn{min-height:46px;justify-content:center}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .library-source-row{min-height:72px;padding:12px 8px}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.library-results .agenda,.library-source-copy,.schedule-agenda-row .agenda,.practice-list-items article,.dl-game-card){min-width:0;overflow-wrap:anywhere}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .schedule-refined{grid-template-columns:var(--world-schedule-columns);gap:24px;align-items:start}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .schedule-page{gap:24px}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .schedule-util-grid{gap:12px}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .dl-game-grid{grid-template-columns:var(--world-games-columns);gap:18px}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .dl-game-card{grid-template-columns:44px minmax(0,1fr);grid-template-rows:1fr auto;align-content:stretch;padding:20px}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .dl-game-card>button{grid-column:1/-1;width:100%;align-self:end}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .audio-studio-dialog .as-workspace{grid-template-columns:var(--world-audio-columns);gap:24px;align-items:start}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .audio-studio-dialog .as-format-panel{padding:0;background:transparent;box-shadow:none;border:0}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .audio-studio-dialog .as-mode{min-height:84px;gap:12px}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .audio-studio-dialog .as-create-actions .btn{min-height:48px}
+
+/* Ink Garden: one uninterrupted reading list, quiet squared paper tabs. */
+html[data-design-world="ink-garden"]:root .library-results{padding:12px 20px}
+html[data-design-world="ink-garden"]:root .returning-learning-path{border-left:3px solid var(--green);padding-left:20px}
+html[data-design-world="ink-garden"]:root .practice-stage{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+/* Leaf Leather: two-column leather material wallet, wider lesson column. */
+html[data-design-world="leaf-leather"]:root .library-results:has(.library-item){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+html[data-design-world="leaf-leather"]:root .library-item{min-width:0;border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--world-secondary)}
+html[data-design-world="leaf-leather"]:root .practice-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+/* Paper Theatre: page-sized folded stage and tidy equal tiles. */
+html[data-design-world="paper-theatre"]:root .library-results:has(.library-item){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px}
+html[data-design-world="paper-theatre"]:root .library-item{min-width:0;border:1px solid var(--line);padding:8px;border-radius:14px;background:var(--world-secondary)}
+html[data-design-world="paper-theatre"]:root .returning-hero-art{background:var(--world-secondary);border-radius:28px;padding:12px}
+html[data-design-world="paper-theatre"]:root .practice-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+/* Living Book: single-page list with book-spine edge and raised cloth tabs. */
+html[data-design-world="living-book"]:root :is(.library-results,.returning-day-row,.dl-game-card){border-left:5px solid var(--green)}
+html[data-design-world="living-book"]:root .returning-learning-path{padding-left:18px;border-left:3px solid var(--green)}
+html[data-design-world="living-book"]:root .practice-stage{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+/* Silk Current: airy two-column readings, continuous smooth curves. */
+html[data-design-world="silk-current"]:root .library-results:has(.library-item){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px}
+html[data-design-world="silk-current"]:root .library-item{min-width:0;border:1px solid var(--line);border-radius:18px;padding:8px;background:var(--world-secondary)}
+html[data-design-world="silk-current"]:root .practice-stage{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+/* Emerald Stitch: thread outline only on key surfaces; stable reading list. */
+html[data-design-world="emerald-stitch"]:root :is(.returning-day-row,.dl-game-card,.library-results){border:1px solid var(--world-btn-border);box-shadow:inset 0 0 0 4px #11392366,inset 0 0 0 5px #97b58b38,var(--world-card-shadow)}
+html[data-design-world="emerald-stitch"]:root .practice-stage{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+
+/* Light materials remain high-contrast when hovering and selecting. */
+@media(hover:hover){
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.btn.outline,.btn.open,.btn.iconbtn,.chip:not(.active)):hover{color:var(--ink);background:var(--world-secondary);filter:brightness(1.03);transform:translateY(-1px)}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.btn.primary,.chip.active):hover{color:var(--world-primary-ink);filter:brightness(1.04);box-shadow:var(--world-primary-shadow)}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.navlink,.text,.danger):hover{color:var(--green);background:var(--theme-light)}
+}
+@media(max-width:940px){
+ html:is([data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="silk-current"]):root .library-results:has(.library-item){grid-template-columns:minmax(0,1fr);gap:10px}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .dl-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .schedule-refined{grid-template-columns:minmax(0,1fr);gap:16px}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .schedule-refined>.schedule-selected,
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .schedule-refined>.schedule-month{grid-column:1;grid-row:auto}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .audio-studio-dialog .as-workspace{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media(max-width:680px){
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root #main .returning-home{gap:24px}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .returning-hero{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 0;min-height:0}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .returning-hero-art{margin:0;max-height:155px;padding:0}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .returning-hero-art img{height:145px;width:min(100%,250px)}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.returning-below,.practice-stage,.practice-mode-grid,.review-grid,.dl-game-grid){grid-template-columns:minmax(0,1fr);gap:16px}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .returning-day-row{padding:9px}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .dl-game-card{padding:16px}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .library-results{padding:8px}
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .schedule-util-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root :is(.btn,.sprig i,.returning-hero-art img,.dl-game-card){animation:none!important;transition:none!important;transform:none!important}
+}
+
+/* Match the original #main-specific cascade so materials really appear on all controls. */
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root #main .btn.primary:not(:disabled){background:var(--world-primary);color:var(--world-primary-ink);border-color:var(--world-btn-border);box-shadow:var(--world-primary-shadow);border-radius:var(--world-button-radius)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root #main :is(.btn.open,.btn.outline){background:var(--world-secondary);color:var(--ink);border-color:var(--world-btn-border);box-shadow:var(--world-btn-shadow);border-radius:var(--world-button-radius)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .audio-studio-dialog .as-play{background:var(--world-primary);color:var(--world-primary-ink);border-color:var(--world-btn-border);box-shadow:var(--world-primary-shadow)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .progress-nav .progress-tab.active{background:var(--world-primary);color:var(--world-primary-ink);border-color:var(--world-btn-border);box-shadow:var(--world-primary-shadow)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .progress-tab:not(.active):hover{color:var(--ink);background:var(--theme-light)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .ps-sheet .primary:not(:disabled){background:var(--world-primary);color:var(--world-primary-ink);border:1px solid var(--world-btn-border);box-shadow:var(--world-primary-shadow)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root select option{background:var(--field);color:var(--ink)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root input::file-selector-button{background:var(--world-secondary);color:var(--ink);border-color:var(--world-btn-border)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root #main :is(.btn.open,.btn.outline):hover{background:var(--world-secondary);color:var(--ink);box-shadow:var(--world-btn-shadow)}
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root #main .btn.primary:not(:disabled):hover{background:var(--world-primary);color:var(--world-primary-ink);box-shadow:var(--world-primary-shadow)}
+@media(prefers-reduced-motion:reduce){html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root .btn::after{animation:none!important;transition:none!important}}
+
+/* Light-world readability repair — begin. Fonts keep real fallbacks after the local world face. */
+html:is([data-design-world="ink-garden"],[data-design-world="leaf-leather"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"],[data-design-world="emerald-stitch"]):root{
+  --sans:var(--world-font,'Glacial Indifference'),'Glacial Indifference',Arial,sans-serif;
+  --serif:var(--sans);font-family:var(--sans)
+}
+/* Theme-result cards have their own legacy profile-color variables; use the current world
+   material and root foreground rather than dark maker/storyteller card backgrounds. */
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(.profile-refined .typecard.theme-result,.profile-refined .profile-style-card,.profilecard,.profile-refined .profile-hub-card,.profile-refined .profile-device-summary,.profile-refined .profile-option){
+  color:var(--ink);background:var(--world-card);border-color:var(--line);box-shadow:var(--world-card-shadow)
+}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(.profile-style-card,.theme-result,.profilecard,.profile-hub-card,.profile-device-summary) :is(h1,h2,h3,h4,strong,.profile-card-title,.profile-card-description,.theme-result-label,.kicker){color:var(--ink);text-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(.profile-style-card,.theme-result,.profilecard,.profile-hub-card,.profile-device-summary) :is(p,small,.theme-result-label span){color:var(--muted);text-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(label,legend,.label,.choice,.material-option,.check,.zone){color:var(--ink);text-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(.choice,.material-option,.zone,.profile-refined .profile-option):not(.primary){background:var(--world-secondary);border-color:var(--world-btn-border);box-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(.choice,.material-option,.practice-confidence label):has(input:checked){background:var(--theme-secondary);border:1px solid var(--green);color:var(--ink);box-shadow:inset 0 0 0 1px var(--green)}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){background-color:var(--field);color:var(--ink);border:1px solid var(--world-btn-border);box-shadow:inset 0 1px 2px #223d2514}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%2331453a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:42px}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(.search,.dialog-head,.dialog-head h2,.profile-refined .dialog-head,.profile-refined .dialog-head h2,.practice-dialog .dialog-head){background-color:var(--theme-panel);color:var(--ink);text-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(dialog:not(.audio-studio-dialog)>.dialog-head,.profile-refined .dialog-head,.practice-dialog .dialog-head){background:var(--world-card);border-color:var(--line)}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(dialog:not(.audio-studio-dialog)>.dialog-head .iconbtn,.audio-studio-dialog .dialog-head .iconbtn,#bar .iconbtn,#bar .profilebtn,#bar .navlink,#main .iconbtn){color:var(--ink);text-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(dialog .dialog-head .iconbtn,#bar .iconbtn,#main .iconbtn){background:var(--world-secondary);border-color:var(--world-btn-border);box-shadow:var(--world-btn-shadow)}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(dialog .dialog-head .iconbtn,#bar .iconbtn,#bar .profilebtn,#bar .navlink,#main .iconbtn) .icon{color:var(--ink)}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(.profile-refined .menu,.menu .btn.text,.profile-refined .profile-option summary,.profile-refined dl,.profile-refined dt,.profile-refined dd){color:var(--ink);text-shadow:none}
+html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(.source-row>.icon,.agenda>.icon,.returning-row-open>svg,.library-source-row>.icon){color:var(--muted)}
+@media(hover:hover){
+  html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(dialog .dialog-head .iconbtn,#bar .iconbtn,#bar .profilebtn,#bar .navlink:not([aria-current]),#main .iconbtn):hover{color:var(--ink);background:var(--theme-secondary)}
+}
+@media(forced-colors:active){
+ html:is([data-design-world="ink-garden"],[data-design-world="paper-theatre"],[data-design-world="living-book"],[data-design-world="silk-current"]):root :is(label,legend,.label,.profile-style-card,.profilecard,.dialog-head,.iconbtn,.navlink){forced-color-adjust:auto}
+}
+/* Light-world readability repair — end */

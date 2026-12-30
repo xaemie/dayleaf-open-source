@@ -1,0 +1,323 @@
+/* Dayleaf · tactile studio foundation, 2027
+   Shared canvas, navigation and returning Today. This is deliberately visual:
+   the existing quiz gate, six main destinations, actual session, planned time,
+   goal, lesson resume, daily target and library/review actions remain in DOM.
+   Load after world materials, font assets, product-polish and feature styles.
+   Other screen designers may use --dl-studio-* tokens without changing worlds. */
+:root{
+  --dl-studio-matte:var(--theme-paper,var(--paper,#08110c));
+  --dl-studio-quiet:var(--theme-panel,var(--surface,#18251c));
+  --dl-studio-gutter:clamp(24px,3.15vw,36px);
+  --dl-studio-section-gap:clamp(24px,3.2vw,36px);
+  --dl-studio-panel-pad:clamp(16px,2vw,24px);
+  --dl-studio-title:clamp(2.05rem,3.6vw,2.75rem);
+  --dl-studio-subheading:clamp(1.45rem,2.3vw,1.625rem);
+  --dl-studio-body:1rem;
+  --dl-studio-muted:var(--muted);
+  --dl-studio-focus:var(--world-focus,var(--theme-a,var(--green)));
+}
+@supports(color:color-mix(in srgb,white,black)){
+  :root{--dl-studio-quiet:color-mix(in srgb,var(--theme-panel,var(--surface)) 78%,var(--dl-studio-matte) 22%)}
+}
+/* Fifteen matte canvases: use the already-approved appearance palette; bright
+   worlds remain bright, dark worlds stay dark. The real full-face tactile
+   button gradients are defined by the earlier world sheets, not overridden. */
+html[data-design-world="emerald-glass"]{--dl-studio-matte:#071b14}
+html[data-design-world="light-prism"]{--dl-studio-matte:#16332a}
+html[data-design-world="obsidian-observatory"]{--dl-studio-matte:#0b1414}
+html[data-design-world="jade-dominoes"]{--dl-studio-matte:#10251a}
+html[data-design-world="magnetic-desk"]{--dl-studio-matte:#1b2e23}
+html[data-design-world="secret-drawer"]{--dl-studio-matte:#15231b}
+html[data-design-world="ink-garden"]{--dl-studio-matte:#f4f2e7}
+html[data-design-world="leaf-leather"]{--dl-studio-matte:#12241a}
+html[data-design-world="paper-theatre"]{--dl-studio-matte:#f4edf0}
+html[data-design-world="living-book"]{--dl-studio-matte:#ede7d9}
+html[data-design-world="silk-current"]{--dl-studio-matte:#edf4f1}
+html[data-design-world="emerald-stitch"]{--dl-studio-matte:#0b251a}
+html[data-design-world="pearl-garden"]{--dl-studio-matte:#0d1813}
+html[data-design-world="botanical-porcelain"]{--dl-studio-matte:#eef1e7}
+html[data-design-world="pressed-nature"]{--dl-studio-matte:#101b12}
+html[data-design-world]:root,
+html[data-design-world]:root body{
+  background:var(--dl-studio-matte);
+  color:var(--ink);
+}
+#main,#bar>.wrap{
+  width:min(1180px,calc(100% - (2 * var(--dl-studio-gutter))));
+  margin-inline:auto;
+}
+#main{padding-block:clamp(20px,2.6vw,30px) 48px;font-size:var(--dl-studio-body)}
+#main h1{font-size:var(--dl-studio-title);line-height:1.14;letter-spacing:-.025em;text-shadow:none;overflow-wrap:anywhere}
+#main h2{font-size:var(--dl-studio-subheading);line-height:1.25;letter-spacing:-.015em;text-shadow:none}
+#main :is(p,small,.hint){overflow-wrap:anywhere}
+@media(max-width:760px){
+ :root{
+  --dl-studio-gutter:clamp(16px,4.25vw,20px);
+  --dl-studio-section-gap:26px;
+  --dl-studio-panel-pad:16px;
+  --dl-studio-title:clamp(1.85rem,6.9vw,2rem);
+  --dl-studio-subheading:1.45rem;
+ }
+ #main{padding-block:16px 38px}
+}
+@media(max-width:360px){
+ :root{--dl-studio-gutter:14px;--dl-studio-section-gap:22px;--dl-studio-panel-pad:14px}
+}
+
+/* Header: the original wordmark stands alone. A quiet matte rail keeps the
+   six 30px material faces clear. Their existing invisible click extension,
+   labels, ink, chosen-page state, Learn now and account are left intact. */
+html[data-design-world]:root #bar{
+  background:var(--dl-studio-matte);box-shadow:none;border:0;overflow:visible;
+}
+html[data-design-world]:root #bar::after{content:none}
+#bar .top{
+  min-height:68px;gap:clamp(8px,1.35vw,16px);align-items:center;overflow:visible;
+}
+html[data-design-world] #bar .top .logo{
+  min-width:0;justify-self:start;
+}
+html[data-design-world] #bar .top .logo img{
+  width:clamp(122px,12.7vw,164px);height:auto;object-fit:contain;
+  filter:none;animation:none;transition:none;transform:none;
+}
+html[data-design-world] #bar .top .logo:hover img{transform:none;filter:none}
+#bar .top nav[aria-label="Main"]{
+  gap:6px;align-items:center;overflow:visible;
+}
+#bar .top .tools{overflow:visible}
+@media(min-width:1120px){
+ #bar .top{grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto)}
+ #bar .top nav[aria-label="Main"]{justify-content:center}
+}
+@media(min-width:761px) and (max-width:1119px){
+ #bar .top{min-height:0;padding:12px 0 7px;gap:7px 14px}
+ #bar .top .logo img{width:145px}
+ #bar .top nav[aria-label="Main"]{grid-row:2;grid-column:1/-1;justify-content:center}
+}
+@media(max-width:760px){
+ #bar .top{min-height:0;padding:9px 0 6px;gap:4px 9px}
+ html[data-design-world] #bar .top .logo img{width:clamp(115px,34vw,139px)}
+ #bar .top nav[aria-label="Main"]:has(.learn-now){grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #bar .top nav[aria-label="Main"] .navlink{line-height:1.25}
+}
+@media(max-width:1200px){
+ html:is([data-text-size="Large"],[data-text-size="Extra large"]) #bar .top{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+ html:is([data-text-size="Large"],[data-text-size="Extra large"]) #bar .top nav[aria-label="Main"]:has(.learn-now){
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:5px
+ }
+}
+@media(forced-colors:active){#bar .top .logo img{filter:none}}
+
+/* Today follows one visual reading order: current lesson and action, daily
+   study target and chronological sessions, two useful supporting panels,
+   then recall. The single artwork is the actual chosen world's raised object.
+   No giant hero panel; no ornamental container behind its cutout. */
+html[data-design-world] #main .returning-home{
+  gap:var(--dl-studio-section-gap);max-width:1180px;
+  padding:6px 0 36px;margin-inline:auto;
+}
+html[data-design-world] #main .returning-hero{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);
+  gap:clamp(22px,4vw,48px);align-items:center;
+  margin:0;padding:8px 0 6px;min-height:0;min-width:0;
+  border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;
+}
+html[data-design-world] #main .returning-hero-copy{
+  min-width:0;max-width:100%;padding-block:4px;
+}
+html[data-design-world] #main .returning-hero-copy .eyebrow{
+  margin:0 0 13px;color:var(--dl-studio-muted);
+  font-size:.87rem;line-height:1.4;letter-spacing:.015em;text-shadow:none;
+}
+html[data-design-world] #main .returning-hero-copy .returning-upnext{
+  margin:0 0 7px;color:var(--green);
+  font-size:.94rem;line-height:1.35;font-weight:650;text-shadow:none;
+}
+html[data-design-world] #main .returning-hero h1{
+  font-size:var(--dl-studio-title);line-height:1.12;letter-spacing:-.025em;
+  margin:0 0 10px;max-width:24ch;color:var(--ink);text-shadow:none;overflow-wrap:anywhere
+}
+html[data-design-world] #main .returning-hero .returning-meta{
+  margin:0 0 5px;line-height:1.4;font-size:.88rem;color:var(--dl-studio-muted)
+}
+html[data-design-world] #main .returning-hero .returning-outcome{
+  margin:0 0 11px;max-width:50ch;font-size:var(--dl-studio-body);
+  line-height:1.55;color:var(--ink)
+}
+html[data-design-world] #main .returning-hero .returning-actions{
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px;min-width:0
+}
+html[data-design-world] #main .returning-hero .returning-actions>.btn.primary{
+  max-width:100%;white-space:normal;text-align:center
+}
+html[data-design-world] #main .returning-hero-art{
+  width:100%;max-width:310px;height:auto;max-height:none;
+  display:grid;place-items:center;justify-self:center;align-self:center;
+  margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible
+}
+html[data-design-world] #main .returning-hero-art img{
+  width:100%;height:clamp(175px,21vw,255px);max-width:310px;max-height:255px;
+  display:block;object-fit:contain;object-position:center;
+  filter:drop-shadow(0 6px 8px #00000023);
+  transform:none;animation:none;transition:none
+}
+html[data-design-world] #main .returning-hero-art::before,
+html[data-design-world] #main .returning-hero-art::after{content:none}
+
+/* Agenda: one quiet chronological column, not a wall of tiles. Times of day
+   keep the existing individual landscape crops (morning/afternoon/evening).
+   The target panel is actual planned/completed data; its track is restrained. */
+html[data-design-world] #main .returning-study{
+  min-width:0;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none
+}
+html[data-design-world] #main .returning-section-title{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;
+  flex-wrap:wrap;margin:0 0 13px;min-width:0
+}
+html[data-design-world] #main .returning-section-title h2{
+  font-size:var(--dl-studio-subheading);margin:0;line-height:1.25;color:var(--ink)
+}
+html[data-design-world] #main .returning-section-title>span{
+  font-size:.88rem;color:var(--dl-studio-muted);line-height:1.45;font-variant-numeric:tabular-nums
+}
+html[data-design-world] #main .daily-rhythm{
+  display:grid;gap:7px;padding:13px 16px;margin:0 0 12px;
+  background:var(--dl-studio-quiet);border:1px solid var(--line);
+  border-radius:13px;box-shadow:none;min-width:0
+}
+html[data-design-world] #main .daily-rhythm-copy{
+  display:flex;gap:5px 14px;align-items:baseline;justify-content:space-between;flex-wrap:wrap
+}
+html[data-design-world] #main .daily-rhythm-copy>strong{font-size:1rem;color:var(--ink)}
+html[data-design-world] #main .daily-rhythm-copy>span,
+html[data-design-world] #main .daily-rhythm small{
+  font-size:.86rem;line-height:1.45;color:var(--dl-studio-muted);
+  overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+html[data-design-world] #main .daily-rhythm progress{
+  height:6px;width:100%;min-width:0;border-radius:9px
+}
+html[data-design-world] #main .returning-day-list{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0
+}
+html[data-design-world] #main .returning-day-row{
+  background:var(--dl-studio-quiet);border:1px solid var(--line);
+  border-radius:13px;padding:9px 12px;box-shadow:none;min-height:76px;min-width:0
+}
+html[data-design-world] #main .returning-row-open{
+  display:flex;gap:13px;min-width:0;width:100%;min-height:56px;align-items:center
+}
+html[data-design-world] #main .returning-row-copy{
+  min-width:0;flex:1;display:grid;gap:3px;overflow-wrap:anywhere
+}
+html[data-design-world] #main .returning-row-time,
+html[data-design-world] #main .returning-row-status{
+  font-size:.85rem;line-height:1.4;color:var(--dl-studio-muted);font-variant-numeric:tabular-nums
+}
+html[data-design-world] #main .returning-row-copy strong{
+  font-weight:650;font-size:1.03rem;line-height:1.3;color:var(--ink)
+}
+html[data-design-world] #main .returning-scene{
+  width:76px;height:56px;flex:none;overflow:hidden;border-radius:9px
+}
+html[data-design-world] #main .returning-row-open>svg{flex:none}
+html[data-design-world] #main .daily-catchup{
+  background:var(--dl-studio-quiet);border:1px solid var(--line);border-radius:13px;
+  box-shadow:none;padding:10px 13px;margin:11px 0 0;gap:9px
+}
+html[data-design-world] #main .daily-catchup>span{font-size:.9rem;line-height:1.45}
+html[data-design-world] #main .returning-day-list>.hint{padding:10px 0;margin:0}
+
+/* Supporting studio cards are genuinely useful, equal-width columns with
+   consistent padding and low visual weight. The real material pictures and
+   source badges are not replaced or repeated. */
+html[data-design-world] #main .returning-below{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
+  gap:var(--dl-studio-section-gap);min-width:0
+}
+html[data-design-world] #main .returning-below>section{
+  min-width:0;display:flex;flex-direction:column;gap:10px;
+  padding:var(--dl-studio-panel-pad);border:1px solid var(--line);
+  border-radius:15px;background:var(--dl-studio-quiet);box-shadow:none
+}
+html[data-design-world] #main .returning-below :is(h2,.section-title){
+  margin:0;color:var(--ink);line-height:1.25
+}
+html[data-design-world] #main .returning-below h2{font-size:clamp(1.3rem,2.1vw,1.5rem)}
+html[data-design-world] #main .returning-learning-path .kicker{
+  font-size:.87rem;color:var(--green);line-height:1.4
+}
+html[data-design-world] #main .returning-learning-path>p{
+  color:var(--dl-studio-muted);font-size:.96rem;line-height:1.55;margin:0
+}
+html[data-design-world] #main .returning-learning-path>.btn{
+  align-self:flex-start;margin-top:auto;white-space:normal;max-width:100%
+}
+html[data-design-world] #main .returning-planner-metrics{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:3px 0 0
+}
+html[data-design-world] #main .returning-planner-metrics span{
+  min-width:0;line-height:1.4;font-size:.88rem;color:var(--ink);padding:8px 9px;
+  border-radius:9px;border:1px solid var(--line);background:var(--dl-studio-matte);overflow-wrap:anywhere
+}
+html[data-design-world] #main .returning-recent .section-title{flex-wrap:wrap;gap:4px 12px}
+html[data-design-world] #main .returning-recent .source-row{
+  min-width:0;min-height:48px;margin:0;padding-block:7px;gap:8px;
+}
+html[data-design-world] #main .returning-recent .source-row .source-name{
+  min-width:0;overflow-wrap:anywhere;font-size:.95rem
+}
+html[data-design-world] #main .returning-home .review-today{
+  margin:0;padding:var(--dl-studio-panel-pad);
+  border:1px solid var(--line);border-radius:15px;background:var(--dl-studio-quiet);box-shadow:none
+}
+html[data-design-world] #main .returning-home .review-today h2{color:var(--ink);font-size:1.4rem}
+
+/* Reading order on a phone is exactly the DOM order: lesson text/action FIRST,
+   one small artwork BELOW, no side-by-side squeezed titles or vanished rows. */
+@media(max-width:760px){
+ html[data-design-world] #main .returning-home{padding:4px 0 28px;gap:var(--dl-studio-section-gap)}
+ html[data-design-world] #main .returning-hero{
+  grid-template-columns:minmax(0,1fr);gap:6px;
+  align-items:start;padding:0
+ }
+ html[data-design-world] #main .returning-hero-copy{
+  grid-row:1;grid-column:1;padding-block:3px
+ }
+ html[data-design-world] #main .returning-hero-copy .eyebrow{margin-bottom:9px}
+ html[data-design-world] #main .returning-hero h1{
+  font-size:var(--dl-studio-title);max-width:100%;margin-bottom:8px
+ }
+ html[data-design-world] #main .returning-hero-art{
+  grid-row:2;grid-column:1;width:min(150px,100%);max-width:150px;
+  margin:0 auto;justify-self:center;align-self:start
+ }
+ html[data-design-world] #main .returning-hero-art img{
+  width:100%;height:110px;max-height:110px;object-fit:contain
+ }
+ html[data-design-world] #main .returning-study{padding:0;margin:0}
+ html[data-design-world] #main .returning-day-row{min-height:68px;padding:8px 9px}
+ html[data-design-world] #main .returning-row-open{min-height:52px;gap:10px}
+ html[data-design-world] #main .returning-scene{width:60px;height:48px}
+ html[data-design-world] #main .returning-below{grid-template-columns:minmax(0,1fr);gap:16px}
+ html[data-design-world] #main .returning-below>section{
+  padding:var(--dl-studio-panel-pad);gap:8px
+ }
+ html[data-design-world] #main .returning-planner-metrics{
+  grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr))
+ }
+}
+@media(max-width:360px){
+ html[data-design-world] #main .returning-hero-art{width:130px;max-width:130px}
+ html[data-design-world] #main .returning-hero-art img{height:96px;max-height:96px}
+ html[data-design-world] #main .returning-section-title{gap:5px}
+}
+@media(forced-colors:active){
+ html[data-design-world]:root,html[data-design-world]:root body,html[data-design-world]:root #bar{
+  background:Canvas;color:CanvasText
+ }
+ html[data-design-world] #main :is(.returning-day-row,.daily-rhythm,.daily-catchup,.returning-below>section,.returning-home .review-today){
+  background:Canvas;color:CanvasText;border-color:ButtonText;box-shadow:none
+ }
+}

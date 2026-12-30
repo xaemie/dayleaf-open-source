@@ -1,0 +1,181 @@
+/* Dayleaf · Original full-face material buttons.
+   Every material is rendered on the genuine button background at REST.
+   Colour, the selected state, texture and depth exist before any movement.
+   All lighting moves behind lettering, never across it as a pseudo overlay.
+   No dimensions, padding, layout order or interactive function changes. */
+
+/* A single behind-label face painter for all three original materials.
+   Menu rows remain plain. The inactive nav and format cards still have a
+   complete material face; current/selected states use a distinctly different
+   face, text contrast, brighter edge and stronger inset depth. */
+html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)):not(:disabled):not([aria-disabled="true"]){
+  background:var(--dl-original-face);
+  color:var(--dl-original-face-ink);
+  border-color:var(--dl-original-face-edge);
+  box-shadow:var(--dl-original-face-rim);
+  text-shadow:none;
+}
+html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary))::before,
+html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary))::after{
+  content:none!important;
+  opacity:0!important;
+  pointer-events:none;
+  animation:none!important;
+}
+html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]) :is(#main,#bar,dialog) .as-mode:not(.layout-menu-body .btn) .as-mode-content strong{color:var(--dl-original-face-ink)}
+html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]) :is(#main,#bar,dialog) .as-mode:not(.layout-menu-body .btn) .as-mode-content small{color:var(--dl-original-face-muted)}
+html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]) :is(#main,#bar,dialog) .as-mode:not(.layout-menu-body .btn) :is(.as-mode-icon,.as-mode-check){color:var(--dl-original-face-ink);background:var(--dl-original-face-badge);border-color:var(--dl-original-face-edge);box-shadow:none}
+
+/* PEARL GARDEN · full mother-of-pearl nacre face.
+   Layers of cool opalescent seafoam, soft lavender, ivory and rose reflect
+   naturally across the entire smooth shell. Primary and selected buttons
+   are luminous light nacre; quieter buttons are polished black pearl. */
+html[data-design-world="pearl-garden"] :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)){
+  --dl-nacre-x:34%;
+  --dl-nacre-y:24%;
+  --dl-nacre-light:radial-gradient(ellipse 68% 115% at var(--dl-nacre-x) var(--dl-nacre-y),#fffef8 0%,#f4dfeb 23%,#d2e9ec 48%,#dfd9f2 67%,transparent 94%),linear-gradient(120deg,#fdf9ec 0%,#bdddcc 28%,#eff8e7 47%,#f6e2ec 66%,#cdddec 84%,#e7f3df);
+  --dl-nacre-dark:radial-gradient(ellipse 82% 145% at var(--dl-nacre-x) var(--dl-nacre-y),#4e6459 0%,#4c5061 26%,#35584b 48%,#293e36 74%,transparent 96%),linear-gradient(142deg,#1c3229,#30433d 39%,#223d32 57%,#354652 78%,#182f26);
+  --dl-original-face:var(--dl-nacre-dark);
+  --dl-original-face-ink:#f7fbf4;
+  --dl-original-face-muted:#e4eee3;
+  --dl-original-face-edge:#c5d9ce62;
+  --dl-original-face-badge:#263e31;
+  --dl-original-face-rim:inset 0 1px 2px #e8f6ec55,inset 0 -2px 3px #081d1165,0 3px 8px #081e143f;
+}
+html[data-design-world="pearl-garden"] :is(#main,#bar,dialog) :is(.btn.primary,.as-play,.btn.navlink[aria-current],.progress-tab.active,.btn.chip.active,.as-mode.selected,.as-mode[aria-pressed="true"]):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)){
+  --dl-original-face:var(--dl-nacre-light);
+  --dl-original-face-ink:#182e20;
+  --dl-original-face-muted:#344b3b;
+  --dl-original-face-edge:#f3f8ec;
+  --dl-original-face-badge:#dae9dc;
+  --dl-original-face-rim:inset 0 1px 2px #fff,inset 0 -3px 4px #648b7b66,0 4px 10px #081e1466;
+}
+/* Practice paper is deliberately light. All its controls keep a nacre face
+   with ink suitable for the page instead of inheriting black-pearl text. */
+html[data-design-world="pearl-garden"] #main .ps-sheet :is(.btn.primary,.btn.open,.btn.outline):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)){
+  --dl-original-face:var(--dl-nacre-light);
+  --dl-original-face-ink:#1d3b29;
+  --dl-original-face-muted:#344b3b;
+  --dl-original-face-edge:#a9c1af;
+  --dl-original-face-rim:inset 0 1px 1px #fff,inset 0 -2px 3px #adc1b266;
+}
+@media(prefers-reduced-motion:no-preference){
+  html[data-design-world="pearl-garden"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)):not(:disabled):not([aria-disabled="true"]):is(:hover,:focus-visible,:active){
+    --dl-nacre-x:var(--dl-pointer-x,34%);
+    --dl-nacre-y:var(--dl-pointer-y,24%);
+  }
+}
+
+/* BOTANICAL PORCELAIN · full glazed ceramic slab.
+   Realistic glaze pools through pale ivory and green with a broad, bright
+   reflection on the entire face. It turns once on touch and follows the
+   pointer locally. The dark ink is always on top of an opaque light slab. */
+@property --dl-porcelain-face-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:24deg;
+}
+@keyframes dl-porcelain-face-glide{
+  from{--dl-porcelain-face-angle:24deg}
+  to{--dl-porcelain-face-angle:384deg}
+}
+html[data-design-world="botanical-porcelain"] :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)){
+  --dl-porcelain-x:28%;
+  --dl-porcelain-y:18%;
+  --dl-porcelain-ivory:radial-gradient(ellipse 75% 130% at var(--dl-porcelain-x) var(--dl-porcelain-y),#ffffff 0%,#fffdf4 24%,#f6f8ee 44%,transparent 79%),conic-gradient(from var(--dl-porcelain-face-angle,24deg) at 50% 50%,#e4ecdf 0deg,#fffdf3 58deg,#e0e8d8 122deg,#fafaf0 177deg,#dbe6d2 235deg,#fffef5 310deg,#e4ecdf 360deg);
+  --dl-porcelain-green:radial-gradient(ellipse 73% 132% at var(--dl-porcelain-x) var(--dl-porcelain-y),#fffdf3 0%,#e9f3dc 29%,#d6e8c6 48%,transparent 80%),conic-gradient(from var(--dl-porcelain-face-angle,24deg) at 50% 50%,#a9c797 0deg,#e9f3de 57deg,#b9d3a4 122deg,#deecd0 180deg,#a9c79a 239deg,#eff5e7 308deg,#a9c797 360deg);
+  --dl-original-face:var(--dl-porcelain-ivory);
+  --dl-original-face-ink:#203d2a;
+  --dl-original-face-muted:#354e3a;
+  --dl-original-face-edge:#9fba98;
+  --dl-original-face-badge:#dfead7;
+  --dl-original-face-rim:inset 0 1px 2px #fff,inset 0 -3px 3px #78987045,0 3px 7px #38523e33;
+}
+html[data-design-world="botanical-porcelain"] :is(#main,#bar,dialog) :is(.btn.primary,.as-play,.btn.navlink[aria-current],.progress-tab.active,.btn.chip.active,.as-mode.selected,.as-mode[aria-pressed="true"]):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)){
+  --dl-original-face:var(--dl-porcelain-green);
+  --dl-original-face-ink:#183827;
+  --dl-original-face-muted:#2b4c32;
+  --dl-original-face-edge:#598554;
+  --dl-original-face-badge:#c7dcb9;
+  --dl-original-face-rim:inset 0 1px 2px #fff,inset 0 -3px 4px #6c965b70,0 4px 9px #38523e55;
+}
+@media(prefers-reduced-motion:no-preference){
+  html[data-design-world="botanical-porcelain"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)):not(:disabled):not([aria-disabled="true"]):is(:hover,:focus-visible,:active){
+    --dl-porcelain-x:var(--dl-pointer-x,28%);
+    --dl-porcelain-y:var(--dl-pointer-y,18%);
+    animation:dl-porcelain-face-glide 720ms cubic-bezier(.22,.68,.28,1) 1 both!important;
+  }
+}
+
+/* PRESSED NATURE · full pressed botanical resin slab.
+   Macro layers use the existing high-resolution raised leaf photograph,
+   cropped across the entire face. Twin embedded leaves have contrasting
+   positions; translucent forest resin binds the grain/veins underneath
+   readable white text. At rest the leaf image is already present.
+   A small pointer movement changes the apparent leaf position beneath
+   the resin; actual existing sprigs still unfold when touched. */
+html[data-design-world="pressed-nature"] :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)){
+  --dl-pressed-x:54%;
+  --dl-pressed-y:42%;
+  --dl-pressed-light-x:32%;
+  --dl-pressed-light-y:18%;
+  --dl-pressed-dark:linear-gradient(128deg,#10251be8 0%,#17331fdb 43%,#10261cdc 77%,#132d1ee3),radial-gradient(ellipse 65% 140% at var(--dl-pressed-light-x) var(--dl-pressed-light-y),#d5f5b354,transparent 78%),url("raised-hero-leaf.webp") var(--dl-pressed-x) var(--dl-pressed-y)/cover no-repeat,url("raised-leaf.webp") 97% 58%/auto 185% no-repeat,linear-gradient(135deg,#37522c,#1d4028 47%,#506b3b);
+  --dl-pressed-green:linear-gradient(125deg,#214327cb 0%,#193d1ec9 44%,#14371fd3 75%,#254b2ccc),radial-gradient(ellipse 66% 160% at var(--dl-pressed-light-x) var(--dl-pressed-light-y),#e2ffd49c,transparent 74%),url("raised-hero-leaf.webp") var(--dl-pressed-x) var(--dl-pressed-y)/cover no-repeat,url("raised-leaf.webp") 97% 58%/auto 195% no-repeat,linear-gradient(132deg,#55733b,#27532f 53%,#688e49);
+  --dl-original-face:var(--dl-pressed-dark);
+  --dl-original-face-ink:#f7fbf1;
+  --dl-original-face-muted:#e0eed5;
+  --dl-original-face-edge:#a5c79565;
+  --dl-original-face-badge:#25442b;
+  --dl-original-face-rim:inset 0 1px 2px #d8efc250,inset 0 -2px 4px #102414bd,0 3px 8px #0a201165;
+}
+html[data-design-world="pressed-nature"] :is(#main,#bar,dialog) :is(.btn.primary,.as-play,.btn.navlink[aria-current],.progress-tab.active,.btn.chip.active,.as-mode.selected,.as-mode[aria-pressed="true"]):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)){
+  --dl-original-face:var(--dl-pressed-green);
+  --dl-original-face-ink:#fffdf3;
+  --dl-original-face-muted:#eef6e5;
+  --dl-original-face-edge:#c6e5af;
+  --dl-original-face-badge:#355b31;
+  --dl-original-face-rim:inset 0 1px 2px #f0ffda80,inset 0 -3px 4px #15321bb0,0 4px 10px #081d1185;
+}
+@keyframes dl-pressed-sprig-open{
+  0%{transform:rotate(var(--slant)) scaleX(.4) scale(var(--size))}
+  65%{transform:rotate(calc(var(--slant) - 16deg)) rotateY(-8deg) scaleX(1.09) scale(var(--size))}
+  100%{transform:rotate(var(--slant)) scaleX(1) scale(var(--size))}
+}
+@media(prefers-reduced-motion:no-preference){
+  html[data-design-world="pressed-nature"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)):not(:disabled):not([aria-disabled="true"]):is(:hover,:focus-visible,:active){
+    --dl-pressed-x:var(--dl-pointer-x,54%);
+    --dl-pressed-y:var(--dl-pointer-y,42%);
+    --dl-pressed-light-x:var(--dl-pointer-x,32%);
+    --dl-pressed-light-y:var(--dl-pointer-y,18%);
+  }
+  html[data-design-world="pressed-nature"]:not(.reduce-motion) :is(#main,#bar,dialog) .leaf-button:not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):is(:hover,:focus-visible,:active) .sprig i{
+    animation:dl-pressed-sprig-open 290ms cubic-bezier(.23,.68,.3,1) var(--delay,0ms) 1 both!important;
+    transform-origin:50% 83%;
+  }
+}
+
+/* The surface—not the wording—gets touched. Keep the base colours fixed
+   on hover/press, overriding earlier flat hover backgrounds. A small
+   physical compression is optional motion and never layout reflow. */
+@media(prefers-reduced-motion:no-preference){
+  html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]):not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)):not(:disabled):not([aria-disabled="true"]):is(:hover,:focus-visible,:active){
+    background:var(--dl-original-face);
+    color:var(--dl-original-face-ink);
+    border-color:var(--dl-original-face-edge);
+    box-shadow:var(--dl-original-face-rim);
+    filter:none;
+    text-shadow:none;
+  }
+  html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]):not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(dialog .menu .btn:not(.primary)):not(:disabled):not([aria-disabled="true"]):active{
+    transform:translate(var(--dl-pull-x,0px),1px) scale(.99);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){animation:none!important;transition:none!important;transform:none!important;filter:none!important}
+}
+html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]).reduce-motion :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){animation:none!important;transition:none!important;transform:none!important;filter:none!important}
+@media(forced-colors:active){
+  html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){animation:none!important;transition:none!important;transform:none!important;background:ButtonFace!important;color:ButtonText!important;border-color:ButtonText!important;box-shadow:none!important}
+  html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]) :is(#main,#bar,dialog) :is(.btn.navlink[aria-current],.progress-tab.active,.btn.chip.active,.as-mode.selected,.as-mode[aria-pressed="true"]):not(.layout-menu-body .btn){background:Highlight!important;color:HighlightText!important;outline:2px solid Highlight!important}
+  html:is([data-design-world="pearl-garden"],[data-design-world="botanical-porcelain"],[data-design-world="pressed-nature"]) :is(#main,#bar,dialog) .as-mode :is(.as-mode-content strong,.as-mode-content small,.as-mode-icon,.as-mode-check){color:ButtonText!important;background:ButtonFace!important}
+}

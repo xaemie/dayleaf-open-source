@@ -1,0 +1,174 @@
+/* Dayleaf — Explorer & Planner full-face materials.
+   The actual button background is the material, from edge to edge at rest.
+   Text and existing icons are rendered over the background normally; there
+   are no image overlays, ornamental rim masks or obstruction of the label.
+   Shared pointer coordinates are received on each individual control. */
+@property --dl-emerald-radius{syntax:"<percentage>";inherits:false;initial-value:145%}
+@property --dl-prism-turn{syntax:"<angle>";inherits:false;initial-value:-32deg}
+@property --dl-compass-turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+/* Each material has a deep quiet face and a brighter raised selected face.
+   Their high-contrast ink pairs cover the whole gradient, not just one stop. */
+html[data-design-world="emerald-glass"]{
+ --dl-quiet-face:linear-gradient(150deg,#14392d,#285847 43%,#10382a 72%,#09271e);
+ --dl-key-face:linear-gradient(150deg,#d4ffeb,#9ce0bd 30%,#83c9a5 57%,#bceecb 86%,#a6dabb);
+ --dl-quiet-ink:#f0fff4;--dl-key-ink:#102e23;
+ --dl-quiet-edge:#87cda573;--dl-key-edge:#e0ffe3c4;
+ --dl-key-shadow:inset 0 2px 1px #f0fff0b8,inset 0 -2px 3px #34734d68,0 4px 9px #001e155b;
+}
+html[data-design-world="light-prism"]{
+ --dl-quiet-face:#214735;--dl-key-face:#d9f2e2;
+ --dl-quiet-ink:#f8fff8;--dl-key-ink:#142f26;
+ --dl-quiet-edge:#b6ddd487;--dl-key-edge:#d6f6df;
+ --dl-key-shadow:inset 0 2px 1px #ffffffe3,inset 0 -2px 3px #557d7967,0 4px 9px #061f1c4b;
+ --dl-prism-a:#2b564f;--dl-prism-b:#4c4532;--dl-prism-c:#493743;
+ --dl-prism-d:#374352;--dl-prism-e:#34553e;--dl-prism-f:#2b564f;
+ --dl-prism-key-a:#c5f2d5;--dl-prism-key-b:#f7e6b9;--dl-prism-key-c:#edc6dd;
+ --dl-prism-key-d:#d4c9f2;--dl-prism-key-e:#c2eaf0;--dl-prism-key-f:#c5f2d5;
+}
+html[data-design-world="obsidian-observatory"]{
+ --dl-quiet-face:#101d19;--dl-key-face:#2e291b;
+ --dl-quiet-ink:#f5fff7;--dl-key-ink:#fff8df;
+ --dl-quiet-edge:#a58f5f69;--dl-key-edge:#ebcc8aaf;
+ --dl-key-shadow:inset 0 2px 1px #e8d19b93,inset 0 -2px 4px #000a,0 5px 10px #0007;
+ --dl-dial-a:#18271f;--dl-dial-b:#393021;--dl-dial-c:#151e1c;
+ --dl-dial-key-a:#302d20;--dl-dial-key-b:#56432b;--dl-dial-key-c:#282b21;
+}
+html[data-design-world="jade-dominoes"]{
+ --dl-quiet-face:linear-gradient(130deg,#244e35,#315b42 44%,#173822);
+ --dl-key-face:linear-gradient(132deg,#d1f5c8,#a9d7a6 35%,#8fbf92 65%,#b7e1ae);
+ --dl-quiet-ink:#f2fff1;--dl-key-ink:#15351f;
+ --dl-quiet-edge:#aad4a364;--dl-key-edge:#dffbc1;
+ --dl-key-shadow:inset 1px 1px 0 #e8ffda98,inset -2px -2px 3px #527b4890,0 4px 0 #30553c,0 7px 10px #0005;
+}
+html[data-design-world="magnetic-desk"]{
+ --dl-quiet-face:linear-gradient(146deg,#284438,#365747 38%,#253f32 76%);
+ --dl-key-face:linear-gradient(160deg,#dfefdc,#b1cbb4 52%,#bdd8be);
+ --dl-quiet-ink:#effff0;--dl-key-ink:#19382a;
+ --dl-quiet-edge:#9ac0a861;--dl-key-edge:#f1f8e8be;
+ --dl-key-shadow:inset 0 1px 1px #f6fff0d4,inset 0 -2px 3px #657e6370,0 5px 10px #0004;
+}
+html[data-design-world="secret-drawer"]{
+ --dl-quiet-face:linear-gradient(167deg,#43402f,#343b2c 46%,#312a1d 85%);
+ --dl-key-face:linear-gradient(162deg,#f2d6a3,#d3ae72 43%,#c49c61 72%,#e0c28d);
+ --dl-quiet-ink:#fff8e7;--dl-key-ink:#2a1d0e;
+ --dl-quiet-edge:#bfa67c80;--dl-key-edge:#f5dfa9bc;
+ --dl-key-shadow:inset 0 2px 1px #fff0c9c7,inset 0 -3px 4px #67512a8c,0 4px 0 #544129,0 6px 10px #0006;
+}
+/* Paint full faces. The explicit background-image and ink override the older
+   world-specific hover shorthands, keeping material and contrast stable.
+   A selected navigation item/tab is the lighter or richer raised counterpart.
+   The listening-mode cards stay dark because title and description use light ink. */
+html:is([data-design-world="emerald-glass"],[data-design-world="light-prism"],[data-design-world="obsidian-observatory"],[data-design-world="jade-dominoes"],[data-design-world="magnetic-desk"],[data-design-world="secret-drawer"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+ --dl-face-base:var(--dl-quiet-face);--dl-face-ink:var(--dl-quiet-ink);
+ --dl-face-edge:var(--dl-quiet-edge);--dl-face-highlight:#f7fff00b;
+ --dl-face-reflection:#d3ffe40f;--dl-face-ripple:#bff8de17;
+ --dl-face-shadow:inset 0 1px 0 #ffffff23,inset 0 -2px 2px #0003,0 2px 6px #0004;
+ --dl-face-image:var(--dl-face-base);
+ position:relative;isolation:isolate;
+ background-image:var(--dl-face-image)!important;
+ color:var(--dl-face-ink)!important;
+ border:1px solid var(--dl-face-edge);box-shadow:var(--dl-face-shadow);
+ text-shadow:none!important;
+}
+html:is([data-design-world="emerald-glass"],[data-design-world="light-prism"],[data-design-world="obsidian-observatory"],[data-design-world="jade-dominoes"],[data-design-world="magnetic-desk"],[data-design-world="secret-drawer"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.navlink[aria-current],.btn.chip.active,.progress-tab.active,.as-play):not(.layout-menu-body .btn){
+ --dl-face-base:var(--dl-key-face);--dl-face-ink:var(--dl-key-ink);
+ --dl-face-edge:var(--dl-key-edge);--dl-face-highlight:#ffffff37;
+ --dl-face-reflection:#f8fff55c;--dl-face-ripple:#effff66e;
+ --dl-face-shadow:var(--dl-key-shadow);
+}
+html:is([data-design-world="emerald-glass"],[data-design-world="light-prism"],[data-design-world="obsidian-observatory"],[data-design-world="jade-dominoes"],[data-design-world="magnetic-desk"],[data-design-world="secret-drawer"]) :is(#main,#bar,dialog) :is(.as-mode.selected,.as-mode[aria-pressed="true"]):not(.layout-menu-body .btn){
+ --dl-face-edge:var(--dl-key-edge);
+ --dl-face-shadow:inset 0 2px 2px #d1f0c64b,0 4px 12px #0005;
+
+}
+html:is([data-design-world="emerald-glass"],[data-design-world="light-prism"],[data-design-world="obsidian-observatory"],[data-design-world="jade-dominoes"],[data-design-world="magnetic-desk"],[data-design-world="secret-drawer"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn)::before,
+html:is([data-design-world="emerald-glass"],[data-design-world="light-prism"],[data-design-world="obsidian-observatory"],[data-design-world="jade-dominoes"],[data-design-world="magnetic-desk"],[data-design-world="secret-drawer"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn)::after{content:none!important;animation:none!important;opacity:0!important}
+html:is([data-design-world="emerald-glass"],[data-design-world="light-prism"],[data-design-world="obsidian-observatory"],[data-design-world="jade-dominoes"],[data-design-world="magnetic-desk"],[data-design-world="secret-drawer"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):is(:hover,:focus-visible){border-color:var(--dl-face-edge);text-shadow:none!important;filter:none}
+
+html:is([data-design-world="emerald-glass"],[data-design-world="light-prism"],[data-design-world="obsidian-observatory"],[data-design-world="jade-dominoes"],[data-design-world="magnetic-desk"],[data-design-world="secret-drawer"]) dialog .as-mode:not(.layout-menu-body .btn) :is(.as-mode-content strong,.as-mode-content small){color:var(--dl-face-ink)!important}
+
+/* 1 — Liquid emerald glass: wide curved refractions over the entire face. */
+html[data-design-world="emerald-glass"] :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+ --dl-face-image:
+  radial-gradient(circle farthest-corner at var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),transparent max(0%,calc(var(--dl-emerald-radius) - 9%)),var(--dl-face-ripple) max(0%,calc(var(--dl-emerald-radius) - 4%)),transparent calc(var(--dl-emerald-radius) + 2%)),
+  radial-gradient(ellipse 110% 85% at var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),var(--dl-face-reflection),transparent 68%),
+  linear-gradient(168deg,var(--dl-face-highlight),transparent 42%,#09271b16 53%,transparent 74%),var(--dl-face-base);
+}
+
+/* 2 — Optical glass prism: the spectrum actually fills the face. */
+html[data-design-world="light-prism"] :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+ --dl-p1:var(--dl-prism-a);--dl-p2:var(--dl-prism-b);--dl-p3:var(--dl-prism-c);
+ --dl-p4:var(--dl-prism-d);--dl-p5:var(--dl-prism-e);--dl-p6:var(--dl-prism-f);
+ --dl-face-image:
+  linear-gradient(160deg,var(--dl-face-highlight),transparent 54%,#14262012 80%),
+  conic-gradient(from var(--dl-prism-turn) at var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),var(--dl-p1) 0deg,var(--dl-p2) 65deg,var(--dl-p3) 125deg,var(--dl-p4) 192deg,var(--dl-p5) 268deg,var(--dl-p6) 360deg);
+}
+html[data-design-world="light-prism"] :is(#main,#bar,dialog) :is(.btn.primary,.btn.navlink[aria-current],.btn.chip.active,.progress-tab.active,.as-play):not(.layout-menu-body .btn){
+ --dl-p1:var(--dl-prism-key-a);--dl-p2:var(--dl-prism-key-b);--dl-p3:var(--dl-prism-key-c);
+ --dl-p4:var(--dl-prism-key-d);--dl-p5:var(--dl-prism-key-e);--dl-p6:var(--dl-prism-key-f);
+}
+
+/* 3 — Polished obsidian: a warm brass compass dial fills the stone face. The narrow knurled rays belong to the background itself. */
+html[data-design-world="obsidian-observatory"] :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+ --dl-o1:var(--dl-dial-a);--dl-o2:var(--dl-dial-b);--dl-o3:var(--dl-dial-c);
+ --dl-face-image:
+  radial-gradient(ellipse at var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),#dabc7930,transparent 70%),
+  repeating-conic-gradient(from var(--dl-compass-turn),#d6b67628 0deg 1.8deg,transparent 1.8deg 13deg),
+  conic-gradient(from var(--dl-compass-turn),var(--dl-o1),var(--dl-o2) 55deg,var(--dl-o3) 130deg,var(--dl-o2) 205deg,var(--dl-o1) 360deg);
+}
+html[data-design-world="obsidian-observatory"] :is(#main,#bar,dialog) :is(.btn.primary,.btn.navlink[aria-current],.btn.chip.active,.progress-tab.active,.as-play):not(.layout-menu-body .btn){
+ --dl-o1:var(--dl-dial-key-a);--dl-o2:var(--dl-dial-key-b);--dl-o3:var(--dl-dial-key-c);
+}
+
+/* 4 — Jade: cloudy mineral depth and irregular translucent veins behind the text. */
+html[data-design-world="jade-dominoes"] :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+ --dl-face-image:
+  radial-gradient(ellipse 120% 45% at 18% 22%,var(--dl-face-highlight),transparent 58%),
+  radial-gradient(ellipse 87% 33% at 77% 68%,#f4ffd51a,transparent 72%),
+  radial-gradient(ellipse 145% 55% at 52% 113%,#0e3a2638,transparent 62%),var(--dl-face-base);
+}
+
+/* 5 — Magnetic desk: matte velvet fibres, broad directional diffuse light. */
+html[data-design-world="magnetic-desk"] :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+ --dl-face-image:
+  radial-gradient(ellipse 110% 95% at var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),var(--dl-face-reflection),transparent 72%),
+  repeating-linear-gradient(116deg,#e9f2df08 0 1px,#101e1007 1px 3px,transparent 3px 5px),
+  radial-gradient(ellipse at 90% 100%,#0d231828,transparent 67%),var(--dl-face-base);
+}
+
+/* 6 — Drawer: low-contrast, layered timber grain follows the full outline of the carved piece. */
+html[data-design-world="secret-drawer"] :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){
+ --dl-wood-grain:
+  repeating-linear-gradient(96deg,#fff1d618 0 1px,transparent 1px 5px,#34271917 5px 8px,transparent 8px 20px),
+  radial-gradient(ellipse 120% 80% at var(--dl-pointer-x,50%) var(--dl-pointer-y,50%),var(--dl-face-highlight),transparent 74%),
+  repeating-linear-gradient(87deg,transparent 0 13px,#f9dfaf0d 13px 15px,transparent 15px 37px,#21160913 37px 40px,transparent 40px 54px);
+ --dl-face-image:var(--dl-wood-grain),var(--dl-face-base);
+}
+@keyframes dl-emerald-liquid-touch{0%{--dl-emerald-radius:0%}100%{--dl-emerald-radius:145%}}
+@keyframes dl-emerald-liquid-press{0%{--dl-emerald-radius:0%}100%{--dl-emerald-radius:145%}}
+@keyframes dl-prism-face-sweep{0%{--dl-prism-turn:-32deg}100%{--dl-prism-turn:328deg}}
+@keyframes dl-compass-face-turn{0%,100%{--dl-compass-turn:0deg}35%{--dl-compass-turn:24deg}68%{--dl-compass-turn:13deg}}
+
+/* Pointer movement is a small material response, not an endless animation. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html[data-design-world="emerald-glass"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):hover:not(:active){animation:dl-emerald-liquid-touch 650ms cubic-bezier(.12,.65,.24,1) 1 both!important}
+ html[data-design-world="light-prism"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):hover:not(:active){animation:dl-prism-face-sweep 760ms cubic-bezier(.2,.65,.3,1) 1 both!important}
+ html[data-design-world="obsidian-observatory"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):hover:not(:active){animation:dl-compass-face-turn 590ms cubic-bezier(.22,.7,.32,1) 1 both!important}
+ html[data-design-world="jade-dominoes"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):hover:not(:active){transform:translateY(-2px);box-shadow:inset 0 1px 1px #ffffff70,inset 0 -2px 2px #1b38257a,0 5px 0 #254835,0 8px 12px #0006;transition:transform 120ms cubic-bezier(.2,.8,.3,1),box-shadow 120ms}
+ html[data-design-world="magnetic-desk"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):hover:not(:active){transform:translate(clamp(-4px,var(--dl-pull-x,0px),4px),clamp(-3px,var(--dl-pull-y,0px),3px));box-shadow:inset 0 1px 1px #ecffeb25,0 3px 8px #051b134f;transition:transform 160ms cubic-bezier(.17,.75,.25,1),box-shadow 160ms}
+ html[data-design-world="secret-drawer"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):hover:not(:active){transform:translateY(3px);box-shadow:inset 0 2px 1px #eddbab4d,inset 0 -2px 2px #33271965,0 5px 0 #4b3a26,0 9px 10px #0006;transition:transform 230ms cubic-bezier(.17,.72,.27,1),box-shadow 230ms}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-design-world="emerald-glass"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):is(:active,:focus-visible){animation:dl-emerald-liquid-press 560ms cubic-bezier(.12,.65,.24,1) 1 both!important}
+ html[data-design-world="light-prism"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):is(:active,:focus-visible){animation:dl-prism-face-sweep 680ms cubic-bezier(.2,.65,.3,1) 1 both!important}
+ html[data-design-world="obsidian-observatory"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):is(:active,:focus-visible){animation:dl-compass-face-turn 530ms cubic-bezier(.22,.7,.32,1) 1 both!important}
+ html[data-design-world="jade-dominoes"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):active{transform:translateY(4px) scale(.985);box-shadow:inset 0 3px 6px #12332185,inset 0 -1px 0 #ecf9e24d,0 0 0 #254835;transition:transform 80ms ease-out,box-shadow 80ms}
+ html[data-design-world="magnetic-desk"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):active{transform:translateY(1px) scale(.98);box-shadow:inset 0 2px 4px #183f2860}
+ html[data-design-world="secret-drawer"]:not(.reduce-motion) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn):not(:disabled):not([aria-disabled="true"]):active{transform:translateY(1px);box-shadow:inset 0 3px 5px #33271962,0 1px 0 #4b3a26;transition:transform 110ms,box-shadow 110ms}
+}
+
+/* Quiet focus and a stationary full face remain for reduced motion. */
+@media(prefers-reduced-motion:reduce){html:is([data-design-world="emerald-glass"],[data-design-world="light-prism"],[data-design-world="obsidian-observatory"],[data-design-world="jade-dominoes"],[data-design-world="magnetic-desk"],[data-design-world="secret-drawer"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){animation:none!important;transition:none!important;transform:none!important}}
+html:is([data-design-world="emerald-glass"],[data-design-world="light-prism"],[data-design-world="obsidian-observatory"],[data-design-world="jade-dominoes"],[data-design-world="magnetic-desk"],[data-design-world="secret-drawer"]).reduce-motion :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){animation:none!important;transition:none!important;transform:none!important}
+@media(forced-colors:active){html:is([data-design-world="emerald-glass"],[data-design-world="light-prism"],[data-design-world="obsidian-observatory"],[data-design-world="jade-dominoes"],[data-design-world="magnetic-desk"],[data-design-world="secret-drawer"]) :is(#main,#bar,dialog) :is(.btn.primary,.btn.open,.btn.outline,.btn.navlink,.as-play,.as-skip,.progress-tab,.btn.chip,.as-mode):not(.layout-menu-body .btn){background:ButtonFace!important;background-image:none!important;color:ButtonText!important;border:1px solid ButtonText!important;box-shadow:none!important;animation:none!important;transition:none!important;transform:none!important;filter:none!important}}

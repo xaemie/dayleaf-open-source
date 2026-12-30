@@ -1,0 +1,14 @@
+/* Dayleaf 0.6.8 — compact, truthful profile goals and data health */
+.profile-refined .profile-goal-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;background:var(--theme-secondary);border:1px solid var(--theme-edge);border-radius:18px;padding:16px;min-width:0}
+.profile-refined .profile-goal-card h3{margin:4px 0 9px;font-size:1.16rem}
+.profile-refined .profile-goal-card label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;color:var(--ink);margin:8px 0}
+.profile-refined .profile-goal-card progress{grid-column:1/-1;width:100%;height:9px;border-radius:8px;appearance:none;overflow:hidden;background:var(--theme-deep);color:var(--theme-d);border:1px solid var(--theme-edge)}
+.profile-refined .profile-goal-card progress::-webkit-progress-bar{background:var(--theme-deep)}
+.profile-refined .profile-goal-card progress::-webkit-progress-value{background:var(--theme-d);border-radius:8px}
+.profile-refined .profile-goal-card progress::-moz-progress-bar{background:var(--theme-d);border-radius:8px}
+.profile-refined .profile-goal-card .hint{margin:8px 0 0;line-height:1.4}
+.profile-refined #profile-file-health{display:grid;gap:6px;min-width:0;overflow-wrap:anywhere}
+.profile-refined #profile-file-health:empty{display:none}
+.profile-refined #profile-file-health ul{padding-left:18px;margin:3px 0}
+.profile-refined .accessibility-preferences>.choice{min-height:44px}
+@media(max-width:520px){.profile-refined .profile-goal-card{grid-template-columns:1fr;gap:6px;padding:13px}.profile-refined .profile-goal-card>.btn{justify-self:start}}

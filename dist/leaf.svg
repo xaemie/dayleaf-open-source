@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+  <linearGradient id="green" x1=".25" y1="0" x2=".64" y2="1">
+    <stop stop-color="#edffe2"/><stop offset=".16" stop-color="#bcff8b"/><stop offset=".49" stop-color="#6ade36"/><stop offset="1" stop-color="#0e772b"/>
+  </linearGradient>
+  <linearGradient id="fold" x1=".3" y1=".35" x2=".85" y2=".9">
+    <stop stop-color="#a5fa62"/><stop offset="1" stop-color="#137525"/>
+  </linearGradient>
+  <linearGradient id="gleam" x1=".1" y1="0" x2=".2" y2=".9">
+    <stop stop-color="white" stop-opacity=".98"/><stop offset="1" stop-color="white" stop-opacity=".05"/>
+  </linearGradient>
+</defs>
+<g fill="url(#green)">
+ <path d="M30 59C18 54 1 54 2 18Q34 22 30 59Z"/>
+ <path d="M34 59Q30 26 62 20C63 50 49 54 34 59Z"/>
+ <path d="M32 32C28 25 18 17 36 2Q45 18 32 32Z"/>
+</g>
+<g fill="url(#fold)">
+ <path d="M30 59Q22 37 2 18Q34 22 30 59Z"/>
+ <path d="M34 59Q36 37 62 20Q30 26 34 59Z"/>
+ <path d="M32 32Q30 18 36 2Q45 18 32 32Z"/>
+</g>
+<path fill="url(#gleam)" d="M5 20Q21 23 25 37Q19 29 5 20M58 23Q48 27 43 39Q50 29 58 23M35 5Q25 14 29 21Q29 12 35 5"/>
+</svg>

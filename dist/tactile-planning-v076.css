@@ -1,0 +1,117 @@
+/* Dayleaf planning — quiet matte surfaces with tangible edges.
+   Scoped to scheduling and lesson creation, using the learner's existing world. */
+#main .schedule-page{gap:clamp(18px,3vw,30px);max-width:1160px;margin-inline:auto;padding-block-end:42px}
+#main .schedule-page .schedule-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+#main .schedule-page .schedule-heading h1{margin-block:6px 0;line-height:1.12}
+#main .schedule-refined{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(15px,2.5vw,27px);align-items:start}
+#main .schedule-page :is(.schedule-selected,.schedule-month,.schedule-util,.schedule-allplans){
+  background:var(--theme-panel,var(--panel));border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 3px 0 color-mix(in srgb,var(--theme-edge,var(--line)) 25%,transparent),0 9px 24px #00000010;
+  min-width:0;padding:clamp(17px,2.5vw,26px);overflow:visible
+}
+#main .schedule-date-label{margin-bottom:15px;align-items:center}
+#main .schedule-date-label h2{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.23;overflow-wrap:anywhere}
+#main .schedule-date-nav{gap:7px;margin-bottom:14px}
+#main .schedule-page :is(.schedule-date-input input,.schedule-date-nav .iconbtn,.schedule-month .iconbtn){background:var(--theme-field,var(--theme-secondary));color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:10px}
+#main .schedule-page .schedule-capacity{display:grid;gap:8px;background:var(--theme-field,var(--theme-secondary));border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:14px 0 18px}
+#main .schedule-page .schedule-capacity progress{height:8px;display:block;min-width:0}
+#main .schedule-page .schedule-agenda-row{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;gap:8px}
+#main .schedule-page .schedule-agenda-row .agenda{display:flex;min-width:0;flex:1;align-items:center;gap:12px;background:transparent;border:0;border-radius:10px;padding:8px 2px;box-shadow:none;text-align:left;min-height:60px}
+#main .schedule-page .schedule-agenda-row .agenda span:nth-child(2){flex:1;min-width:0}
+#main .schedule-page .schedule-agenda-row strong{font-size:1rem;line-height:1.3;overflow-wrap:anywhere}
+#main .schedule-page .schedule-agenda-row .schedule-agenda-time{font-variant-numeric:tabular-nums}
+#main .schedule-page .schedule-agenda-row .schedule-move{min-width:44px;min-height:44px;text-align:center;box-shadow:none;border:0}
+#main .schedule-page .schedule-month-summary{min-height:44px;padding:0}
+#main .schedule-page .schedule-month .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;min-width:0;margin-block:14px}
+#main .schedule-page .schedule-month .grid>span{text-align:center;font-size:.77rem;color:var(--muted);line-height:1.4}
+#main .schedule-page .schedule-month .day{
+  min-width:0;min-height:48px;height:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+  padding:5px 1px;border:1px solid var(--line);border-radius:10px;
+  background:var(--theme-field,var(--theme-secondary));color:var(--ink);box-shadow:none;text-shadow:none;
+  font-variant-numeric:tabular-nums;line-height:1.15
+}
+#main .schedule-page .schedule-month .day.outside:not(.chosen){color:var(--muted);background:transparent}
+#main .schedule-page .schedule-month .day.current:not(.chosen){outline:1px solid var(--theme-d,var(--theme-a));outline-offset:-2px}
+#main .schedule-page .schedule-month .day.chosen{
+  color:var(--ink);background:var(--theme-secondary,var(--theme-panel));border:2px solid var(--theme-d,var(--theme-a));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--theme-a) 25%,transparent);font-weight:750;padding:4px 0
+}
+#main .schedule-page .schedule-month .day.current.chosen{outline:1px solid var(--theme-d,var(--theme-a));outline-offset:2px}
+#main .schedule-page .schedule-month .day small{position:static;min-width:14px;max-width:100%;margin:0;padding:1px 4px;border:0;border-radius:6px;background:var(--theme-secondary);color:var(--ink);font-size:.68rem;line-height:1.3}
+#main .schedule-page .schedule-month .day.chosen small{background:var(--theme-field)}
+#main .schedule-page .schedule-month-key{margin:0;padding:0;line-height:1.5;font-size:.79rem}
+#main .schedule-page :is(.schedule-util,.schedule-allplans)>summary{padding:0;min-height:44px;font-size:1.06rem;color:var(--ink)}
+#main .schedule-page .schedule-util-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:stretch}
+#main .schedule-page .schedule-util-grid .btn{min-height:48px;font-size:.9rem;padding:8px 12px;white-space:normal;text-align:start}
+#main .schedule-page .schedule-calendar-options{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
+#main .schedule-page .schedule-calendar-options>.hint{grid-column:1/-1}
+#main .schedule-page .schedule-calendar-options .schedule-sync-status{justify-self:start;max-width:100%;overflow-wrap:anywhere}
+#main .schedule-page .schedule-allplans .agenda{min-height:66px;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+#main .schedule-page :is(button,input,summary):focus-visible{outline:2px solid var(--theme-a);outline-offset:3px}
+
+#modal:has(.tactile-plan){max-width:94vw;width:min(720px,94vw);background:var(--theme-paper,var(--panel));border:1px solid var(--theme-edge,var(--line));border-radius:24px}
+#modal:has(.tactile-plan) .dialog-head{background:var(--theme-paper,var(--panel));border-bottom:1px solid var(--line);padding-block:18px}
+#modal:has(.tactile-plan) .dialog-head h2{font-size:clamp(1.4rem,2.5vw,1.8rem);line-height:1.19}
+#modal .tactile-plan{display:grid;gap:15px;min-width:0;align-content:start}
+#modal .tactile-plan :is(label,fieldset,.fields,.row,.material-options,.format-picks,.schedule-form-options){min-width:0;max-width:100%}
+#modal .tactile-plan .kicker{color:var(--muted);font-weight:650;text-transform:none;letter-spacing:.025em;overflow-wrap:anywhere;line-height:1.4;line-break:auto}
+#modal .tactile-plan .plan-step-rail{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%;height:5px}
+#modal .tactile-plan .plan-step-rail>span{border-radius:10px;background:var(--theme-secondary)}
+#modal .tactile-plan .plan-step-rail>span.complete{background:var(--theme-d,var(--theme-a))}
+#modal .tactile-plan .section-title{gap:12px;margin:6px 0 0;align-items:center}
+#modal .tactile-plan .section-title h3{font-size:1.1rem;line-height:1.35;margin:0}
+#modal .tactile-plan :is(.hint,p){line-height:1.5;overflow-wrap:anywhere}
+#modal .tactile-plan input:not([type=checkbox]):not([type=radio]),#modal .tactile-plan select{background:var(--theme-field,var(--theme-secondary));border:1px solid var(--line);box-shadow:none;min-height:46px;max-width:100%;width:100%}
+#modal .tactile-plan :is(.material-option,.choice,.quick-duration .btn){
+  min-height:48px;display:flex;align-items:center;gap:10px;color:var(--ink);
+  background:var(--theme-panel,var(--panel));border:1px solid var(--line);border-radius:12px;box-shadow:none;
+  min-width:0;padding:10px 12px;white-space:normal;overflow-wrap:anywhere
+}
+#modal .tactile-plan :is(.material-option,.choice)>input{flex:none;min-height:18px;width:18px;height:18px;accent-color:var(--theme-a);margin:0}
+#modal .tactile-plan :is(.material-option,.choice):has(input:checked),#modal .tactile-plan .quick-duration .btn[aria-pressed=true]{
+  background:var(--theme-secondary);color:var(--ink);border:2px solid var(--theme-d,var(--theme-a));padding:9px 11px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--theme-a) 14%,transparent)
+}
+#modal .tactile-plan .material-option[hidden]{display:none!important}
+#modal .tactile-plan .material-option span{min-width:0;line-height:1.35;overflow-wrap:anywhere}
+#modal .tactile-plan .material-option small{display:block;margin-top:4px;line-height:1.35;color:var(--muted)}
+#modal .tactile-plan .material-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px;max-height:290px;overflow:auto}
+#modal .tactile-plan .format-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+#modal .tactile-plan .format-picks>.choice{justify-content:flex-start;font-size:.92rem}
+#modal .tactile-plan .quick-duration>.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#modal .tactile-plan .quick-duration .btn{justify-content:center;min-height:45px}
+#modal .tactile-plan #plan-source-summary{margin:0;font-size:.87rem;color:var(--muted)}
+#modal .tactile-plan .schedule-form-options{background:transparent;border:1px solid var(--line);border-radius:13px;padding:8px 12px;box-shadow:none}
+#modal .tactile-plan .schedule-form-options>summary{min-height:43px;line-height:1.35;font-size:.95rem;gap:7px}
+#modal .tactile-plan .schedule-form-options>summary span{white-space:normal;overflow-wrap:anywhere}
+#modal .tactile-plan .schedule-form-options ul{padding-inline-start:20px;margin-block:4px 8px;line-height:1.55;overflow-wrap:anywhere}
+#modal .tactile-plan :is(.schedule-timing-slot,.plan-edit,.schedule-change-summary,.schedule-reminder-summary){border:1px solid var(--line);background:var(--theme-panel);border-radius:14px;padding:16px;box-shadow:none}
+#modal .tactile-plan .actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:15px;margin:4px 0 0}
+#modal .tactile-plan .actions .btn{min-height:46px;white-space:normal;line-height:1.3}
+#modal .tactile-plan .actions .primary{min-width:min(155px,100%)}
+#modal .tactile-plan :is(.material-option,.choice):focus-within,#modal .tactile-plan :is(button,input,select,summary):focus-visible{outline:2px solid var(--theme-a);outline-offset:3px}
+#modal:has(input[name=plan]) .guide,#modal:has(.schedule-reminder-summary) .schedule-reminder-summary{background:var(--theme-panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:none}
+#modal:has(input[name=plan]) .material-options{gap:8px;max-height:270px}
+@media(max-width:760px){
+ #main .schedule-refined{grid-template-columns:1fr;gap:18px}
+ #main .schedule-refined>.schedule-selected,#main .schedule-refined>.schedule-month{grid-column:1;grid-row:auto}
+ #main .schedule-page .schedule-heading{align-items:flex-start}
+ #main .schedule-page .schedule-heading>.row{width:100%}
+ #main .schedule-page .schedule-calendar-options{grid-template-columns:1fr}
+ #main .schedule-page .schedule-calendar-options>.btn{justify-self:start}
+ #main .schedule-page .schedule-month .grid{gap:4px}
+ #main .schedule-page .schedule-month .day{min-height:44px}
+ #modal .tactile-plan .material-options{grid-template-columns:1fr}
+ #modal .tactile-plan .format-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+ #main .schedule-page .schedule-month{padding:12px}
+ #main .schedule-page .schedule-month .grid{gap:2px}
+ #main .schedule-page .schedule-month .day{border-radius:7px}
+ #modal .tactile-plan .quick-duration>.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #modal .tactile-plan .format-picks{grid-template-columns:1fr}
+ #modal .tactile-plan .actions .primary{flex:1}
+}
+@media(forced-colors:active){
+ #main .schedule-page .schedule-month .day.chosen,#modal .tactile-plan :is(.choice,.material-option):has(input:checked),#modal .tactile-plan .quick-duration .btn[aria-pressed=true]{border:2px solid Highlight}
+ #main .schedule-page :is(button,input,summary):focus-visible,#modal .tactile-plan :is(button,input,select,summary):focus-visible{outline-color:Highlight}
+}

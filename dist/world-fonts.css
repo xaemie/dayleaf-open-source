@@ -1,0 +1,47 @@
+/* Day Leaf world typefaces: locally built OFL derivatives. No remote requests. */
+@font-face{font-family:'Vein Sans';src:url('vendor/fonts/worlds/VeinSans-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Vein Sans';src:url('vendor/fonts/worlds/VeinSans-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Prismata';src:url('vendor/fonts/worlds/Prismata-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Prismata';src:url('vendor/fonts/worlds/Prismata-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Orbit Soft';src:url('vendor/fonts/worlds/OrbitSoft-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Orbit Soft';src:url('vendor/fonts/worlds/OrbitSoft-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Jadecut';src:url('vendor/fonts/worlds/Jadecut-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Jadecut';src:url('vendor/fonts/worlds/Jadecut-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Magnetica';src:url('vendor/fonts/worlds/Magnetica-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Magnetica';src:url('vendor/fonts/worlds/Magnetica-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Drawer Sans';src:url('vendor/fonts/worlds/DrawerSans-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Drawer Sans';src:url('vendor/fonts/worlds/DrawerSans-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Inkbud';src:url('vendor/fonts/worlds/Inkbud-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Inkbud';src:url('vendor/fonts/worlds/Inkbud-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Softgrain';src:url('vendor/fonts/worlds/Softgrain-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Softgrain';src:url('vendor/fonts/worlds/Softgrain-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Papercurve';src:url('vendor/fonts/worlds/Papercurve-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Papercurve';src:url('vendor/fonts/worlds/Papercurve-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Pagefold';src:url('vendor/fonts/worlds/Pagefold-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Pagefold';src:url('vendor/fonts/worlds/Pagefold-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Silkline';src:url('vendor/fonts/worlds/Silkline-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Silkline';src:url('vendor/fonts/worlds/Silkline-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Threadform';src:url('vendor/fonts/worlds/Threadform-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Threadform';src:url('vendor/fonts/worlds/Threadform-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Pearlform';src:url('vendor/fonts/worlds/Pearlform-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Pearlform';src:url('vendor/fonts/worlds/Pearlform-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Glaze';src:url('vendor/fonts/worlds/Glaze-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Glaze';src:url('vendor/fonts/worlds/Glaze-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Fernprint';src:url('vendor/fonts/worlds/Fernprint-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Fernprint';src:url('vendor/fonts/worlds/Fernprint-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+html[data-design-world='emerald-glass']{--world-font:'Vein Sans';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='light-prism']{--world-font:'Prismata';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='obsidian-observatory']{--world-font:'Orbit Soft';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='jade-dominoes']{--world-font:'Jadecut';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='magnetic-desk']{--world-font:'Magnetica';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='secret-drawer']{--world-font:'Drawer Sans';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='ink-garden']{--world-font:'Inkbud';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='leaf-leather']{--world-font:'Softgrain';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='paper-theatre']{--world-font:'Papercurve';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='living-book']{--world-font:'Pagefold';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='silk-current']{--world-font:'Silkline';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='emerald-stitch']{--world-font:'Threadform';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='pearl-garden']{--world-font:'Pearlform';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='botanical-porcelain']{--world-font:'Glaze';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world='pressed-nature']{--world-font:'Fernprint';--sans:var(--world-font),'Glacial Indifference',Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
+html[data-design-world]{--sans:var(--world-font,"Glacial Indifference"),"Glacial Indifference",Arial,sans-serif;--serif:var(--sans);font-family:var(--sans)}
