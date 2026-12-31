@@ -9,7 +9,7 @@ const scope='https://dayleaf.test/'
 function worker(){
  const listeners={},cacheLog=[],fetchLog=[]
  let offline=false
- let response=new Response('<html><meta name="dayleaf-build" content="0.9.8"></html>',{status:200})
+ let response=new Response('<html><meta name="dayleaf-build" content="0.9.9"></html>',{status:200})
  const saved={id:'coherent-cache'}
  const cache={match:async()=>saved,put:async(request)=>cacheLog.push(request.url),addAll:async requests=>cacheLog.push(...requests.map(r=>[r.url,r.cache]))}
  vm.runInNewContext(read('sw.js'),{
@@ -22,14 +22,14 @@ function worker(){
 }
 test('cached matching shell starts immediately; a different version never receives older cached executable code',async()=>{
  const w=worker()
- assert.equal((await w.request('app.js?v=0.9.8')).id,'coherent-cache')
+ assert.equal((await w.request('app.js?v=0.9.9')).id,'coherent-cache')
  assert.equal(w.fetchLog.length,0)
  assert.equal((await w.request('app.js?v=99.9.9')).status,200)
  assert.equal(w.fetchLog.length,1)
  assert.equal(w.cacheLog.length,0)
  w.setOffline()
  await assert.rejects(w.request('app.js?v=99.9.9'))
- assert.equal((await w.request('app.js?v=0.9.8')).id,'coherent-cache')
+ assert.equal((await w.request('app.js?v=0.9.9')).id,'coherent-cache')
  assert.equal((await w.request('','navigate')).id,'coherent-cache')
 })
 test('a new HTML release is delivered online but never replaces an older workerâ€™s complete offline shell',async()=>{
@@ -37,8 +37,8 @@ test('a new HTML release is delivered online but never replaces an older workerâ
  w.setResponse('99.9.9')
  assert.match(await (await w.request('','navigate')).text(),/99\.9\.9/)
  assert.equal(w.cacheLog.length,0)
- w.setResponse('0.9.8')
- assert.match(await (await w.request('','navigate')).text(),/0\.9\.8/)
+ w.setResponse('0.9.9')
+ assert.match(await (await w.request('','navigate')).text(),/0\.9\.9/)
  assert.equal(w.cacheLog.length,1)
  let install
  w.listeners.install({waitUntil:promise=>install=promise})

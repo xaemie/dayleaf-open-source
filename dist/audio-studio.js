@@ -219,7 +219,7 @@ async function audioWorkshopRender(w,file,segments){
   const block=e=>e.preventDefault();modal.addEventListener('cancel',block)
   const pieces=[],cues=[];let samples=0;const renderStarted=Date.now()
   let worker,retained=false
-  const makeWorker=()=>new Worker(new URL('./vendor/kokoro/dayleaf-voice-worker.mjs?v=0.9.8',location.href),{type:'module'})
+  const makeWorker=()=>new Worker(new URL('./vendor/kokoro/dayleaf-voice-worker.mjs?v=0.9.9',location.href),{type:'module'})
   const attempt=(reuse,forceSingle)=>new Promise((resolve,reject)=>{
     const jobId=++voiceRenderSerial,started=Date.now()
     let settled=false,timer=null,stage='start',progress=0,lastActivity=started

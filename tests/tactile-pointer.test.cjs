@@ -26,7 +26,7 @@ test('pointer tracking updates once per frame, does not block controls and clear
 test('tactile assets use the same release cache and exclude quiet, disabled controls',()=>{
  const html=read('index.html'),sw=read('sw.js'),js=read('tactile-buttons.js')
  for(const file of ['worlds-tactile.css','worlds-tactile-explorer-planner.css','worlds-tactile-maker-storyteller.css','worlds-tactile-original.css','tactile-buttons.js']){
-  assert.ok(html.includes(file+'?v=0.9.8'))
+  assert.ok(html.includes(file+'?v=0.9.9'))
   assert.ok(sw.includes("'./"+file+"'"))
  }
  assert.match(js,/not\(\.layout-menu-body \.btn\)/)

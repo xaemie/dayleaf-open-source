@@ -225,6 +225,9 @@ function card(s,day,isNext=false) {
 function canHaveBookCover(m){return !!m?.file&&(/\.(epub|pdf)$/i.test(m.filename||'')||['application/epub+zip','application/pdf'].includes(m.mime))}
 function bookDisplayTitle(m){return canHaveBookCover(m)&&typeof DayleafBookMetadata!=='undefined'?DayleafBookMetadata.title(m):m.title}
 function bookDisplayAuthor(m){return canHaveBookCover(m)?(typeof DayleafBookMetadata!=='undefined'?DayleafBookMetadata.byline(m):(m.author||'Author not listed')):''}
+// Compact captions are only used on book shelves, never the source record or reader.
+function bookShelfTitle(m){const title=bookDisplayTitle(m);return canHaveBookCover(m)&&typeof DayleafBookMetadata!=='undefined'?DayleafBookMetadata.shortTitle(title):title}
+function bookShelfAccessAttrs(m,prefix=''){if(!canHaveBookCover(m))return '';const full=typeof DayleafBookMetadata!=='undefined'?DayleafBookMetadata.accessLabel(m,prefix):prefix+bookDisplayTitle(m)+' — '+bookDisplayAuthor(m);return ' data-book-meta-access-id="'+esc(m.id)+'" data-book-meta-access-prefix="'+esc(prefix)+'" aria-label="'+esc(full)+'" title="'+esc(full)+'"'}
 function bookTitleAttrs(m){return canHaveBookCover(m)?' data-book-meta-title="'+esc(m.id)+'"':''}
 function bookAuthorAttrs(m){return canHaveBookCover(m)?' data-book-meta-author="'+esc(m.id)+'"':''}
 // Generic material type illustrations (not book covers). The real local
@@ -243,9 +246,9 @@ function sourceRow(m,shelf=false) {
     const status=libraryMaterialState(m),icon=materialTypeArt(m)
     const cover=shelf&&canHaveBookCover(m)?`<span class="book-cover-slot library-cover" aria-hidden="true" data-book-cover-id="${esc(m.id)}">${icon}</span>`:icon
     const readBook=shelf&&canHaveBookCover(m)&&typeof readerEligible==='function'&&readerEligible(m)
-    return `<button class="source-row library-source-row" data-act="${readBook?'openReader':'source'}" data-id="${esc(m.id)}">
+    return `<button class="source-row library-source-row" data-act="${readBook?'openReader':'source'}" data-id="${esc(m.id)}"${shelf?bookShelfAccessAttrs(m,readBook?'Read ':'Details for '):''}>
       ${cover}
-      <span class="library-source-copy"><strong class="library-book-title"${bookTitleAttrs(m)}>${esc(bookDisplayTitle(m))}</strong>${canHaveBookCover(m)?`<small class="library-book-authors"${bookAuthorAttrs(m)}>${esc(bookDisplayAuthor(m))}</small>`:''}<small class="library-book-format">${esc(D.kinds[m.kind])} · ${esc(meta)}</small></span>
+      <span class="library-source-copy"><strong class="library-book-title"${bookTitleAttrs(m)}${shelf&&canHaveBookCover(m)?' data-book-meta-short':''}>${esc(shelf?bookShelfTitle(m):bookDisplayTitle(m))}</strong>${canHaveBookCover(m)?`<small class="library-book-authors"${bookAuthorAttrs(m)}>${esc(bookDisplayAuthor(m))}</small>`:''}<small class="library-book-format">${esc(D.kinds[m.kind])} · ${esc(meta)}</small></span>
       <span class="library-status ${status.ready?'library-ready':'library-pending'}">${readBook?(m.readerState?'Continue reading':'Read book'):esc(status.label)}</span>${I('right',16)}
     </button>`
   }

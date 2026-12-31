@@ -37,7 +37,7 @@ window.DayleafBoot=(()=>{
   slow=setTimeout(()=>show('Opening Day Leaf…'),500)
   watchdog=setTimeout(()=>show('Day Leaf is taking longer than expected. Check your connection or browser storage and try again.',true),12000)
   document.addEventListener('error',event=>{
-    if(event.target?.tagName==='SCRIPT'&&event.target.src.includes('v=0.9.8'))show('A Day Leaf file could not load. Try again; your saved work is not changed.',true)
+    if(event.target?.tagName==='SCRIPT'&&event.target.src.includes('v=0.9.9'))show('A Day Leaf file could not load. Try again; your saved work is not changed.',true)
   },true)
   return {complete}
 })()

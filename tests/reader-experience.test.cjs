@@ -2,7 +2,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const read=n=>fs.readFileSync(path.join(__dirname,'../dist',n),'utf8');
 test('immersive reader integrates offline script and preserves existing exact location, notes and modes',()=>{
  const r=read('reader.js'),sw=read('sw.js'),ix=read('index.html'),ui=read('reader-experience.js');
- assert.match(ix,/reader-experience\.js\?v=0\.9\.8/);assert.match(sw,/\.\/reader-experience\.js/);
+ assert.match(ix,/reader-experience\.js\?v=0\.9\.9/);assert.match(sw,/\.\/reader-experience\.js/);
  for(const hook of ['mount','dispose','update'])assert.ok(r.includes('DayleafReadingExperience.'+hook));
  assert.match(r,/mode:r\.book\.mode,places/);assert.match(r,/persist\(r,\{notes\}\)/);
  assert.match(ui,/bookmarks:found\?all\.filter/);assert.match(ui,/appearance:\{\.\.\.r\.appearance\}/);assert.match(ui,/AbortController/);

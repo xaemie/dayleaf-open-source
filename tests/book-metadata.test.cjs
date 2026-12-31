@@ -54,3 +54,40 @@ test('learner corrections can match printed cover exactly without overwriting th
 test('generic PDF Info defaults are not claimed as actual cover details',()=>{
  assert.deepEqual(M.pdfFields({info:{Title:'untitled',Author:'anonymous'}}),{format:'pdf',title:'',authors:[]})
 })
+
+test('Short shelf titles preserve meaningful main titles, punctuation, short titles and word boundaries',()=>{
+ assert.equal(M.shortTitle('The Habit Loop: How to Build Better Habits'),'The Habit Loop')
+ assert.equal(M.shortTitle('Sapiens: A Brief History of Humankind'),'Sapiens')
+ assert.equal(M.shortTitle('Part IV: A New Dawn'),'Part IV: A New Dawn')
+ assert.equal(M.shortTitle('4:30 in the morning'),'4:30 in the morning')
+ assert.equal(M.shortTitle('One — Two'),'One — Two')
+ assert.equal(M.shortTitle('A little book'),'A little book')
+ assert.equal(M.shortTitle('   '),'Untitled material')
+ const long='The important things to remember when you are creating a beautiful and meaningful learning space for everyone'
+ const short=M.shortTitle(long,58)
+ assert.ok(short.endsWith('…'));assert.ok([...short].length<=58)
+ assert.ok(long.startsWith(short.slice(0,-1)));assert.equal(long[short.slice(0,-1).length],' ')
+ assert.equal(M.shortTitle('🧑‍🎓'.repeat(70),16).endsWith('…'),true)
+ const record={id:'record',file:true,filename:'book.epub',title:'saved name',bookMetadata:{format:'epub',title:long,authors:['Actual Author']}}
+ assert.equal(M.title(record),long);assert.equal(M.accessLabel(record,'Read '),'Read '+long+' — Actual Author')
+ assert.ok(M.searchText(record).includes(long));assert.equal(record.title,'saved name')
+})
+test('Book metadata hydration keeps shelf caption short but full aria-label and full non-shelf title',()=>{
+ const m={id:'hydrated',file:true,filename:'hydrated.epub',title:'old',bookMetadata:{format:'epub',title:'The Archive: An Illustrated History',authors:['Original Writer']}}
+ const short={dataset:{bookMetaTitle:m.id},hasAttribute:k=>k==='data-book-meta-title'||k==='data-book-meta-short'}
+ const long={dataset:{bookMetaTitle:m.id},hasAttribute:k=>k==='data-book-meta-title'}
+ const access={dataset:{bookMetaAccessId:m.id,bookMetaAccessPrefix:'Read '},setAttribute(k,v){this[k]=v}}
+ const container={querySelectorAll(selector){return selector==='[data-book-meta-title],[data-book-meta-author]'?[short,long]:selector==='[data-book-meta-access-id]'?[access]:[short,long]}}
+ M.refresh(container,[m]);M.clear()
+ assert.equal(short.textContent,'The Archive');assert.equal(short.title,'The Archive: An Illustrated History')
+ assert.equal(long.textContent,'The Archive: An Illustrated History')
+ assert.equal(access['aria-label'],'Read The Archive: An Illustrated History — Original Writer')
+})
+
+test('Only the actual shelf row uses shortened book captions and exposes complete accessible title',()=>{
+ const app=require('node:fs').readFileSync(require('node:path').join(__dirname,'../dist/app.js'),'utf8')
+ assert.match(app,/shelf\?bookShelfTitle\(m\):bookDisplayTitle\(m\)/)
+ assert.match(app,/shelf&&canHaveBookCover\(m\)\?' data-book-meta-short'/)
+ assert.match(app,/shelf\?bookShelfAccessAttrs\(m,/)
+ assert.match(app,/function bookDisplayTitle\(m\).*DayleafBookMetadata.title\(m\)/)
+})

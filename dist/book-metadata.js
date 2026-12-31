@@ -119,6 +119,33 @@ const DayleafBookMetadata=(()=>{
   function title(m){return clean(m?.bookCoverDetails?.title)||get(m)?.title||clean(m?.title)||clean(m?.filename)||'Untitled material'}
   function authors(m){const corrected=unique(Array.isArray(m?.bookCoverDetails?.authors)?m.bookCoverDetails.authors:[]),real=get(m)?.authors||[];return corrected.length?corrected:real.length?real:unique([m?.author])}
   function byline(m){const names=authors(m);return names.length?names.join(', '):'Author not listed'}
+  // Shorten only the visual shelf caption. The source title, metadata,
+  // file, full-name search and reader always retain every original word.
+  let shelfSegmenter
+  function shortTitle(value,max=60){
+    const full=clean(value)||'Untitled material'
+    const limit=Math.max(16,Math.min(80,Number.isFinite(max)?Math.floor(max):60))
+    // A genuine descriptive subtitle usually follows a spaced colon, or a
+    // long title uses a separated dash. Do not break times, URLs or words.
+    const colon=full.search(/:\s+(?=\S)/u)
+    const dash=full.length>limit?full.search(/\s+[—–]\s+(?=\S)/u):-1
+    const cut=[colon,dash].filter(n=>n>=4).sort((a,b)=>a-b)[0]
+    const prefix=cut!==undefined?full.slice(0,cut).trim():''
+    const main=prefix&&/[\p{L}]/u.test(prefix)&&!/^(?:part|book|volume|chapter)\s+[\divxlc]+$/iu.test(prefix)?prefix:full
+    if(main.length<=limit)return main
+    const chars=[]
+    const segments=typeof Intl!=='undefined'&&typeof Intl.Segmenter==='function'?(shelfSegmenter||=(new Intl.Segmenter(undefined,{granularity:'grapheme'}))).segment(main):main
+    for(const item of segments){
+      chars.push(typeof item==='string'?item:item.segment)
+      if(chars.length>limit)break
+    }
+    if(chars.length<=limit)return main
+    const head=chars.slice(0,limit-1).join('').trimEnd()
+    const boundary=head.lastIndexOf(' ')
+    const readable=boundary>=Math.floor(head.length*.57)?head.slice(0,boundary):head
+    return readable.replace(/[\s,;:—–-]+$/u,'')+'…'
+  }
+  function accessLabel(m,prefix=''){return prefix+title(m)+' — '+byline(m)}
   function searchText(m){return eligible(m)?unique([title(m),...authors(m),get(m)?.title,...(get(m)?.authors||[])]).join(' '):''}
   function paint(container,materials){
     if(!container)return
@@ -127,8 +154,14 @@ const DayleafBookMetadata=(()=>{
       const m=byId.get(el.dataset.bookMetaTitle??el.dataset.bookMetaAuthor)
       if(!m||!eligible(m))continue
       const actual=get(m),isTitle=el.hasAttribute('data-book-meta-title')
-      el.textContent=isTitle?title(m):byline(m)
-      el.title=isTitle?(clean(m.bookCoverDetails?.title)?'Title corrected by you':actual?.title?'Title from the original file':'Original title unavailable; showing the library title'):(m.bookCoverDetails?.authors?.length?'Authors corrected by you':actual?.authors.length?'Authors from the original file':clean(m.author)?'Author entered in the library':'Author not listed in the file')
+      const short=isTitle&&el.hasAttribute('data-book-meta-short')
+      el.textContent=isTitle?(short?shortTitle(title(m)):title(m)):byline(m)
+      el.title=isTitle?(short?title(m):clean(m.bookCoverDetails?.title)?'Title corrected by you':actual?.title?'Title from the original file':'Original title unavailable; showing the library title'):(m.bookCoverDetails?.authors?.length?'Authors corrected by you':actual?.authors.length?'Authors from the original file':clean(m.author)?'Author entered in the library':'Author not listed in the file')
+    }
+    for(const el of container.querySelectorAll('[data-book-meta-access-id]')){
+      const m=byId.get(el.dataset.bookMetaAccessId);if(!m||!eligible(m))continue
+      const full=accessLabel(m,el.dataset.bookMetaAccessPrefix||'')
+      el.setAttribute('aria-label',full);el.title=full
     }
   }
   function clear(){
@@ -168,6 +201,6 @@ const DayleafBookMetadata=(()=>{
     }finally{running=false}
   }
   if(typeof window!=='undefined')window.addEventListener('pagehide',clear)
-  return {clean,eligible,epubFields,epubMetadata,pdfFields,readFile,get,title,authors,byline,searchText,refresh,clear}
+  return {clean,eligible,epubFields,epubMetadata,pdfFields,readFile,get,title,authors,byline,shortTitle,accessLabel,searchText,refresh,clear}
 })()
 if(typeof module!=='undefined')module.exports=DayleafBookMetadata

@@ -2,7 +2,7 @@
 
 A local-first learning studio for books, notes and recordings. Day Leaf helps you decide what to study next, read your own documents, practise what you have learned and plan lessons without sending your library to a cloud service by default.
 
-> Public source edition of v0.9.8. The private edition is maintained separately.
+> Public source edition of v0.9.9. The private edition is maintained separately.
 
 ## Get started
 

@@ -1,6 +1,6 @@
 {
   "name": "dayleaf",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "private": false,
   "description": "A private local-first study studio, evidence library and NotebookLM lesson planner.",
   "scripts": {
