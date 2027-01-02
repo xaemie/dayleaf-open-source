@@ -4,6 +4,11 @@ A local-first learning studio for books, notes and recordings. Day Leaf helps yo
 
 > Public source edition of v0.9.9. The private edition is maintained separately.
 
+## Try Day Leaf
+
+- [Open the live learning studio](https://dayleaf-study-studio.gardenelephant6.chatgpt.site/) — the hosted application.
+- [See the newer public code preview (v0.11.23)](https://github.com/xaemie/dayleaf-open-source/tree/v0.11.23-public-preview) — a separate audited preview branch. See its [release notes](https://github.com/xaemie/dayleaf-open-source/blob/v0.11.23-public-preview/RELEASE-v0.11.23.md) for differences from the hosted studio and test status. The stable main branch remains v0.9.9.
+
 ## Get started
 
 1. Extract or clone the approved source release.
