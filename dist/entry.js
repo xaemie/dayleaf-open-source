@@ -1,22 +1,11 @@
-// A single non-sensitive preference makes the initial paint match the saved route.
-// IndexedDB is still the authority: the real profile is checked before showing data.
+// The initial paint uses the single approved shared appearance. A saved profile
+// picks learning activities, never a different palette. Existing data is unchanged.
 try {
-  const initialWorlds={
-    explorer:['emerald-glass','light-prism','obsidian-observatory'],
-    planner:['jade-dominoes','magnetic-desk','secret-drawer'],
-    maker:['ink-garden','leaf-leather','paper-theatre'],
-    storyteller:['living-book','silk-current','emerald-stitch'],
-    original:['pearl-garden','botanical-porcelain','pressed-nature']
-  }
   const root=document.documentElement
-  root.dataset.designWorld=initialWorlds.original[0]
-  if(localStorage.getItem('dayleaf-has-profile')==='1'){
-    root.classList.add('known-learner')
-    const savedTheme=localStorage.getItem('dayleaf-learning-group'),theme=Object.hasOwn(initialWorlds,savedTheme)?savedTheme:'original'
-    const savedWorld=localStorage.getItem('dayleaf-world')
-    root.dataset.learningTheme=theme
-    root.dataset.designWorld=initialWorlds[theme].includes(savedWorld)?savedWorld:initialWorlds[theme][0]
-  }
+  root.classList.add('glossy')
+  root.dataset.designWorld='glossy-emerald'
+  root.dataset.learningTheme='glossy'
+  if(localStorage.getItem('dayleaf-has-profile')==='1')root.classList.add('known-learner')
 }catch{}
 
 // Only the real stored profile can decide which screen is shown. This lightweight
@@ -37,7 +26,7 @@ window.DayleafBoot=(()=>{
   slow=setTimeout(()=>show('Opening Day Leaf…'),500)
   watchdog=setTimeout(()=>show('Day Leaf is taking longer than expected. Check your connection or browser storage and try again.',true),12000)
   document.addEventListener('error',event=>{
-    if(event.target?.tagName==='SCRIPT'&&event.target.src.includes('v=0.9.9'))show('A Day Leaf file could not load. Try again; your saved work is not changed.',true)
+    if(event.target?.tagName==='SCRIPT'&&event.target.src.includes('v=0.11.23'))show('A Day Leaf file could not load. Try again; your saved work is not changed.',true)
   },true)
   return {complete}
 })()

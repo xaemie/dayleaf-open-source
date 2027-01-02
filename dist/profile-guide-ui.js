@@ -3,7 +3,7 @@ function profileVideoPlayer(type,kind){
  if(typeof DayleafVideoAssets==='undefined'||!DayleafVideoAssets.includes(key))return ''
  const title=kind==='intro'?'Watch your introduction':'Watch how to use your studio'
  const desc=kind==='intro'?'Meet your learning style and its personal space.':'Follow a guided tour of the real controls and learning steps.'
- return '<section class="studio-video"><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p><video controls preload="none" playsinline poster="'+esc(key)+'-poster.jpg" aria-label="'+esc(title)+'"><source src="'+esc(key)+'.mp4" type="video/mp4"><track kind="captions" src="'+esc(key)+'.vtt" srclang="en" label="English captions">Your browser can download this video instead.</video><a class="btn text" href="'+esc(key)+'.mp4" download="'+esc(key)+'.mp4">'+I('download',16)+' Download video</a></section>'
+ return '<section class="studio-video"><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p><button type="button" class="studio-preview" data-act="playGuideVideo" aria-label="'+esc(title)+'"><img src="'+esc(kind==='intro'?'artwork/material-video.webp':'artwork/material-notes.webp')+'" alt="" width="160" height="160"><span>Play video</span></button><video hidden controls preload="none" playsinline aria-label="'+esc(title)+'"><source src="'+esc(key)+'.mp4" type="video/mp4"><track kind="captions" src="'+esc(key)+'.vtt" srclang="en" label="English captions">Your browser can download this video instead.</video><a class="btn text" href="'+esc(key)+'.mp4" download="'+esc(key)+'.mp4">'+I('download',16)+' Download video</a></section>'
 }
 function profileVideos(type){
  const intro=profileVideoPlayer(type,'intro'),nav=profileVideoPlayer(type,'navigation')
@@ -20,4 +20,13 @@ function profileStudioGuide(){
    '<div class="studio-guide-steps">'+g.steps.map(([title,copyText])=>'<section><h3>'+esc(title)+'</h3><p>'+esc(copyText)+'</p></section>').join('')+'</div>'+
    foot(button('close','Back to Today'),button(g.act,({connectionPick:'Find connections',weekPlan:'Plan my week',new:'Make my first lesson',library:'Open my library'})[g.act]||g.action,'sparkle','primary')),null,true)
 }
-Object.assign(actions,{profileStudioGuide})
+function playGuideVideo(trigger){
+ const player=trigger.nextElementSibling
+ if(!player||player.tagName!=='VIDEO')return
+ for(const item of document.querySelectorAll('.studio-video video'))if(item!==player)item.pause()
+ trigger.hidden=true
+ player.hidden=false
+ player.focus({preventScroll:true})
+ player.play().catch(()=>{ /* Leave native controls and the download link available. */ })
+}
+Object.assign(actions,{profileStudioGuide,playGuideVideo})

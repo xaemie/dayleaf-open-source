@@ -1,0 +1,245 @@
+/* January Schedule / Progress: quiet agenda, one week at a glance, and actual lesson counts.
+   Uses existing study-profile colors and fonts. Add after the gallery stylesheets. */
+html:root #main .january-schedule {
+  --jan-accent:var(--theme-a,var(--green));
+  --jan-line:color-mix(in srgb,var(--ink),transparent 78%);
+  max-width:1260px;
+  gap:clamp(20px,3.5vw,40px);
+}
+html[data-design-world]:root #main .january-schedule .schedule-heading {
+  padding-bottom:clamp(20px,4.2vw,55px);
+  border-bottom:1px solid var(--jan-line);
+}
+html:root #main .january-schedule .schedule-heading h1,
+html:root #main:has(.january-progress-overview) .progress-head h1 {
+  font-family:var(--serif,Georgia,serif);
+  font-size:clamp(2.45rem,5.1vw,4.55rem);
+  letter-spacing:-.045em;
+  line-height:1.1;
+  font-weight:500;
+  margin:0;
+}
+html:root #main .january-schedule .schedule-heading>.row {
+  width:auto; flex:0 0 auto; min-width:0; display:flex;
+}
+html:root #main .january-schedule .schedule-heading>.row .btn {
+  white-space:nowrap; min-height:48px; padding-inline:clamp(10px,2vw,24px);
+}
+html:root #main .january-schedule .schedule-heading .leaf-button .sprig {display:inline-flex}
+html[data-design-world]:root #main .january-schedule .jan-schedule-grid {
+  grid-template-columns:minmax(0,1.53fr) minmax(0,.87fr);
+  gap:clamp(32px,5.5vw,78px);
+  align-items:start;
+}
+html[data-design-world]:root #main .january-schedule .jan-schedule-grid::after {display:none}
+html:root #main .january-schedule .jan-schedule-grid>.schedule-selected {
+  grid-column:1; grid-row:1; min-width:0;
+}
+html:root #main .january-schedule .jan-schedule-side {
+  min-width:0; position:relative;
+}
+html:root #main .january-schedule .jan-monthtools {
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  align-items:start; gap:10px;
+  margin-bottom:clamp(12px,2vw,24px);
+}
+html:root #main .january-schedule .jan-monthtools:has(.schedule-month[open]) {grid-template-columns:minmax(0,1fr)}
+html:root #main .january-schedule .schedule-month-summary {
+  font-family:var(--serif,Georgia,serif); font-size:clamp(1.45rem,2.7vw,2rem)!important;
+  display:flex; justify-content:flex-start; align-items:center; gap:12px; min-height:44px;
+  color:var(--ink)!important; padding:0; margin:0 0 8px; list-style:none; border:none!important; background:transparent!important; box-shadow:none!important;
+}
+html:root #main .january-schedule .schedule-month-summary strong {font:inherit; letter-spacing:-.025em}
+html:root #main .january-schedule .schedule-month-summary::before {display:none}
+html:root #main .january-schedule .schedule-month-summary::after {
+  display:block; content:""; width:9px; height:9px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-3px); margin-left:4px;
+}
+html:root #main .january-schedule .schedule-month[open]>.schedule-month-summary::after {transform:rotate(225deg)}
+html:root #main .january-schedule .schedule-month-summary::-webkit-details-marker {display:none}
+html:root #main .january-schedule .jan-week-nav {
+  display:flex; gap:2px; justify-content:flex-end; align-items:center; flex-wrap:nowrap;
+}
+html:root #main .january-schedule :is(.jan-week-nav .btn,.jan-week-day) {
+  border:0!important; box-shadow:none!important; text-shadow:none!important; min-height:44px;
+}
+html:root #main .january-schedule .jan-week-nav .btn {
+  color:var(--jan-accent)!important; background:transparent!important; border-radius:12px; padding:6px 10px!important;
+}
+html:root #main .january-schedule .jan-week-nav .iconbtn {min-width:44px;width:44px}
+html:root #main .january-schedule .jan-week-strip {
+  display:grid; grid-template-columns:repeat(7,minmax(44px,1fr)); gap:clamp(3px,1.5vw,16px);
+  margin:0 0 clamp(24px,3.8vw,40px); padding:3px 0 7px; overflow:auto;
+}
+html:root #main .january-schedule .jan-week-day {
+  display:grid; justify-items:center; align-content:center; width:100%; min-width:44px;
+  min-height:clamp(66px,6.4vw,91px); padding:8px 2px; border-radius:999px;
+  color:var(--ink); background:color-mix(in srgb,var(--ink) 4%,transparent)!important;
+  cursor:pointer; gap:5px;
+}
+html:root #main .january-schedule .jan-week-day span {font-size:.79rem;color:var(--muted)}
+html:root #main .january-schedule .jan-week-day strong {font-size:1.16rem;line-height:1.25;font-weight:650;color:inherit}
+html:root #main .january-schedule .jan-week-day.chosen {
+  background:linear-gradient(150deg,color-mix(in srgb,var(--jan-accent),white 28%),var(--jan-accent))!important;
+  color:var(--theme-ink,#122611)!important;
+}
+html:root #main .january-schedule .jan-week-day.chosen span {color:inherit!important}
+html:root #main .january-schedule .jan-week-day.current:not(.chosen) {outline:1px solid var(--jan-accent);outline-offset:-3px}
+html:root #main .january-schedule .jan-week-day:focus-visible {outline:2px solid var(--jan-accent);outline-offset:-1px}
+html:root #main .january-schedule .schedule-date-label {
+  margin:0 0 14px; align-items:center; flex-wrap:wrap; gap:6px 16px;
+}
+html:root #main .january-schedule .schedule-date-label h2 {
+  font-family:var(--serif,Georgia,serif); font-size:clamp(1.46rem,2.35vw,1.9rem);
+  line-height:1.23; margin:0; letter-spacing:-.03em;
+}
+html:root #main .january-schedule .jan-zone {font-size:.82rem;color:var(--muted)}
+html:root #main .january-schedule .schedule-agenda-row {gap:8px;padding:9px 0}
+html:root #main .january-schedule .schedule-agenda-row .agenda {
+  display:grid; grid-template-columns:minmax(41px,clamp(44px,5vw,77px)) 43px minmax(0,1fr);
+  gap:clamp(6px,1.4vw,18px); padding:4px 0!important; min-height:70px;
+}
+html:root #main .january-schedule .schedule-agenda-row .gallery-agenda-time {
+  white-space:normal; color:var(--ink); font-weight:600;font-size:.88rem;
+}
+html:root #main .january-schedule .schedule-agenda-row .gallery-agenda-title {
+  border:0!important;padding:0!important;gap:4px; min-width:0; align-self:center;
+}
+html:root #main .january-schedule .schedule-agenda-row .gallery-agenda-title strong {font-size:clamp(.91rem,1.2vw,1.11rem);line-height:1.3}
+html:root #main .january-schedule .schedule-agenda-row .gallery-agenda-title small {line-height:1.4;font-size:.83rem;white-space:normal}
+html:root #main .january-schedule .jan-agenda-cover {display:grid;place-items:center;width:43px;height:66px;min-width:0;position:relative;filter:none!important}
+html:root #main .january-schedule .jan-agenda-cover img {grid-area:1/1;display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;border-radius:2px;filter:none!important;box-shadow:none!important;background:transparent!important}
+html:root #main .january-schedule .jan-agenda-cover .badge {grid-area:1/1;width:100%;height:100%;background:none!important;box-shadow:none!important;border:0!important;min-width:0}
+html:root #main .january-schedule .jan-agenda-cover.has-book-cover .badge {visibility:hidden}
+html:root #main .january-schedule .schedule-agenda-row .schedule-move {
+  color:var(--jan-accent)!important;background:transparent!important;min-width:44px;min-height:44px;padding:6px 2px!important;font-weight:650;
+}
+html:root #main .january-schedule .schedule-capacity {
+  display:grid; gap:12px; margin:0 0 28px;padding:0!important;
+}
+html:root #main .january-schedule .schedule-capacity .kicker {color:var(--jan-accent);letter-spacing:.11em;text-transform:uppercase}
+html:root #main .january-schedule .schedule-capacity h2 {
+  font-family:var(--serif,Georgia,serif);font-weight:500;font-size:clamp(2rem,3.5vw,3.3rem);line-height:1.14;letter-spacing:-.04em;margin:0;
+}
+html:root #main .january-schedule .schedule-capacity p {margin:0; font-size:1rem}
+html:root #main .january-schedule .schedule-capacity progress {height:7px;width:100%;margin:10px 0 0}
+html:root #main .january-schedule .schedule-capacity small {font-size:.81rem;line-height:1.5;color:var(--muted)}
+html[data-design-world]:root #main .january-schedule .gallery-schedule-quick {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;border-top:1px solid var(--jan-line);padding:0;
+}
+html:root #main .january-schedule .gallery-schedule-quick>.btn,
+html:root #main .january-schedule .gallery-calendar-link {
+  min-height:64px;width:100%;padding:12px 0!important;border-bottom:1px solid var(--jan-line)!important;justify-content:flex-start;justify-self:stretch;
+}
+html:root #main .january-schedule .gallery-schedule-quick .btn {
+  color:var(--ink)!important;text-align:left;justify-content:flex-start;min-height:44px;gap:12px;font-size:1rem;
+}
+html:root #main .january-schedule .gallery-calendar-link {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;overflow-wrap:anywhere;
+}
+html:root #main .january-schedule .gallery-calendar-link .btn {flex:1 1 auto;min-width:0}
+html:root #main .january-schedule .gallery-calendar-link small {text-align:right;flex:0 1 auto}
+@media(min-width:761px){
+  html:root #main .january-schedule .jan-schedule-side::before {
+    content:"";position:absolute;inset-block:0;left:calc(-.5 * clamp(32px,5.5vw,78px));width:1px;background:var(--jan-line);pointer-events:none;
+  }
+}
+@media(max-width:760px){
+  html[data-design-world]:root #main .january-schedule .jan-schedule-grid {grid-template-columns:minmax(0,1fr);gap:26px}
+  html:root #main .january-schedule .jan-schedule-side {border-top:1px solid var(--jan-line);padding-top:22px}
+  html:root #main .january-schedule .schedule-heading>.row .sprig {display:none!important}
+  html:root #main .january-schedule .schedule-heading>.row .btn {font-size:.84rem}
+  html:root #main .january-schedule .schedule-capacity h2 {font-size:1.8rem}
+}
+@media(max-width:380px){
+  html:root #main .january-schedule .schedule-heading h1 {font-size:2.05rem}
+  html:root #main .january-schedule .schedule-heading>.row .btn {padding-inline:8px; gap:4px}
+  html:root #main .january-schedule .jan-monthtools {gap:4px;grid-template-columns:minmax(0,1fr) auto}
+  html:root #main .january-schedule .schedule-month-summary {font-size:1.18rem!important;gap:4px}
+  html:root #main .january-schedule .jan-week-nav .btn {padding-inline:4px!important;font-size:.83rem}
+  html:root #main .january-schedule .schedule-agenda-row .agenda {grid-template-columns:40px 34px minmax(0,1fr);gap:5px}
+  html:root #main .january-schedule .jan-agenda-cover {width:34px;height:54px}
+}
+/* Progress: one measured chart and one genuine, actionable next step. */
+html:root #main:has(.january-progress-overview) :is(.progress-head,.progress-nav,.gallery-progress-overview,.gallery-study-history,.gallery-study-details) {max-width:1260px}
+html:root #main:has(.january-progress-overview) .progress-head {
+  display:flex; flex-direction:row; align-items:center; justify-content:space-between; margin:0 auto clamp(18px,4.5vw,45px);gap:10px;
+}
+html:root #main:has(.january-progress-overview) .progress-head>.btn {
+  min-height:44px; padding-inline:0!important; color:var(--theme-a,var(--green)); font-size:clamp(.86rem,1.4vw,1rem);white-space:normal;
+}
+html:root #main:has(.january-progress-overview) .progress-nav {
+  display:flex;flex-wrap:wrap;align-items:center;gap:clamp(12px,2.8vw,34px);
+  border-bottom:1px solid color-mix(in srgb,var(--ink),transparent 78%)!important;
+  padding-bottom:3px;margin:0 auto clamp(24px,4vw,50px);
+}
+html:root #main .jan-review-period {margin:0 0 0 auto;display:inline-flex;align-items:center;min-width:0}
+html:root #main .jan-review-period select {height:44px;min-width:0;color:var(--ink)!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html:root #main .jan-visually-hidden {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+html:root #main .january-progress-overview .gallery-progress-chart h2 {
+  font-family:var(--serif,Georgia,serif);font-size:clamp(2rem,4.1vw,3.65rem);
+  letter-spacing:-.045em;font-weight:500;line-height:1.17;margin:16px 0 9px;
+}
+html:root #main .january-progress-overview .gallery-progress-chart h2 em {color:var(--theme-a,var(--green));font-weight:inherit}
+html:root #main .january-progress-overview .progress-overline {color:var(--theme-a,var(--green));letter-spacing:.12em}
+html:root #main .january-chart {overflow:visible;margin-top:28px!important}
+html:root #main .january-chart-long {overflow:auto hidden;max-width:100%;padding-bottom:9px}
+html:root #main .jan-chart-bars {
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,1.1vw,15px);list-style:none;margin:0;padding:24px 0 0;
+}
+html:root #main .january-chart-long .jan-chart-bars {grid-template-columns:repeat(30,minmax(0,1fr));min-width:1140px}
+html:root #main .jan-chart-bars li {display:grid;justify-items:center;align-content:end;gap:9px;min-width:0}
+html:root #main .jan-bar-height {height:clamp(110px,14vw,175px);display:flex;align-items:flex-end;justify-content:center;width:100%}
+html:root #main .jan-bar-fill {
+  position:relative;width:78%;height:var(--bar-height);min-height:3px;border-radius:9px 9px 2px 2px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--theme-a,var(--green)) 86%,white),color-mix(in srgb,var(--theme-a,var(--green)) 80%,var(--surface)));
+}
+html:root #main .jan-bar-fill.is-zero {height:3px;min-height:3px;background:color-mix(in srgb,var(--ink) 35%,transparent);border-radius:2px}
+html:root #main .jan-bar-number {position:absolute;top:-25px;left:50%;transform:translateX(-50%);font-size:1rem;font-weight:650;font-variant-numeric:tabular-nums}
+html:root #main .jan-bar-day {color:var(--muted);font-size:.8rem;white-space:nowrap}
+html:root #main .jan-chart-hint {margin-top:8px}
+html:root #main .january-progress-next .jan-next-content {
+  display:grid; grid-template-columns:minmax(90px,.7fr) minmax(0,1.3fr); gap:clamp(14px,2.6vw,32px);align-items:center;margin-block:18px 12px;
+}
+html:root #main .january-progress-next .jan-next-content .progress-art {
+  height:auto!important;max-height:none!important;width:100%;margin:0!important;display:grid;place-items:center;
+}
+html:root #main .january-progress-next .jan-next-content .progress-art img {
+  width:100%!important;height:auto!important;max-height:200px!important;object-fit:contain;filter:none!important;box-shadow:none!important;background:none!important;
+}
+html:root #main .january-progress-next .jan-next-content h2 {
+  font-family:var(--serif,Georgia,serif);font-size:clamp(1.5rem,2.7vw,2.55rem);letter-spacing:-.03em;font-weight:500;line-height:1.2;margin:0 0 8px;overflow-wrap:anywhere;
+}
+html:root #main .january-progress-next .jan-next-content p {margin:0}
+html:root #main .january-progress-next .progress-hero-actions {margin-top:16px}
+html:root #main .january-progress-next .progress-hero-actions .btn {border-radius:999px;min-height:48px;max-width:100%;width:auto;white-space:normal}
+html:root #main .jan-daily-totals {overflow-x:auto}
+html:root #main .jan-daily-totals table {width:100%;min-width:250px;border-collapse:collapse}
+html:root #main .jan-daily-totals caption {text-align:left;color:var(--muted);padding-block:5px 10px}
+html:root #main .jan-daily-totals :is(th,td) {text-align:left;padding:7px;border-bottom:1px solid var(--line);font-size:.87rem}
+html:root #main .jan-practice-recall {max-width:1120px;margin:22px auto;border-top:1px solid var(--line);padding-top:18px}
+html:root #main .jan-practice-recall p {color:var(--muted);margin-block:4px}
+html:root #main :is(.jan-review-period select,.january-chart-long):focus-visible {outline:2px solid var(--theme-a,var(--green));outline-offset:3px}
+@media(max-width:700px){
+  html:root #main:has(.january-progress-overview) .progress-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;border-bottom:0!important;margin-bottom:20px}
+  html:root #main:has(.january-progress-overview) .progress-nav .progress-tab {justify-content:flex-start;white-space:normal;font-size:clamp(.79rem,3.4vw,1rem);min-width:0}
+  html:root #main .jan-review-period {grid-column:1/-1;margin:0;border-top:1px solid color-mix(in srgb,var(--ink),transparent 78%);padding-top:8px;justify-content:flex-end}
+  html:root #main:has(.january-progress-overview) .progress-head h1 {font-size:clamp(2.2rem,9.5vw,3rem)}
+  html:root #main .jan-bar-height {height:clamp(110px,25vw,145px)}
+  html:root #main .january-progress-next .jan-next-content {grid-template-columns:100px minmax(0,1fr);gap:14px}
+  html:root #main .january-progress-next .jan-next-content h2 {font-size:1.55rem}
+  html:root #main .january-progress-next .progress-hero-actions .btn {min-height:48px;justify-self:start}
+}
+@media(forced-colors:active){
+  html:root #main .jan-week-day.chosen {border:2px solid Highlight!important}
+  html:root #main .jan-bar-fill {background:Highlight!important}
+  html:root #main .jan-bar-fill.is-zero {background:CanvasText!important}
+}
+/* 390px: show the entire week; very small screens retain 44px targets and scroll. */
+@media(min-width:370px) and (max-width:650px){
+  html:root #main .january-schedule .jan-week-strip{gap:3px}
+  html:root #main .january-schedule .schedule-month-summary{font-size:1.15rem!important;gap:4px}
+  html:root #main .january-schedule .schedule-month-summary strong{white-space:nowrap}
+}
+@media(max-width:700px){html:root #main .jan-review-period{justify-content:flex-start}html:root #main .jan-review-period select{width:auto!important;min-width:140px;max-width:100%;padding-inline:4px 18px!important;font-size:.85rem}}

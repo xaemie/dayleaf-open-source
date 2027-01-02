@@ -1,0 +1,384 @@
+/* Architectural bookshelf — a real oak-grain finish, softly lit recess
+   and uniform physical cases. Scoped to the two actual library shelves.
+   The photograph is the existing Dayleaf owner's portfolio wood texture;
+   the original local book cover pixels are never cropped or recoloured. */
+html[data-design-world]:root #main[data-view="library"]{
+  --arch-wood:#bd9261;
+  --arch-light:#f5d7a5;
+  --arch-dark:#7d512a;
+  --arch-wall:#f0e2cc;
+  --arch-wall-deep:#d5b58e;
+  --arch-ink:#24321d;
+  --arch-muted:#59472f;
+  --arch-case:#ede0c8;
+  --arch-case-edge:#b99b71;
+  --arch-focus:#31572c;
+  --arch-led:#fff3cd;
+  --arch-spine:#6f5836;
+  --arch-rim:clamp(11px,1.35vw,21px);
+  --arch-case-height:clamp(142px,16.9vw,235px);
+  --arch-case-width:calc(var(--arch-case-height)*.72);
+  --arch-ledge-height:15px;
+  --arch-cap-gap:calc(var(--arch-ledge-height) + 11px);
+}
+/* Each study style has its own cabinetry finish but the same construction. */
+html[data-learning-theme="explorer"]:root #main[data-view="library"]{
+  --arch-wood:#b88d5b;--arch-light:#f5d7a5;--arch-dark:#80613c;
+  --arch-wall:#f2e6d2;--arch-wall-deep:#d7c1a1;
+  --arch-ink:#143c31;--arch-muted:#465448;--arch-case:#dce6d6;
+  --arch-case-edge:#809381;--arch-spine:#48705c;--arch-focus:#17664e;
+}
+html[data-learning-theme="planner"]:root #main[data-view="library"]{
+  --arch-wood:#a99060;--arch-light:#e7d4a4;--arch-dark:#645936;
+  --arch-wall:#eef0dc;--arch-wall-deep:#c5cba6;--arch-ink:#284b31;
+  --arch-muted:#49593d;--arch-case:#dce3c8;--arch-case-edge:#899663;
+  --arch-spine:#617746;--arch-focus:#32622c;
+}
+html[data-learning-theme="maker"]:root #main[data-view="library"]{
+  --arch-wood:#c09159;--arch-light:#f6d8a5;--arch-dark:#79502c;
+  --arch-wall:#f4e8d3;--arch-wall-deep:#dbbd93;--arch-ink:#3f2e1a;
+  --arch-muted:#684e32;--arch-case:#f3e5cc;--arch-case-edge:#a9844e;
+  --arch-spine:#75613e;--arch-focus:#71491d;
+}
+html[data-learning-theme="storyteller"]:root #main[data-view="library"]{
+  --arch-wood:#967174;--arch-light:#e0bac2;--arch-dark:#5e3c4d;
+  --arch-wall:#f0e2e3;--arch-wall-deep:#cba9be;--arch-ink:#46283e;
+  --arch-muted:#694b60;--arch-case:#eadce5;--arch-case-edge:#a78a9e;
+  --arch-spine:#75546e;--arch-focus:#75446a;
+  --arch-led:#fff0dc;
+}
+html[data-learning-theme="original"]:root #main[data-view="library"]{
+  --arch-wood:#9d8a62;--arch-light:#e9d2a7;--arch-dark:#554d34;
+  --arch-wall:#ece8d7;--arch-wall-deep:#c4c4a2;--arch-ink:#253c28;
+  --arch-muted:#48533c;--arch-case:#dee4ce;--arch-case-edge:#8d9c76;
+  --arch-spine:#546d43;--arch-focus:#35602f;
+}
+/* A complete built-in cabinet, with the grain on the lip and continuous
+   rails, and a gently shadowed recess behind the upright book cases. */
+html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf){
+  position:relative;
+  isolation:isolate;
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  align-items:start;
+  column-gap:0!important;
+  row-gap:24px!important;
+  width:100%;
+  padding:calc(var(--arch-rim) + 30px) var(--arch-rim) calc(var(--arch-rim) + 14px)!important;
+  box-sizing:border-box;
+  border:1px solid var(--arch-dark)!important;
+  border-radius:clamp(24px,4vw,62px) clamp(24px,4vw,62px) 22px 22px!important;
+  background:
+    linear-gradient(172deg,var(--arch-light),var(--arch-wood) 48%,var(--arch-dark)),
+    url('artwork/library-oak-grain.webp') center/400px auto!important;
+  background-blend-mode:soft-light,normal!important;
+  box-shadow:inset 0 1px 1px #fff9,inset 2px 0 0 #fff3,inset -2px -2px 1px #5739194d,0 12px 24px #1f170a33!important;
+  overflow:hidden!important;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf)::before{
+  content:""!important;
+  display:block!important;
+  position:absolute;
+  inset:var(--arch-rim);
+  background:
+    radial-gradient(ellipse 115% 210px at 50% 0,var(--arch-led) 0%,transparent 92%),
+    linear-gradient(116deg,#fff6 0%,transparent 35%,#fff2 44%,transparent 62%),
+    linear-gradient(180deg,var(--arch-wall-deep) 0,var(--arch-wall) 106px,var(--arch-wall) 95%)!important;
+  border-radius:clamp(16px,3.1vw,46px) clamp(16px,3.1vw,46px) 13px 13px;
+  border:1px solid color-mix(in srgb,var(--arch-dark) 65%,var(--arch-light));
+  box-shadow:inset 0 15px 26px #4e2b1445,inset 7px 0 13px #50371f24,inset -8px 0 15px #4e2b1424,inset 0 -7px 12px #50371f22,0 0 0 1px #fffb,0 0 0 4px #6c461629;
+  pointer-events:none;
+  z-index:-1;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf)::after{
+  content:"";
+  position:absolute;
+  height:3px;
+  top:calc(var(--arch-rim) + 6px);
+  inset-inline:calc(var(--arch-rim) + 4%);
+  border-radius:80% 80% 30% 30%;
+  background:var(--arch-led);
+  box-shadow:0 4px 9px 5px #ffe4adbb,0 13px 22px 7px #ffdc9c77;
+  z-index:-1;
+  pointer-events:none;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book){
+  position:relative;
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  padding:0 clamp(4px,.9vw,13px)!important;
+  min-width:0;
+  margin:0!important;
+  gap:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book)::after{
+  content:""!important;
+  display:block!important;
+  position:absolute;
+  left:0!important;
+  right:0!important;
+  top:var(--arch-case-height)!important;
+  bottom:auto!important;
+  width:100%!important;
+  height:var(--arch-ledge-height)!important;
+  border-radius:0!important;
+  opacity:1!important;
+  background:
+    linear-gradient(180deg,#fff9 0 13%,#ffd9a04a 14% 30%,transparent 31% 78%,#50371966 88% 100%),
+    url('artwork/library-oak-grain.webp') left center/255px 75px,
+    var(--arch-wood)!important;
+  background-blend-mode:normal,multiply,normal!important;
+  box-shadow:0 2px 0 color-mix(in srgb,var(--arch-dark) 65%,var(--arch-wood)),0 7px 10px #54381038!important;
+  z-index:2;
+  pointer-events:none;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):last-child::after{
+  right:auto!important;
+  width:100%!important;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume>.library-source-row,.january-reading-book>.january-reader-open){
+  justify-content:flex-start!important;
+  align-items:center!important;
+  gap:var(--arch-cap-gap)!important;
+  transform:none!important;
+  color:var(--arch-ink)!important;
+  padding:0!important;
+  border-radius:6px!important;
+  overflow:visible!important;
+  align-self:stretch!important;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art){
+  box-sizing:border-box;
+  flex:0 0 auto!important;
+  position:relative;
+  display:grid!important;
+  place-items:center;
+  align-self:center!important;
+  margin:0!important;
+  padding:0 6px 3px 10px!important;
+  width:min(100%,var(--arch-case-width))!important;
+  height:var(--arch-case-height)!important;
+  aspect-ratio:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  border:1px solid var(--arch-case-edge)!important;
+  border-radius:4px 3px 3px 4px!important;
+  color:var(--arch-ink)!important;
+  background:
+    linear-gradient(90deg,#20150724 0 4%,#fff6 5% 6%,transparent 8% 96%,#24190935),
+    linear-gradient(145deg,color-mix(in srgb,var(--arch-case) 84%,white),var(--arch-case))!important;
+  box-shadow:inset 0 1px 0 #fffd,inset -2px 0 0 #fffa,2px 0 0 #795b3c60,6px 4px 9px #4229104a!important;
+  overflow:visible!important;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art)::before{
+  content:""!important;
+  display:block!important;
+  position:absolute;
+  inset:0 auto 0 0;
+  width:9px;
+  border-radius:4px 0 0 4px;
+  background:linear-gradient(90deg,#251b0d40 0%,color-mix(in srgb,var(--arch-spine) 65%,var(--arch-case)) 30%,var(--arch-case) 63%,#fff9 78%,#30210f33 92%);
+  box-shadow:inset 1px 0 1px #fff7;
+  z-index:2;
+  pointer-events:none;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) .library-cover-image{
+  position:absolute!important;
+  inset:4px 4px 3px 10px!important;
+  width:calc(100% - 14px)!important;
+  height:calc(100% - 7px)!important;
+  max-height:none!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  border-radius:2px!important;
+  filter:none!important;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) .january-cover-title{
+  position:absolute;
+  inset:10px 5px 9px 10px;
+  width:auto;height:auto;
+  display:grid;
+  place-items:center;
+  padding:8px 4px;
+  text-align:center;
+  background:none!important;
+  color:var(--arch-ink)!important;
+  border:0;
+  font:500 clamp(.82rem,1.45vw,1.25rem)/1.21 Newsreader,Georgia,serif;
+  overflow:auto;
+  overflow-wrap:anywhere;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) .has-book-cover .january-cover-title{
+  display:none!important;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume .library-source-copy,.january-reading-book .reader-book-copy){
+  text-align:center!important;
+  align-self:stretch!important;
+  margin:0!important;
+  padding:0 0 1px!important;
+  color:var(--arch-ink)!important;
+  gap:3px!important;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) :is(.library-book-title,.library-book-authors,.reader-book-title,.reader-book-authors){
+  text-align:center!important;
+  color:var(--arch-ink)!important;
+  line-height:1.3!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) :is(.library-book-authors,.reader-book-authors){
+  color:var(--arch-muted)!important;
+  font-weight:500;
+  margin:0!important;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book)>.btn{
+  color:var(--arch-ink)!important;
+  align-self:center!important;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb,var(--arch-muted) 60%,transparent);
+  margin:0!important;
+  padding-inline:6px!important;
+  min-height:44px!important;
+}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book)>.btn:focus-visible,
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume>.library-source-row,.january-reading-book>.january-reader-open):focus-visible{
+  outline:3px solid var(--arch-focus)!important;
+  outline-offset:3px!important;
+}
+html[data-design-world]:root #main[data-view="library"] .january-book-volume .library-match{
+  color:var(--arch-ink)!important;
+  background:color-mix(in srgb,var(--arch-wall),#fff 20%)!important;
+  border-color:color-mix(in srgb,var(--arch-muted) 25%,transparent)!important;
+}
+html[data-design-world]:root #main[data-view="library"] .january-book-volume .library-match :is(p,.library-match-location,.btn){
+  color:var(--arch-ink)!important;
+}
+@media(hover:hover){
+  html[data-design-world]:root:not(.reduce-motion) #main[data-view="library"] :is(.january-book-volume>.library-source-row,.january-reading-book>.january-reader-open):hover :is(.library-cover,.reader-book-art){
+    transform:translateY(-4px);
+    box-shadow:inset 0 1px 0 #fffd,inset -2px 0 0 #fffa,2px 0 0 #795b3c60,7px 10px 13px #42291048!important;
+    filter:none!important;
+  }
+}
+@media(max-width:1200px){
+  html[data-design-world]:root #main[data-view="library"]{
+    --arch-case-height:clamp(143px,18.3vw,212px);
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf){
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:970px){
+  html[data-design-world]:root #main[data-view="library"]{
+    --arch-case-height:clamp(135px,23vw,194px);
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf){
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:770px){
+  html[data-design-world]:root #main[data-view="library"]{
+    --arch-case-height:clamp(136px,26vw,186px);
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf){
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:560px){
+  html[data-design-world]:root #main[data-view="library"]{
+    --arch-case-height:clamp(124px,40vw,176px);
+    --arch-rim:11px;
+    --arch-ledge-height:12px;
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf){
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    padding-top:calc(var(--arch-rim) + 22px)!important;
+    row-gap:14px!important;
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book){
+    padding-inline:6px!important;
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) :is(.library-book-title,.reader-book-title){
+    font-size:.92rem!important;
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) :is(.library-book-authors,.reader-book-authors){
+    font-size:.83rem!important;
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) .january-cover-title{
+    font-size:1rem;
+  }
+}
+@media(max-width:320px){
+  html[data-design-world]:root #main[data-view="library"]{--arch-case-height:120px;}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art){
+    transition:none!important;transform:none!important;
+  }
+}
+html[data-design-world].reduce-motion:root #main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art){
+  transition:none!important;transform:none!important;
+}
+@media(forced-colors:active){
+  html[data-design-world]:root #main[data-view="library"]{
+    --arch-ink:CanvasText;--arch-muted:CanvasText;--arch-focus:Highlight;
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf){
+    border:1px solid CanvasText!important;background:Canvas!important;box-shadow:none!important;
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf)::before,
+  html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf)::after{
+    display:none!important;
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book)::after{
+    background:CanvasText!important;box-shadow:none!important;
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art){
+    background:Canvas!important;border:1px solid CanvasText!important;box-shadow:none!important;
+  }
+  html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art)::before{
+    background:CanvasText!important;box-shadow:none!important;
+  }
+}
+
+/* Carry the final ledge to the inner cabinet edge on partial rows. */
+@media(min-width:1201px){
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):last-child::after{width:100%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(6n+1):last-child::after{width:600%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(6n+2):last-child::after{width:500%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(6n+3):last-child::after{width:400%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(6n+4):last-child::after{width:300%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(6n+5):last-child::after{width:200%!important}
+}
+@media(min-width:971px) and (max-width:1200px){
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):last-child::after{width:100%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(5n+1):last-child::after{width:500%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(5n+2):last-child::after{width:400%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(5n+3):last-child::after{width:300%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(5n+4):last-child::after{width:200%!important}
+}
+@media(min-width:771px) and (max-width:970px){
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):last-child::after{width:100%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(4n+1):last-child::after{width:400%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(4n+2):last-child::after{width:300%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(4n+3):last-child::after{width:200%!important}
+}
+@media(min-width:561px) and (max-width:770px){
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):last-child::after{width:100%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(3n+1):last-child::after{width:300%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(3n+2):last-child::after{width:200%!important}
+}
+@media(max-width:560px){
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):last-child::after{width:100%!important}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book):nth-child(2n+1):last-child::after{width:200%!important}
+}

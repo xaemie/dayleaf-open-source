@@ -1,52 +1,140 @@
 'use strict'
 let quizDraft,quizAnswers=[],quizStep=0
-const profileDefaults=answers=>({name:'',path:D.paths[0],level:D.levels[0],language:'English',tone:D.styles[0],zone:deviceZone,age:D.ageBands[0],stage:D.stages[0],region:'',occupation:'',bestTime:'Varies',studyMinutes:20,restHours:'',interests:'',accessibility:'',context:'',shareBackground:false,visualTheme:'auto',...data.profile,answers:[...answers],type:D.personality(answers)})
+const characterChoices=[['female','Female character'],['male','Male character'],['neutral','No character']]
+const savedCharacter=p=>characterChoices.some(([id])=>p?.character===id)?p.character:'female'
+function characterField(p){
+  return '<label>My learning character (optional)<select name="character">'+characterChoices.map(([id,label])=>'<option value="'+id+'" '+(savedCharacter(p)===id?'selected':'')+'>'+label+'</option>').join('')+'</select></label><p class="hint">Choose the illustration you prefer. You can change it any time. This choice stays in Dayleaf and is not used to shape your lessons.</p>'
+}
+
+const profileDefaults=(answers,skipped=false)=>({name:'',path:D.paths[0],level:D.levels[0],language:'English',tone:D.styles[0],zone:deviceZone,age:D.ageBands[0],stage:D.stages[0],region:'',occupation:'',bestTime:'Varies',studyMinutes:20,restHours:'',interests:'',accessibility:'',context:'',shareBackground:false,visualTheme:'auto',...data.profile,answers:[...answers],quizSkipped:skipped,type:skipped?0:D.personality(answers)})
 function setProfileDialog(kind){
   if(typeof modal!=='undefined')modal.classList?.add('profile-refined',kind)
 }
-function quiz(answers=data.profile?.answers||[]) {
+function quiz(answers=[]) {
   quizAnswers=[...answers];quizStep=0
-  DayleafThemes.apply(data.profile,false)
+  DayleafThemes.apply(data.profile||{type:0},false)
   quizQuestion()
 }
+// Keep the question a native radio group. Selecting an answer never advances
+// the quiz, so keyboard, screen reader and touch users can change their minds.
+const quizLabels=[
+  ['What draws you in?','Choose how you’d like a lesson to start.',['A question','Let me explore.'],['A plan','Give me steps.'],['A demonstration','Show me how.'],['A story','Give me an example.']],
+  ['When you get stuck, what helps?','Choose what helps you understand.',['Connect the ideas','See how things fit together.'],['Break it into steps','Give me one step at a time.'],['Try it myself','Let me have a go.'],['Hear an experience','Explain it with a real situation.']],
+  ['How would you share a lesson?','Choose the way that feels most natural.',['Explore a new question','Let’s discover more.'],['Write a simple guide','Give someone a plan.'],['Show someone how','Make it practical.'],['Tell a story','Make it memorable.']]
+]
+// Three-question optional study-style quiz. Native radio groups preserve selection.
 function quizQuestion(){
-  const [question,...choices]=D.questions[quizStep],i=quizStep
-  const symbols=['search','schedule','edit','book']
-  show('How do you like to learn?',`<div class="quick-quiz tactile-journal"><div class="quick-quiz-meta"><span>Your learning style</span><strong>Question ${i+1} of 3</strong></div>
-    <div class="quick-quiz-steps" role="progressbar" aria-label="Learning quiz progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${i+1}">${D.questions.map((_,j)=>'<span class="'+(j<=i?'active':'')+'"></span>').join('')}</div>
-    <fieldset><legend>${esc(question)}</legend><div class="choices quick-quiz-choices">${choices.map((v,j)=>`<label class="choice quiz-tile"><input type="radio" name="q${i}" value="${j}" ${quizAnswers[i]===j?'checked':''} required><span class="quiz-tile-symbol" aria-hidden="true">${I(symbols[j],25)}</span><span class="quiz-tile-copy">${esc(v)}</span></label>`).join('')}</div></fieldset>
-    ${hint('Choose what feels most like you. There is no right or wrong answer.')}</div>`+
-    '<div class="quiz-navigation">'+foot(i?button('quizBack','Back','','text'):button('close','Not now','','text'),submit(i===D.questions.length-1?'Meet my learning style':'Next','check'))+'</div>',fd=>{
+  const i=quizStep,[question,intro,...choices]=quizLabels[i]
+  const icons=['search','schedule','edit','audio']
+  show(question,`<div class="january-quiz glossy-setup">
+    <header class="glossy-setup-bar"><img src="day-leaf-wordmark.webp" width="1086" height="362" alt="DayLeaf">${button('glossyBackToStyles','Back to styles','','text')}</header>
+    <div class="glossy-setup-split">
+    <div class="glossy-setup-copy"><div class="january-quiz-meta eyebrow" role="progressbar" aria-label="Learning quiz progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${i+1}">Help me choose / Question ${i+1} of ${D.questions.length}</div>
+    <fieldset><legend id="january-quiz-question" tabindex="-1">${esc(question)}</legend><p class="january-quiz-intro">${esc(intro)}</p>
+      <div class="january-quiz-choices">${choices.map(([label,description],j)=>`<label class="choice january-quiz-choice"><input type="radio" name="q${i}" value="${j}" ${quizAnswers[i]===j?'checked':''} required>${I(icons[j],23)}<span class="january-quiz-copy"><strong>${esc(label)}</strong><small>${esc(description)}</small></span><span class="january-quiz-check" aria-hidden="true">${I('check',18)}</span></label>`).join('')}</div></fieldset>
+    <div class="january-quiz-navigation">${i?button('quizBack','Back','','text'):''}<button class="btn primary january-quiz-next" type="submit">${i===D.questions.length-1?'Meet my learning style':'Next question'}</button>${button('quizSkip','Skip for now','','text')}</div>
+    </div>${glossyArt('ask')}</div></div>`,fd=>{
       const selected=fd.get('q'+i)
       if(selected===null||!String(selected).trim()||!Number.isInteger(Number(selected))||!D.types[Number(selected)])throw Error('Choose one answer.')
       quizAnswers[i]=Number(selected)
       if(i<D.questions.length-1){quizStep=i+1;return quizQuestion()}
       quizDraft=profileDefaults(quizAnswers)
       quizResult(quizDraft)
-    })
-  setProfileDialog('quick-quiz-dialog')
+    },true)
+  setProfileDialog('january-quiz-dialog')
+  modal.classList.add('glossy-full-dialog')
+  const form=$('#form'),next=$('.january-quiz-next')
+  if(form&&next){
+    const refresh=()=>{const choice=form.querySelector('input[type=radio]:checked');next.disabled=!choice;if(choice)quizAnswers[i]=Number(choice.value)}
+    form.addEventListener('change',refresh)
+    refresh()
+  }
+  $('#january-quiz-question')?.focus({preventScroll:true})
 }
+// The short setup flow is independent of the optional quiz. It never changes
+// the user's library, lesson records or existing accessibility choices.
+let glossySetupDraft=null
+const styleShorts=['I like to follow my questions.','I work best with a clear plan.','I learn by trying things.','Stories help me remember.']
+function glossySetupShell(step,title,copy,content,image){
+  return '<div class="glossy-setup"><header class="glossy-setup-bar"><img src="day-leaf-wordmark.webp" width="1086" height="362" alt="DayLeaf"><div class="glossy-step" aria-label="Step '+step+' of 3">'+step+' of 3 '+[1,2,3].map(n=>'<span class="'+(n<=step?'on':'')+'"></span>').join('')+'</div></header><div class="glossy-setup-split"><div class="glossy-setup-copy">'+title+'<p class="glossy-setup-lead">'+copy+'</p>'+content+'</div>'+glossyArt(image)+'</div></div>'
+}
+function glossySetupStyle(){
+  glossySetupDraft ||= {...profileDefaults([],true),type:null}
+  const icons=['search','schedule','edit','audio']
+  show('How do you learn?',glossySetupShell(1,'<div class="eyebrow">Your study style</div><h2>How do you <em>learn?</em></h2>','Pick one to start. You can change it later.',
+    '<fieldset class="glossy-radio-group"><legend class="schedule-sr">Choose a learning style</legend>'+D.types.map((t,i)=>'<label class="choice glossy-pick"><input type="radio" name="style" value="'+i+'" '+(glossySetupDraft.type===i?'checked':'')+' required>'+I(icons[i],23)+'<span><strong>'+esc(t.name)+'</strong><small>'+styleShorts[i]+'</small></span></label>').join('')+'</fieldset>'+foot(submit('Continue'),button('glossyHelpChoose','Help me choose','','text'),button('close','Back','','text')),'read'),fd=>{
+    const value=fd.get('style'),type=Number(value)
+    if(value===null||!D.types[type])throw Error('Choose one learning style.')
+    glossySetupDraft={...glossySetupDraft,type,quizSkipped:true,answers:[]}
+    glossySetupInterests()
+  },true)
+  setProfileDialog('glossy-full-dialog')
+}
+function glossySetupInterests(){
+  const pref=glossySetupDraft||profileDefaults([],true)
+  const interests=Learner.interestParts(pref.interests)
+  const choices=[...new Set(['Graphic design','Writing','Project management','Marketing','Business','Photography','Web design','Languages',...Learner.interestOptions])]
+  show('What would you like to learn?',glossySetupShell(2,'<div class="eyebrow">Your interests</div><h2>What would you like to <em>learn?</em></h2>','Pick any topics you enjoy or add your own.',
+    '<fieldset class="glossy-interest-chips"><legend class="schedule-sr">Interests</legend>'+choices.map(t=>'<label class="choice"><input type="checkbox" name="interests" value="'+esc(t)+'" '+(interests.selected.includes(t)||String(pref.interests||'').split(',').map(v=>v.trim()).includes(t)?'checked':'')+'>'+esc(t)+'</label>').join('')+'</fieldset><details class="glossy-interest-other"><summary>+ Add your own topic</summary>'+field('other','Your topic',interests.other,'maxlength="500"')+'</details>'+foot(submit('Continue'),button('glossySkipInterests','Skip for now','','text'),button('glossyBackFromInterests','Back','','text')),'ask'),fd=>{
+    glossySetupDraft={...pref,interests:[...new Set([...fd.getAll('interests'),...String(fd.get('other')||'').split(',').map(x=>x.trim()).filter(Boolean)])].join(', ')}
+    glossySetupTime()
+  },true)
+  setProfileDialog('glossy-full-dialog')
+}
+function glossySetupTime(){
+  const pref=glossySetupDraft||profileDefaults([],true)
+  const plan=glossySetupDraft?._setupPlan||data.planPrefs||{}
+  const first=String(plan.times||'07:00').split(',')[0]
+  show('Make time for learning',glossySetupShell(3,'<div class="eyebrow">Your routine</div><h2>Make time<br>for <em>learning.</em></h2>','Start small. You can adjust your plan any time.',
+    '<div class="glossy-time-fields">'+field('minutes','Time each day (minutes)',plan.dailyMinutes||pref.studyMinutes||20,'type="number" min="5" max="240" required')+'<fieldset class="glossy-days"><legend>Study days</legend>'+[1,2,3,4,5,6,0].map(d=>'<label><input type="checkbox" name="days" value="'+d+'" '+((plan.days||[1,2,3,4,5]).includes(d)?'checked':'')+'>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]+'</label>').join('')+'</fieldset>'+field('first','First lesson',first,'type="time" required')+field('name','Your first name (optional)',pref.name,'maxlength="48"')+characterField(pref)+'</div>'+foot(submit('Save my plan','check'),button('glossyBackFromTime','Back','','text')),'calendar'),async fd=>{
+    const minutes=Number(fd.get('minutes')),days=fd.getAll('days').map(Number),time=fd.get('first')
+    if(!Number.isInteger(minutes)||minutes<5||minutes>240||!days.length||!/^\d{2}:\d{2}$/.test(time))throw Error('Choose your daily time, a valid lesson time and at least one study day.')
+    const name=String(fd.get('name')||'').trim(),{_setupPlan,...rest}=pref
+    await saveLearnerProfile({...rest,name,character:savedCharacter({character:fd.get('character')||rest.character}),studyMinutes:minutes},null,{days,dailyMinutes:minutes,times:time})
+    glossySetupDraft=null
+  },true)
+  setProfileDialog('glossy-full-dialog')
+}
+Object.assign(actions,{glossyStart:()=>{glossySetupDraft=null;glossySetupStyle()},
+  glossyHelpChoose:()=>{const chosen=$('[name=style]:checked');if(chosen)glossySetupDraft.type=Number(chosen.value);quiz()},
+  glossyBackToStyles:()=>data.profile?studyStyleGallery():glossySetupStyle(),
+  glossyBackFromInterests:()=>{const form=$('#form');if(form){const fd=new FormData(form);glossySetupDraft.interests=[...fd.getAll('interests'),String(fd.get('other')||'').trim()].filter(Boolean).join(', ')}glossySetupStyle()},
+  glossySkipInterests:()=>glossySetupTime(),glossyBackFromTime:()=>{const fd=new FormData($('#form'));glossySetupDraft._setupPlan={days:fd.getAll('days').map(Number),dailyMinutes:Number(fd.get('minutes')),times:fd.get('first')};glossySetupDraft.name=fd.get('name');glossySetupDraft.character=savedCharacter({character:fd.get('character')});glossySetupInterests()}
+})
 function quizResult(p){
   quizDraft=p;DayleafThemes.apply(p,false)
-  show('Your learning profile',typeCard(p.type,p.visualTheme)+profileStudioPreview(p)+
-    '<div class="profile-result-copy"><h3>Ready to learn?</h3><p>Dayleaf will use your chosen style when making lessons. Change your style, language or appearance whenever you like.</p></div>'+
-    '<div class="profile-result-actions">'+foot(submit('That’s me!','check'),button('entryFineTuneLater','Tweak my style','','outline'))+
-    hint('You can choose another look for this learning style later. Seven optional questions are available there.')+'</div>'+
-    foot(button('quizAgain','Try my answers again','','text')),async()=>saveLearnerProfile(p))
+  show('Your learning profile',glossyStyleIntro(p,true),async()=>{
+    if(data.profile)return saveLearnerProfile(p)
+    glossySetupDraft=p;glossySetupInterests()
+  },true)
   setProfileDialog('quick-result-dialog')
+  modal.classList.add('glossy-full-dialog')
+}
+function glossyStyleIntro(p,result=false){
+  const source=data.materials?.find(m=>String(m.body||'').trim())||data.materials?.[0]
+  const audio=data.outputs?.find(o=>o.format==='audio'&&o.file)
+  const style=D.types[p.type]?.name||'Explorer'
+  const contents=[
+    ['Start with<br>a <em>question.</em>',source?'What can '+esc(source.title)+' teach you? Look for an answer in your sources.':'Bring a question to a book or note and explore the ideas.','ask',source?button('askFromSource','Explore my sources','search','primary','data-id="'+esc(source.id)+'"'):button('add','Add a source','plus','primary')],
+    ['One step<br>at a <em>time.</em>',source?'Begin with a small step from '+esc(source.title)+'. See where it fits in your plan.':'Choose a small lesson that fits your day.','study',button('schedule','Open my plan','schedule','primary')],
+    ['Try it for<br><em>yourself.</em>',source?'Choose one idea from '+esc(source.title)+' and try it in practice.':'Add a source and try one useful idea from it.','paint',source?button('reviewGenerate','Try the exercise','edit','primary'):button('add','Add a source','plus','primary')],
+    ['Listen to<br>the <em>story.</em>',audio?'Pick up your saved recording: '+esc(audio.title||'Your lesson')+'.':'Turn your material into a story and listen at your own pace.','audio',audio?button('output','Play the story','audio','primary','data-id="'+esc(audio.id)+'"'):button('learnNow','Make a lesson','audio','primary')]
+  ][p.type]||[]
+  const [heading,lead,art,action]=contents
+  return '<div class="glossy-setup glossy-profile-intro"><header class="glossy-setup-bar"><img src="day-leaf-wordmark.webp" width="1086" height="362" alt="DayLeaf">'+button(result?'glossyBackToStyles':'studyStyleGallery','Back to styles','','text')+'</header><div class="glossy-setup-split"><div class="glossy-setup-copy"><div class="eyebrow">'+esc(style)+' / Study style</div><h2>'+heading+'</h2><p class="glossy-setup-lead">'+lead+'</p>'+foot(result?submit('That’s me!','check'):action,button(result?'quizAgain':'retake','Change style','','text'))+(result?foot(button('entryFineTuneLater','Tweak my style','','text')):'')+'</div>'+glossyArt(art)+'</div></div>'
 }
 function profileStudioPreview(p){
   const t=DayleafThemes.resolve({type:p.type,visualTheme:p.visualTheme})
   return '<section class="profile-dashboard-preview" aria-label="Example of your learning studio"><div class="profile-preview-top"><span class="kicker">Your studio preview</span><small>Example only</small></div>'+
     '<div class="profile-preview-example"><div><strong>Today</strong><h3>'+esc(t.setupTitle||t.title)+'</h3><p>'+esc(t.setupCopy||t.description)+'</p></div>'+
-    (t.cutout?'<img src="'+esc(t.cutout)+'" alt="" width="90" height="82" decoding="async">':'')+'</div>'+
+    '</div>'+
     '<div class="profile-preview-action"><span>Next action in your studio</span><strong>'+esc(t.action)+'</strong></div></section>'
 }
-async function saveLearnerProfile(p,deviceSettings=null){
-  const profile={...p,visualTheme:DayleafThemes.profilePreference(p.type,p.visualTheme)}
+async function saveLearnerProfile(p,deviceSettings=null,planSettings=null){
+  const profile={...p,character:savedCharacter(p),visualTheme:DayleafThemes.profilePreference(p.type,p.visualTheme)}
   if(!profile.language?.trim())throw Error('Choose a language.')
   if(profile.zone!==zone())data.sessions.forEach(s=>P.check(s,profile.zone))
-  await update(d=>{d.profile=profile;if(deviceSettings)d.settings={...(d.settings||{}),...deviceSettings}})
+  await update(d=>{d.profile=profile;if(deviceSettings)d.settings={...(d.settings||{}),...deviceSettings};if(planSettings)d.planPrefs={...(d.planPrefs||{}),...planSettings}})
   selectedDay=today()
   const next=afterProfile
   afterProfile=null
@@ -55,16 +143,20 @@ async function saveLearnerProfile(p,deviceSettings=null){
   toast('Profile saved. Your studio is ready.')
 }
 Object.assign(actions,{
+  quizSkip:async()=>{
+    if(data.profile){hide();return}
+    // A skipped quiz is an explicit default, not three invented answers.
+    glossySetupDraft={...profileDefaults([],true),type:glossySetupDraft?.type??0};glossySetupInterests()
+  },
   quizBack:()=>{const i=quizStep,selected=$('[name=q'+i+']:checked');if(selected)quizAnswers[i]=Number(selected.value);quizStep=Math.max(0,i-1);quizQuestion()},
   entryFineTuneLater:()=>profileDetails(quizDraft,true),
   profileEditBack:()=>{if(data.profile)profile();else if(quizDraft)quizResult(quizDraft);else quiz()},
   quizResultBack:()=>quizResult(quizDraft)
 })
-function themeArtwork(t){return t.cutout?'<div class="theme-art raised-theme-art" aria-hidden="true"><img class="theme-raised-cutout" src="'+esc(t.cutout)+'" decoding="async" alt=""></div>':'<div class="theme-art" aria-hidden="true"><div class="theme-emblem">'+I(t.icon,58)+'</div><img class="theme-leaf-back" src="raised-leaf.webp" alt=""><img class="theme-leaf-front" src="raised-leaf.webp" alt=""></div>'}
+function themeArtwork(t){return '<div class="theme-art raised-theme-art glossy-art" aria-hidden="true"><img class="theme-raised-cutout" src="'+esc(t.cutout||'green/walk.png')+'" decoding="async" alt=""></div>'}
 function typeCard(type,visualTheme='auto') {
   const t=DayleafThemes.resolve({type,visualTheme})
-  const descriptions=['You like to ask questions, connect ideas and use what you learn in real life.','You like clear steps and a goal you can check.','You like to see an example and then try it yourself.','You remember ideas through people, stories and everyday situations.']
-  return `<div class="typecard theme-result profile-style-card" data-theme="${t.id}" data-world="${t.worldId}"><div class="profile-card-title"><div class="kicker">Your learning style</div><h3>The ${D.types[type].name}</h3></div>${themeArtwork(t)}<div class="profile-card-description"><p>${esc(descriptions[type]||D.types[type].short)}</p><div class="theme-result-label"><strong>${esc(t.world.name)}</strong><span>${esc(t.world.texture)} · Appearance</span></div></div></div>`
+  return '<div class="typecard theme-result profile-style-card glossy-profile-card"><div class="profile-card-title"><div class="kicker">Your learning style</div><h3>The '+esc(D.types[type].name)+'</h3></div>'+themeArtwork(t)+'<div class="profile-card-description"><p>'+esc(D.types[type].short)+'</p></div></div>'
 }
 function worldOptions(type,value){
   const selected=DayleafThemes.choicePreference(value,type),choices=DayleafThemes.choices(type)
@@ -104,9 +196,9 @@ function profileDetails(p,fromResult=false) {
   const accessibilityControls=`<div class="accessibility-preferences"><div class="fields">${select('profileTextSize','Text size in Dayleaf',['Normal','Large','Extra large'],data.settings?.textSize||'Normal')}</div><label class="choice"><input type="checkbox" name="profileReduceMotion" ${data.settings?.reduceMotion?'checked':''}> Reduce moving effects in Dayleaf</label><p class="hint">These two settings affect this device. They do not send information outside Dayleaf.</p><label>Accessibility preferences (optional)<input name="accessibility" value="${esc(p.accessibility||'')}" maxlength="160" aria-describedby="accessibility-help" placeholder="e.g. bigger text, captions, slower speech"></label>
     <p class="hint" id="accessibility-help">Tell Dayleaf what makes learning easier for you. For example, larger text, captions, slower speech or simpler words. The text you enter here is only included in generated prompts if you allow it below. Captions depend on the lesson format.</p></div>`
   show('Learning preferences',accountPage('Learning preferences',D.types[p.type].name,'Give your lessons enough detail for your level. Update your preferences whenever you like.',`<div id="result" class="gallery-preferences-preview">${typeCard(p.type,p.visualTheme)}</div>
-    ${hint('Choose a look from your learning style. Retake the quiz if you want to find your learning style again.')}
+    
     <div class="profile-basic"><div class="fields">
-    <label>Design world<select name="visualTheme" id="visual-theme">${worldOptions(p.type,p.visualTheme)}</select><small class="hint">Choose one of the three looks for your learning style.</small></label>
+    <input type="hidden" name="visualTheme" id="visual-theme" value="${esc(p.visualTheme)}">
     ${basics}</div></div>
     <div class="profile-control-groups">
       <details class="profile-option"><summary><strong>Study preferences</strong><small>Purpose, level, tone and time zone</small></summary><div class="fields">${studyControls}</div>
@@ -129,13 +221,6 @@ function profileDetails(p,fromResult=false) {
     await saveLearnerProfile(profile,{textSize,reduceMotion:fd.has('profileReduceMotion')})
   },true)
   setProfileDialog('profile-edit-dialog')
-  const refreshTheme=()=>{
-    const type=p.type,selected=DayleafThemes.choicePreference($('#visual-theme').value,type)
-    $('#visual-theme').innerHTML=worldOptions(type,selected)
-    const newProfile={type,visualTheme:selected};DayleafThemes.apply(newProfile,false)
-    $('#result').innerHTML=typeCard(type,selected)
-  }
-  $('#visual-theme').onchange=refreshTheme
   quizDraft=p
   const preview=()=>{
     const fd=new FormData($('#form')),v=Object.fromEntries(fd);
@@ -154,24 +239,26 @@ function profileDetails(p,fromResult=false) {
 function accountRow(action,title,description,icon='note'){
   return '<button type="button" class="gallery-account-row" data-act="'+esc(action)+'"><span class="gallery-account-icon">'+I(icon,22)+'</span><span class="gallery-account-copy"><strong>'+esc(title)+'</strong><small>'+esc(description)+'</small></span><span class="gallery-account-arrow">'+I('right',16)+'</span></button>'
 }
-function accountPage(title,eyebrow,description,content,{section='',art='raised-hero-leaf.webp',back='profile',backLabel='My account',actionsHtml=''}={}){
-  const e=value=>String(value??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'})[c]);
-  return '<div class="gallery-account"><div class="gallery-account-back">'+button(back,'← '+backLabel,'','text')+'</div><div class="gallery-account-body"><section class="gallery-account-intro"><div class="kicker">'+e(eyebrow)+'</div><h2 class="gallery-account-title">'+e(title)+'</h2><p>'+e(description)+'</p>'+(art?'<img class="gallery-account-art" src="'+e(art)+'" alt="" decoding="async">':'')+'</section><section class="gallery-account-content">'+(section?'<h3 class="gallery-account-section">'+e(section)+'</h3>':'')+content+actionsHtml+'</section></div></div>'
+function accountPage(title,eyebrow,description,content,{section='',art='green/walk.png',back='profile',backLabel='My account',actionsHtml=''}={}){
+  const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  // Old account art paths are decorative only. Keep the user-provided transparent illustration.
+  const image=art?.startsWith('green/')?art:'green/walk.png'
+  return '<div class="gallery-account glossy-account"><div class="glossy-account-header"><button type="button" data-act="today" class="logo" aria-label="DayLeaf home"><img src="day-leaf-wordmark.webp" alt="" width="1086" height="362"></button>'+button(back,e(backLabel),'left','text')+'</div><div class="gallery-account-body"><section class="gallery-account-intro"><div class="kicker">'+e(eyebrow)+'</div><h2 class="gallery-account-title">'+e(title)+'</h2><p>'+e(description)+'</p><section class="gallery-account-content">'+(section?'<h3 class="gallery-account-section">'+e(section)+'</h3>':'')+content+actionsHtml+'</section></section>'+(art?'<figure class="glossy-art gallery-account-artwrap"><img class="gallery-account-art" src="'+e(image)+'" alt="" decoding="async"></figure>':'')+'</div></div>'
 }
 function profile(){
   const p=data.profile
   DayleafThemes.apply(p,false)
   const t=DayleafThemes.resolve(p),weekly=typeof Learner!=='undefined'?Learner.studyGoalSummary(data,today()):null
-  const title='My account'
-  show(title,accountPage(title,p.name||'Your study space','Manage your study space and choose how Dayleaf fits into your day.',
+  const title=p.name?.trim()||'My account'
+  show(title,accountPage(title,'My account','Choose how you learn and manage your saved work.',
     '<div class="gallery-account-rows profile-hub-grid">'+
-    accountRow('studyStyleGallery','My study style',D.types[p.type]?.name+' · '+t.world.name,'person')+
-    accountRow('profileSupportGallery','Goals and study support','Weekly goal and feedback','progress')+
-    accountRow('device','Settings','Reading, motion, sound and reminders','menu')+
+    accountRow('studyStyleGallery','My study style',D.types[p.type]?.name||'Explorer','person')+
+    accountRow('editProfile','Learning preferences','Interests, language and weekly goal','edit')+accountRow('characterGallery','My learning character',characterChoices.find(([id])=>id===savedCharacter(p))[1],'person')+accountRow('profileSupportGallery','Goals and study support','Weekly goal and feedback','progress')+
+    accountRow('device','Device and accessibility','Reading, motion, sound and reminders','menu')+
     accountRow('installGallery','Install Dayleaf','Add the app to this device','download')+
-    accountRow('data','My data','Backups and device storage','lock')+
+    accountRow('data','My data and backups','Backups and device storage','lock')+
     accountRow('help','Help','Studio guides and video tours','help')+'</div>',
-    {section:'Account menu',back:'today',backLabel:'Today'}),null,true)
+    {art:'green/walk.png',back:'today',backLabel:'Today'}),null,true)
   setProfileDialog('profile-hub-dialog')
 }
 function studyStyleGallery(){
@@ -181,37 +268,42 @@ function studyStyleGallery(){
   const styleCards=D.types.map((style,i)=>{
     const theme=DayleafThemes.resolve({type:i})
     return '<div class="gallery-style-card'+(i===p.type?' is-current':'')+'">'+
-      (theme.cutout?'<img src="'+esc(theme.cutout)+'" alt="" decoding="async">':'')+
+      (theme.cutout?'<img data-personality="'+esc(theme.id)+'" src="'+esc(theme.cutout)+'?v=0.11.23" alt="" decoding="async" draggable="false">':'')+
       '<div><h3>'+esc(style.name)+'</h3><p>'+descriptions[i]+'</p></div><span class="gallery-style-status" aria-label="'+(i===p.type?'Your current study style':'Other study style')+'">'+(i===p.type?I('check',16):'')+'</span></div>'
   }).join('')
   show('My study style','<div class="gallery-account gallery-style-screen">'+
-    '<div class="gallery-account-back">'+button('profile','← My account','','text')+'</div><div class="kicker">Your learning style</div>'+
-    '<h2 class="gallery-account-title">My study style</h2><p>Your style changes how lessons are explained. It is not a test of your ability.</p>'+
-    '<div class="gallery-style-grid">'+styleCards+'</div><div class="gallery-style-actions">'+
-    button('appearanceGallery','Change appearance','picture','text')+button('retake','Retake the learning quiz','check','primary')+'</div>'+
+    '<div class="gallery-account-back">'+button('profile','My account','left','text')+'</div><div class="kicker">Your learning style</div>'+
+    '<h2 class="gallery-account-title">My study style</h2><p>'+(p.quizSkipped?'You skipped the short quiz. Take it whenever you like.':'Your style changes how lessons are explained. It is not a test of your ability.')+'</p>'+
+    '<div class="gallery-style-grid">'+styleCards+'</div><div class="gallery-style-actions">'+button('glossyCurrentStyle','Open my style','person','primary')+
+    button('appearanceGallery','Appearance','picture','text')+button('retake',p.quizSkipped?'Take the quiz':'Retake the learning quiz','check','text')+'</div>'+
     '<div class="gallery-account-rows">'+accountRow('editProfile','Learning preferences','Language, level, tone and interests','edit')+
     accountRow('deepAssessment','Explore my preferences','Seven optional questions','search')+'</div>'+
     '<details class="profile-hub-card profile-option"><summary><strong>My current preferences</strong><small>See the details saved for your profile</small></summary><dl>'+summary.filter(([,v])=>v&&v!=='Prefer to skip').map(([label,v])=>'<div><dt>'+label+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+
     (p.deepAnswers?'<h3>Your two strongest preferences</h3>'+Learner.assessment(p.deepAnswers).map(x=>'<p><strong>'+x.name+'</strong> · '+x.score+' choices. '+esc(x.reasons.join('; ')||'Also available as a teaching approach.')+'</p>').join(''):'')+'</details></div>',null,true)
   setProfileDialog('profile-style-gallery-dialog')
 }
-function appearanceGallery(){
+function characterOptions(p){
+  const art={female:'study',male:'guy-study',neutral:'notebook'}
+  return '<fieldset class="character-options"><legend>Choose an illustration</legend>'+characterChoices.map(([id])=>'<label class="character-choice"><img src="green/'+art[id]+'.png" data-choice-art alt=""><span>'+(id==='neutral'?'Objects only':cap(id))+'</span><input type="radio" name="character" value="'+id+'" '+(savedCharacter(p)===id?'checked':'')+' required></label>').join('')+'</fieldset>'
+}
+function characterGallery(){
+  if(!data.profile)return glossySetupStyle()
   const p=data.profile
-  if(!p)return quiz()
-  const t=DayleafThemes.resolve(p),selected=DayleafThemes.choicePreference(p.visualTheme,p.type),choices=DayleafThemes.choices(p.type)
-  const cards=choices.map(c=>'<label class="gallery-world-choice"><input type="radio" name="visualTheme" value="'+esc(c.id)+'" '+(selected===c.id?'checked':'')+' required><span class="gallery-world-swatch" data-world="'+esc(c.id==='auto'?t.worldId:c.id)+'" aria-hidden="true"></span><span><strong>'+esc(c.label)+'</strong>'+(c.texture?'<small>'+esc(c.texture)+'</small>':'')+'</span></label>').join('')
-  show('Appearance',accountPage('Appearance','Your study style','Choose a look for your study space. All looks here match your learning style.',
-    '<div class="gallery-world-choices" role="group" aria-label="Matching appearances">'+cards+'</div>',
-    {section:t.tag,art:t.cutout||'',back:'studyStyleGallery',backLabel:'My study style',actionsHtml:foot(submit('Save appearance','check'))}),async fd=>{
-    const choice=fd.get('visualTheme')
-    if(!choices.some(c=>c.id===choice))throw Error('Choose an appearance from your learning style.')
-    await update(d=>{d.profile.visualTheme=choice})
-    DayleafThemes.apply(data.profile,true);studyStyleGallery();toast('Your appearance is saved.')
+  show('My learning character',accountPage('My learning character','Make Dayleaf yours','This changes the pictures across Dayleaf. Your study style stays the same.',characterOptions(p)+foot(submit('Save my character','check')),{art:'green/walk.png',back:'profile',backLabel:'My account'}),async fd=>{
+    const character=fd.get('character')
+    if(!characterChoices.some(([id])=>id===character))throw Error('Choose one character.')
+    await update(d=>{d.profile.character=character})
+    profile();toast('Your character is saved.')
   },true)
   setProfileDialog('profile-appearance-dialog')
-  const form=$('#form')
-  if(form)form.addEventListener('change',()=>{const f=new FormData(form);DayleafThemes.apply({...p,visualTheme:f.get('visualTheme')},false)})
 }
+function appearanceGallery(){
+  if(!data.profile)return glossySetupStyle()
+  show('Appearance',accountPage('Appearance','Your study style','All styles share the same glossy emerald and warm white colours. Choose your illustrations, text size and motion.',
+    foot(button('characterGallery','My learning character','person','primary'),button('device','Accessibility and reading settings','menu','text')), {art:'green/read.png',back:'studyStyleGallery',backLabel:'My study style'}),null,true)
+  setProfileDialog('profile-appearance-dialog')
+}
+Object.assign(actions,{glossyCurrentStyle:()=>{show('Your learning style',glossyStyleIntro(data.profile),null,true);setProfileDialog('glossy-full-dialog')}})
 function profileSupportGallery(){
   const p=data.profile;if(!p)return quiz()
   const t=DayleafThemes.resolve(p),weekly=Learner.studyGoalSummary(data,today())
@@ -226,7 +318,7 @@ function profileSupportGallery(){
     {section:'Weekly targets',art:t.cutout||'raised-hero-leaf.webp'}),null,true)
   setProfileDialog('profile-support-gallery-dialog')
 }
-Object.assign(actions,{studyStyleGallery,appearanceGallery,profileSupportGallery})
+Object.assign(actions,{studyStyleGallery,appearanceGallery,profileSupportGallery,characterGallery})
 function goalSummaryCard(summary,showEdit=true){
   const {goal,completedSessions,completedPlannedMinutes,met}=summary
   return '<section class="profile-goal-card"><div><span class="kicker">This week</span><h3>'+esc(met?'You reached your goal!':'One step at a time')+'</h3>'+
@@ -267,14 +359,14 @@ function help(){
     accountRow('data','Restoring a backup','Find your saved data','lock')+'</div>'+
     '<details class="profile-option gallery-note-detail"><summary><strong>How Dayleaf works</strong><small>Materials, plans and your private data</small></summary>'+
     '<div class="instructions"><h3>Build a library</h3><p>Save books, notes, audio, videos or web links. Add a focus to tell Dayleaf which part matters.</p><h3>Plan a lesson</h3><p>Choose a topic, relevant materials and study times.</p><h3>Create your lesson</h3><p>Open a session and choose Create audio in Dayleaf. You can also copy its prompt to NotebookLM and then attach the result.</p><h3>Add it to your calendar</h3><p>Use Schedule to download an iCalendar file or open a date in Google Calendar. Downloaded calendar events are separate copies.</p></div>'+note('Your library stays in this browser. Anyone using this browser profile can see it. Keep a backup before changing devices or clearing site data.')+'</details>',
-    {section:'Get help',art:'artwork/material-video.webp'}),null,true)
+    {section:'Get help',art:'green/ask.png'}),null,true)
   setProfileDialog('profile-help-dialog')
 }
 function audioHelpGallery(){
   show('Creating audio',accountPage('Creating audio','Audio and voices','Turn a saved lesson into an audio lesson on this device.',
     '<div class="instructions"><p>Open any saved lesson or choose Learn now. Select Create audio in Dayleaf and choose a voice and format. Device speech or the optional voice model can read your lesson.</p><p>Use the player to listen. Download recordings from the player when a recording has been created. NotebookLM is an optional external service.</p></div>'+
     foot(button('learnNow','Learn now','audio','primary')),
-    {art:'artwork/studio-podcast.webp',back:'help',backLabel:'Help'}),null,true)
+    {art:'green/audio.png',back:'help',backLabel:'Help'}),null,true)
   setProfileDialog('profile-help-dialog')
 }
 Object.assign(actions,{audioHelpGallery})
@@ -292,7 +384,7 @@ async function manageData(){
     ${data.profile?accountRow('syncGallery','Sync progress','Optional encrypted connection','catchup'):''}
     <details class="profile-option"><summary><strong>Manage storage</strong><small>Check saved files and local storage</small></summary><p>Find missing files before making a backup. Dayleaf checks their presence and size without opening their contents.</p><div id="profile-file-health" role="status" aria-live="polite"></div>${foot(button('profileAuditFiles','Check my files','check'),button('installGallery','Check offline access','download'))}</details>
     <details class="profile-option"><summary><strong>Clear local data</strong><small>Remove your profile, notes, files and plans from this browser.</small></summary>${foot(button('erase','Clear all data','trash','danger'))}</details>
-    ${hint('Keep your private profile, files, notes, plans and saved lessons in one backup. The backup file is not encrypted.')}${foot(button('backup','Back up now','download','primary'))}`,{section:'Data and recovery',art:'artwork/material-books.webp',back:data.profile?'profile':'close',backLabel:data.profile?'My account':'Start'}),async fd=>{
+    ${hint('Keep your private profile, files, notes, plans and saved lessons in one backup. The backup file is not encrypted.')}${foot(button('backup','Back up now','download','primary'))}`,{section:'Data and recovery',art:'green/privacy.png',back:data.profile?'profile':'close',backLabel:data.profile?'My account':'Start'}),async fd=>{
     const chosen=fd.get('backup');if(!chosen?.size)throw Error('Choose a backup file.')
     const {state,files}=await S.readBackup(chosen)
     const counts=[['Materials','materials'],['Lesson plans','sessions'],['Saved lessons','outputs']]
@@ -300,8 +392,8 @@ async function manageData(){
     show('Restore backup',accountPage('Restore backup','Review before restoring','Check the selected file. Save a copy of your current library before replacing anything.',
       overview+note('Restoring this backup replaces all current Dayleaf data here. Save a private copy if you want to keep both.')+
       foot(button('backup','Save current library first','download','text'),submit('Replace and restore','check')),
-      {section:'Selected backup',art:'artwork/material-notes.webp',back:'data',backLabel:'My data'}),async()=>{
-      await update(d=>Object.assign(d,state,{revision:d.revision}),files,[],true)
+      {section:'Selected backup',art:'green/notebook.png',back:'data',backLabel:'My data'}),async()=>{
+      await update(d=>Object.assign(d,{askChats:[],askLocalModel:{enabled:false,model:""}},state,{revision:d.revision}),files,[],true)
       goto('today')
       toast('Library restored')
     },true)
@@ -393,10 +485,10 @@ function learnerFeedback(b){
   if(!s)return toast('Choose a session first.');
   const l=data.learner||{},check=l.checkins?.[day]||{},previous=l.adaptations?.[s.id],auto=Learner.adaptationFor(data,s,day);
   const missed=P.dates(s).filter(d=>d<today()&&!done(s,d)).length;
-  show('Tell us how that lesson went',accountPage('Lesson check-in',s.title||'Your lesson','Tell Dayleaf what felt easy and what deserves a second look.',hint(l.automation?.adapt?'Your feedback can shape upcoming related lessons automatically. Review the direction or make a manual change here.':'Dayleaf suggests a change; it only applies after you accept it.')+
-    select('feedback','How did you find it?',['Too easy','Just right','Confusing','Try another format'],'Just right')+
+  show('Tell us how that lesson went',accountPage('How did that feel?',s.title||'Your lesson','Your answer helps shape the next lesson.',hint(l.automation?.adapt?'Your feedback can shape upcoming related lessons automatically. Review the direction or make a manual change here.':'Dayleaf suggests a change; it only applies after you accept it.')+
+    '<fieldset class="glossy-radio-group glossy-lesson-feedback"><legend class="schedule-sr">How did you find it?</legend>'+[['Too easy','Try something harder.'],['Just right','Keep this pace.'],['Confusing','Show me another example.'],['Try another format','Explain it differently.']].map(([value,label])=>'<label class="choice glossy-pick"><input type="radio" name="feedback" value="'+esc(value)+'" '+(value==='Just right'?'checked':'')+' required>'+I('check',21)+'<span><strong>'+esc(value==='Confusing'?'A little hard':value)+'</strong><small>'+esc(label)+'</small></span></label>').join('')+'</fieldset>'+
     (previous?note('Current suggestion: '+esc(previous.direction))+foot(button('learnerUndo','Undo last change','','text',attrs(s,day))):auto?note('Automatic suggestion: '+esc(auto.direction)+' '+esc(auto.reason))+foot(button('learnerAutoPause','Undo Dayleaf’s change','','text',attrs(s,day))):l.automation?.adapt&&l.autoOverrides?.[s.id+'/'+day]?note('Automatic changes are paused for this date.')+foot(button('learnerAutoResume','Use Dayleaf’s change again','','text',attrs(s,day))):'')+
-    foot(submit('What should I try?')),{section:'Today’s reflection',art:'raised-hero-leaf.webp',back:'close',backLabel:'Lesson'}),async fd=>{
+    foot(submit('See my next lesson'),button('close','Skip for now','','text')),{art:'green/grow.png',back:'close',backLabel:'Lesson'}),async fd=>{
       const feedback=fd.get('feedback'),suggestion=Learner.suggestion({feedback,quiz:(l.quizzes||[]).filter(q=>q.session===s.id),missed,minutes:check.minutes||s.minutes,energy:check.energy});
       show('Your next lesson',note(esc(suggestion.reason))+hint('Suggested length: '+suggestion.minutes+' minutes. This does not automatically edit the calendar.')+
         '<label>Teaching direction<textarea name="direction" rows="4" maxlength="500" required>'+esc(suggestion.direction)+'</textarea></label>'+

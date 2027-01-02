@@ -1,4 +1,4 @@
-/* Glacial Indifference, licensed reading font. */
+/* Glacial Indifference, the same licensed reading font as Naomi's PM portfolio. */
 @font-face{font-family:"Glacial Indifference";src:url("vendor/fonts/GlacialIndifference-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Glacial Indifference";src:url("vendor/fonts/GlacialIndifference-Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
 /* Black lacquer, reflective greens and crisp white type. */
@@ -136,10 +136,7 @@ main:has(.day-hero){padding-top:26px}
   align-items:flex-start;padding:37px clamp(26px,4vw,52px);gap:0;overflow:hidden;
   border:1px solid #ffffff2b;box-shadow:var(--rim);border-radius:30px;background:#010301;
 }
-.day-hero::before{
-  position:absolute;inset:0;content:'';z-index:-2;
-  background:linear-gradient(88deg,#040705 2%,#030604d9 24%,#0000 54%),url('dew.webp') right 51%/95% auto no-repeat;
-}
+
 .day-hero::after,.session::after,.profilecard::after{
   content:'';pointer-events:none;position:absolute;inset:0;border-radius:inherit;
   box-shadow:inset 0 1px 1px #ffffff3d,inset 0 -1px 1px #d8ffdb10;
@@ -503,7 +500,7 @@ select,input,textarea{max-width:100%}
 }
 @media(max-width:1000px){
   .tools{gap:4px}
-  .day-hero::before{background-image:linear-gradient(86deg,#040705 0%,#030604cc 28%,#03060477 49%,#0000 70%),url('dew.webp');background-size:100% 100%,auto 120%}
+
   .day-hero{padding:34px}
   .day-hero .sample{background:#111a13ed}
   .day-hero .eyebrow{color:#fff;text-shadow:0 1px 3px #000,0 0 5px #000}
@@ -530,7 +527,7 @@ select,input,textarea{max-width:100%}
 }
 @media(max-width:730px){
   .day-hero{align-items:flex-start;gap:0;flex-wrap:nowrap;padding:28px 23px;min-height:230px;justify-content:center;border-radius:24px}
-  .day-hero::before{background-image:linear-gradient(90deg,#020502f7 0%,#03060387 46%,#0000),url('dew.webp');background-size:100% 100%,auto 108%;background-position:center,75% 47%}
+
   .day-hero h1{font-size:clamp(2.75rem,9vw,3.5rem);margin:10px 0 24px}
   .day-hero .eyebrow{color:#f0f6ee;font-size:.875rem;gap:8px}
   .day-hero>.row{gap:10px}
@@ -555,7 +552,7 @@ select,input,textarea{max-width:100%}
   .top nav .navlink{flex-direction:column;padding:8px 1px 7px;gap:5px;font-size:.81rem;border-radius:17px}
   .top nav .navlink .icon{display:inline-block;width:18px;height:18px}
   .day-hero{padding:22px 18px;min-height:232px;justify-content:flex-end}
-  .day-hero::before{background-size:100% 100%,auto 102%;background-position:center,57% 40%;background-image:linear-gradient(60deg,#030603 0%,#020802de 40%,#02040286 63%,transparent 94%),url('dew.webp')}
+
   .day-hero h1{font-size:clamp(2.55rem,11vw,3.15rem);margin:10px 0 19px}
   .day-hero .eyebrow{font-size:.81rem;column-gap:6px}
   .day-hero h1{filter:drop-shadow(0 1px 3px #000b)}

@@ -65,7 +65,8 @@ const Shelf=(()=>{
     ok(state?.version===1 && ['materials','sessions','done','outputs'].every(key=>Array.isArray(state[key])))
     const p=state.profile
     if(p) {
-      ok(Array.isArray(p.answers)&&D.personality(p.answers)>=0&&Number.isInteger(p.type)&&D.types[p.type])
+      ok(p.quizSkipped===undefined||typeof p.quizSkipped==='boolean')
+      ok(Array.isArray(p.answers)&&(p.quizSkipped===true?p.answers.length===0:D.personality(p.answers)>=0)&&Number.isInteger(p.type)&&D.types[p.type])
       ok(str(p.language,42)&&str(p.context,80)&&str(p.zone,90)&&/^[A-Za-z_0-9+/-]+$/.test(p.zone)&&str(p.name,48))
       ok(D.paths.includes(p.path)&&D.levels.includes(p.level)&&D.ageBands.includes(p.age)&&D.stages.includes(p.stage)&&D.styles.includes(p.tone))
       P.today(p.zone)
@@ -102,6 +103,14 @@ const Shelf=(()=>{
     for(const k of ['planPrefs','lessonPrefs','lessonJobs','settings','connectionNotes'])if(state[k]!==undefined)ok(plain(state[k]))
     for(const k of ['planChanges','localCalendarPreview','dismissedConnections'])if(state[k]!==undefined)ok(Array.isArray(state[k]))
     if(state.connectionLabels!==undefined){ok(plain(state.connectionLabels));for(const [k,v] of Object.entries(state.connectionLabels)){const parts=k.split('/');ok(parts.length===2&&parts.every(guid)&&['agreement','difference','complementary','related'].includes(v))}}
+    // Chat history is private backup content; a restored file cannot grant permission
+    // for text to be sent to the receiving device's optional loopback model.
+    if(state.askLocalModel!==undefined){const c=state.askLocalModel;ok(plain(c)&&typeof c.enabled==='boolean'&&str(c.model,100)&&(!c.model||/^[-a-zA-Z0-9_.:/]+$/.test(c.model)))}
+    if(state.askChats!==undefined){const c=state.askChats;ok(Array.isArray(c)&&c.length<=100);const chatIds=new Set()
+      for(const chat of c){ok(plain(chat)&&guid(chat.id)&&!chatIds.has(chat.id)&&str(chat.title,90)&&Array.isArray(chat.sourceIds)&&chat.sourceIds.every(guid)&&Array.isArray(chat.messages)&&chat.messages.length<=101);chatIds.add(chat.id)
+        for(const m of chat.messages){ok(plain(m)&&['user','assistant'].includes(m.role)&&str(m.text,2000000)&&Array.isArray(m.sourceIds)&&m.sourceIds.every(guid));if(m.refs!==undefined)ok(Array.isArray(m.refs)&&m.refs.every(r=>plain(r)&&guid(r.id)&&str(r.title,280)&&str(r.location,300)&&str(r.text,16000)&&Number.isInteger(r.index)&&r.index>=0))}
+      }
+    }
     const materials=new Set(state.materials.map(m=>m.id))
     for(const s of state.sessions){
       ok(D.paths.includes(s.path)&&choice(D.goals,s.goal)&&str(s.focus,180)&&Array.isArray(s.formats)&&s.formats.length>0&&s.formats.every(f=>choice(D.formats,f)))
@@ -133,6 +142,7 @@ const Shelf=(()=>{
     let pos=12+len
     const state=JSON.parse(await blob.slice(12,pos).text())
     validate(state)
+    if(state.askLocalModel)state.askLocalModel.enabled=false
     const files=assets(state).map(item=>{
       const data=blob.slice(pos,pos+item.bytes,item.mime)
       pos+=item.bytes

@@ -1,0 +1,424 @@
+/* January 2027 approved reference: open shelves, soft emerald enamel,
+   contained original covers, uncluttered reading room. Real app controls. */
+html[data-design-world]:root #main#main[data-view="library"] {
+  --ink:#142720;--muted:#58695F;--green:#0D5A3B;--line:#dce5d7;
+  --surface:#FBFCF7;--theme-panel:#FBFCF7;--theme-paper:#FBFCF7;
+  --arch-case:#edf2e8;--arch-case-edge:#d3dfd0;--arch-ink:#142720;
+  background:transparent!important; border:0!important; box-shadow:none!important;
+  border-radius:0!important;width:min(1190px,calc(100% - 46px))!important;max-width:1190px!important;
+  min-height:0;margin:0 auto!important;padding:48px 0 56px!important;
+}
+html[data-design-world]:root #main#main[data-view="library"]::before,
+html[data-design-world]:root #main#main[data-view="library"]::after,
+html[data-design-world]:root #main#main[data-view="library"] .architecture-library-sweep{content:none!important;display:none!important;}
+html[data-design-world]:root #main#main[data-view="library"] .library-top {
+  position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(180px,260px) auto;grid-template-areas:"title search toolbar" "tabs tabs tabs" "count count count";
+  align-items:center;gap:12px 14px!important;padding:0!important;margin:0 0 26px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html[data-design-world]:root #main#main[data-view="library"] .library-title{grid-area:title;display:block!important;min-width:0;padding:0!important;margin:0!important}
+html[data-design-world]:root #main#main[data-view="library"] .library-title h1{font:400 clamp(44px,5vw,71px)/1.08 "Playfair Display",Georgia,serif!important;letter-spacing:-.06em!important;color:#142720;text-shadow:none!important;margin:0!important}
+html[data-design-world]:root #main#main[data-view="library"] .library-title h1 i{font:inherit;font-style:italic;color:#0D5A3B}
+html[data-design-world]:root #main#main[data-view="library"] .architecture-library-toolbar{display:contents!important}
+html[data-design-world]:root #main#main[data-view="library"] .architecture-library-actions{grid-area:toolbar;display:flex!important;align-items:center;gap:8px!important;max-width:100%;white-space:normal}
+html[data-design-world]:root #main#main[data-view="library"] .library-tabs{grid-area:tabs;display:flex!important;justify-content:flex-start!important;align-items:center;gap:25px!important;flex-wrap:wrap;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0 0!important;margin:0!important}
+html[data-design-world]:root #main#main[data-view="library"] .library-tabs button{background:transparent!important;box-shadow:none!important;border:0!important;padding:5px 0!important;color:#58695f!important;text-shadow:none!important;min-height:44px!important;min-width:0!important;font-size:18px!important;font-weight:400!important;line-height:1.2;white-space:normal}
+html[data-design-world]:root #main#main[data-view="library"] .library-tabs button[aria-pressed="true"]{font-weight:700!important;color:#0d5a3b!important}
+html[data-design-world]:root #main#main[data-view="library"] .library-tabs button::before,
+html[data-design-world]:root #main#main[data-view="library"] .library-tabs button::after{display:none!important}
+html[data-design-world]:root #main#main[data-view="library"] .library-searchline{grid-area:search;min-width:0;display:flex!important;align-items:center;gap:6px!important;margin:0!important}
+html[data-design-world]:root #main#main[data-view="library"] .library-searchline .search{display:flex!important;flex:1;min-width:0;gap:9px!important;background:#fbfcf7!important;color:#58695F!important;border:1px solid #d2ddd0!important;border-radius:999px!important;box-shadow:none!important;padding:4px 14px!important;min-height:49px!important}
+html[data-design-world]:root #main#main[data-view="library"] .library-searchline input{background:transparent!important;box-shadow:none!important;border:0!important;color:#142720!important;width:100%;min-width:0;padding:3px!important;min-height:38px!important;margin:0!important;font-size:16px!important}
+html[data-design-world]:root #main#main[data-view="library"] .library-quicktools{grid-area:count;display:block!important;min-height:0!important;margin:0!important;padding:0!important;align-self:start}
+html[data-design-world]:root #main#main[data-view="library"] #library-result-count{margin:0!important;font-size:15px!important;color:#58695f!important}
+html[data-design-world]:root #main#main[data-view="library"] #results{display:block!important;min-width:0;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html[data-design-world]:root #main#main[data-view="library"] .architecture-books-label {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+html[data-design-world]:root #main#main[data-view="library"] .library-bookshelf{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:34px 44px!important;padding:0!important;margin:10px 0 34px!important;
+ overflow:visible!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-width:0;
+}
+html[data-design-world]:root #main#main[data-view="library"] :is(.library-bookshelf,.reader-shelf,.january-book-volume,.january-reading-book,.shelf-volume,.library-item,.library-cover,.reader-book-art)::before,
+html[data-design-world]:root #main#main[data-view="library"] :is(.library-bookshelf,.reader-shelf,.january-book-volume,.january-reading-book,.shelf-volume,.library-item,.library-cover,.reader-book-art)::after {display:none!important;content:none!important}
+html[data-design-world]:root #main#main[data-view="library"] .january-book-volume{
+ display:flex!important;align-items:center!important;flex-direction:column!important;justify-content:flex-start!important;gap:0!important;
+ width:100%!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;overflow:visible!important
+}
+html[data-design-world]:root #main#main[data-view="library"] .january-book-volume>.library-source-row{
+ display:flex!important;align-items:center!important;flex-direction:column!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;gap:10px!important;
+ padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;overflow:visible!important;transform:none!important;
+}
+html[data-design-world]:root #main#main[data-view="library"] .january-book-volume .library-cover,
+html[data-design-world]:root #main#main[data-view="library"] .glossy-cover,
+html[data-design-world]:root #modal#modal .glossy-cover {
+ position:relative!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;isolation:isolate;margin:0 auto!important;padding:0!important;
+ aspect-ratio:.71!important;width:min(100%,222px)!important;height:auto!important;max-height:none!important;min-height:0!important;max-width:100%!important;
+ background:linear-gradient(138deg,#215f48,#0b3628 65%,#124b36)!important;border-radius:6px 3px 3px 6px!important;border:1px solid #0d5036!important;
+ box-shadow:inset 0 0 0 2px #ffffff24,0 7px 12px -7px #123a2e60!important;overflow:hidden!important;color:#fffdf4!important;
+}
+html[data-design-world]:root #main#main[data-view="library"] .january-book-volume .library-cover.has-book-cover,
+html[data-design-world]:root #main#main[data-view="library"] .glossy-cover.has-book-cover,
+html[data-design-world]:root #modal#modal .glossy-cover.has-book-cover {background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html[data-design-world]:root :is(#main#main,#modal#modal) :is(.library-cover,.glossy-cover).has-book-cover .library-cover-image{
+ display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;aspect-ratio:auto!important;
+ position:absolute!important;inset:0!important;transform:none!important;filter:drop-shadow(0 4px 3px #143b2830)!important;border-radius:3px!important;
+}
+html[data-design-world]:root :is(#main#main,#modal#modal) :is(.library-cover,.glossy-cover).has-book-cover :is(.january-cover-title,.glossy-cover-fallback,.badge){display:none!important}
+html[data-design-world]:root #main#main[data-view="library"] .january-cover-title,
+html[data-design-world]:root :is(#main#main,#modal#modal) .glossy-cover-fallback{
+ font:400 clamp(14px,1.8vw,22px)/1.25 "Playfair Display",Georgia,serif!important;color:#f9f4df!important;text-align:center!important;display:grid;gap:8px;padding:12px!important;overflow-wrap:anywhere;max-height:100%;overflow:hidden;min-width:0;
+}
+html[data-design-world]:root :is(#main#main,#modal#modal) .glossy-cover-fallback small{font-size:.78em;color:#eef3e8!important}
+html[data-design-world]:root #main#main[data-view="library"] .january-book-volume .library-source-copy{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important;min-width:0!important;width:100%!important;max-width:100%!important;padding:6px 0!important;line-height:1.45}
+html[data-design-world]:root #main#main[data-view="library"] .library-book-title{font-size:21px!important;color:#142720!important;font-weight:700!important;font-family:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;display:block!important;line-height:1.3!important;max-height:none!important}
+html[data-design-world]:root #main#main[data-view="library"] .library-book-authors{font-size:16px!important;color:#58695f!important;font-weight:400!important;white-space:normal!important;overflow-wrap:anywhere!important;max-height:none!important;display:block!important}
+html[data-design-world]:root #main#main[data-view="library"] .january-book-volume :is(.library-book-format,.library-status,.library-source-row>svg,.glossy-book-details-link){display:none!important}
+html[data-design-world]:root #main#main[data-view="library"] .january-book-volume>.library-source-row:focus-visible{outline:2px solid #0d5a3b!important;outline-offset:5px;border-radius:12px!important;}
+html[data-design-world]:root #main#main[data-view="library"] .library-match{min-width:0;max-width:100%;background:#edf2e8!important;border:0!important;box-shadow:none!important;}
+html[data-design-world]:root #main#main[data-view="library"] :is(.january-library-notes,.library-source-tools,.architecture-resume){display:grid;background:none!important;border:0!important;box-shadow:none!important;gap:12px!important;margin:10px 0!important;padding:0!important}
+html[data-design-world]:root #main#main[data-view="library"] .architecture-resume{display:none!important}
+html[data-design-world]:root #main#main[data-view="library"] .january-library-notes .library-item{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html[data-design-world]:root #main#main[data-view="library"] .january-library-notes .library-source-row{display:grid!important;grid-template-columns:42px minmax(0,1fr) auto 20px;background:transparent!important;color:#142720!important;border:0!important;border-bottom:1px solid #dce5d7!important;box-shadow:none!important;border-radius:0!important;gap:12px!important;align-items:center;min-height:70px!important;text-align:left;padding:9px 3px!important;min-width:0}
+html[data-design-world]:root #main#main[data-view="library"] .january-library-notes .material-art{width:38px!important;height:38px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html[data-design-world]:root #main#main[data-view="library"] :is(.library-status,.library-ready,.library-pending){color:#0d5a3b!important;background:transparent!important;box-shadow:none!important;border:0!important;font-size:13px!important;white-space:normal!important}
+html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-room{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start;gap:70px!important;min-width:0}
+@media(min-width:851px){
+ /* Keep the illustration beside the first rows regardless of list length. */
+ html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-room>.glossy-lib-art{align-self:start;max-height:420px}
+ html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-room>.glossy-lib-art>img{max-height:420px}
+}
+html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-list{min-width:0}
+html[data-design-world]:root #main#main[data-view="library"] .reader-shelf{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+html[data-design-world]:root #main#main[data-view="library"] .january-reading-book{
+ display:flex!important;align-items:center!important;gap:4px!important;border:0!important;border-bottom:1px solid #dce5d7!important;padding:8px 0!important;margin:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;width:100%!important
+}
+html[data-design-world]:root #main#main[data-view="library"] .january-reader-open{display:grid!important;grid-template-columns:46px minmax(0,1fr) 20px;align-items:center!important;justify-content:stretch!important;gap:13px!important;padding:0!important;margin:0!important;min-width:0!important;background:none!important;border:0!important;box-shadow:none!important;text-align:left!important;width:100%!important}
+html[data-design-world]:root #main#main[data-view="library"] .reader-book-art{
+ width:42px!important;height:auto!important;min-height:48px!important;max-height:62px!important;aspect-ratio:.71!important;background:#e8efe3!important;box-shadow:none!important;min-width:0;
+}
+html[data-design-world]:root #main#main[data-view="library"] .reader-book-copy{min-width:0!important;text-align:left!important}
+html[data-design-world]:root #main#main[data-view="library"] .reader-book-title{font-family:inherit!important;font-size:21px!important;font-weight:700!important;text-align:left!important;margin:0!important;color:#142720!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important;display:block!important;-webkit-line-clamp:unset!important}
+html[data-design-world]:root #main#main[data-view="library"] .reader-book-copy p{font-size:16px!important;margin:2px 0!important;color:#58695f!important;overflow-wrap:anywhere;white-space:normal!important}
+html[data-design-world]:root #main#main[data-view="library"] .reader-book-art .glossy-cover-fallback{display:none!important}
+html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-list>.agenda,
+html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-list>.agenda:hover{display:grid!important;grid-template-columns:33px minmax(0,1fr) 20px;align-items:center;gap:13px;padding:14px 0!important;background:none!important;border:0!important;border-bottom:1px solid #dce5d7!important;border-radius:0!important;box-shadow:none!important;text-align:left!important;color:#142720!important}
+html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-list>.agenda .badge{background:transparent!important;box-shadow:none!important;color:#0d5a3b!important;width:30px!important;height:30px!important}
+html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-list>.agenda strong{font-size:21px!important;color:#142720!important}
+html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-list>.agenda small{font-size:16px!important;color:#58695f!important;white-space:normal!important}
+.glossy-lib-art {margin:0!important;width:100%;display:flex;align-items:center;justify-content:center;min-width:0;max-height:460px;position:relative;background:transparent!important;border:0!important;box-shadow:none!important}
+.glossy-lib-art>img {display:block;width:100%;max-height:480px;object-fit:contain;aspect-ratio:auto;max-width:100%;background:transparent!important;border:0!important;box-shadow:none!important}
+.glossy-lib-sprite{position:relative;overflow:hidden;width:min(100%,372px);aspect-ratio:1}
+.glossy-lib-sprite img{position:absolute;display:block;width:206%!important;max-width:none!important;left:-1%;top:-1%;height:auto!important;max-height:none!important}
+.glossy-lib-sprite.paper img{left:-103%}
+.glossy-lib-sprite.cal img{top:-103%}
+.glossy-lib-sprite.key img{top:-103%;left:-103%}
+.glossy-lib-sprite.mic{clip-path:inset(0 13% 0 15%)}
+@media(prefers-reduced-motion:no-preference){html:not(.reduce-motion) .glossy-person{animation:dlGlossyLibEntry .28s ease-out both}@keyframes dlGlossyLibEntry{from{opacity:.98;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+/* Modal pages use the actual form, source and playback controls. */
+html[data-design-world]:root #modal#modal:has(.glossy-lib-scene){width:min(1190px,calc(100% - 60px))!important;max-width:none!important;padding:20px 44px 48px!important;background:radial-gradient(ellipse at 93% 40%,#dbe8d6a0,transparent 71%),#fbfcf7!important;border:1px solid #dce5d7!important;border-radius:24px!important;color:#142720!important}
+html[data-design-world]:root #modal#modal:has(.glossy-lib-scene)>.dialog-head{display:flex!important;justify-content:flex-end!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;}
+html[data-design-world]:root #modal#modal:has(.glossy-lib-scene) #modal-title{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+html[data-design-world]:root #modal#modal:has(.glossy-lib-scene)>#form{padding:0!important;margin:0!important;max-width:none!important}
+.glossy-lib-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(30px,6.1vw,88px);align-items:center;min-width:0;padding:20px 0}
+.glossy-lib-copy{min-width:0;overflow-wrap:anywhere}
+html[data-design-world]:root #modal#modal .glossy-lib-copy h2{font:400 clamp(32px,4.5vw,65px)/1.1 "Playfair Display",Georgia,serif!important;letter-spacing:-.055em!important;color:#142720!important;margin:0 0 14px!important;text-shadow:none!important;overflow-wrap:anywhere}
+html[data-design-world]:root #modal#modal .glossy-lib-copy h2 i{color:#0d5a3b;font-style:italic}
+html[data-design-world]:root #modal#modal .glossy-lib-eyebrow{font-size:14px!important;letter-spacing:.17em;font-weight:700!important;text-transform:uppercase;color:#306549!important;margin:0 0 14px!important}
+html[data-design-world]:root #modal#modal .glossy-lib-copy>p:not(.glossy-lib-eyebrow){font-size:21px!important;line-height:1.48;color:#34483f!important}
+.glossy-lib-lines{display:grid;gap:0;margin:17px 0}
+html[data-design-world]:root #modal#modal .glossy-lib-line{display:grid!important;grid-template-columns:27px minmax(0,1fr) auto;gap:13px!important;align-items:center!important;justify-content:start!important;min-height:63px!important;width:100%!important;border:0!important;border-bottom:1px solid #dce5d7!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;text-align:left!important;color:#0d5a3b!important;padding:10px 0!important}
+html[data-design-world]:root #modal#modal .glossy-lib-line strong{font-size:21px!important;color:#142720!important;overflow-wrap:anywhere}
+html[data-design-world]:root #modal#modal .glossy-lib-line small{display:block;color:#58695f!important;font-size:16px!important}
+html[data-design-world]:root #modal#modal .glossy-lib-copy .actions{display:flex!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:wrap!important;gap:12px!important;border:0!important;background:none!important;box-shadow:none!important;margin:18px 0!important;padding:0!important;position:static!important}
+.glossy-book-detail .glossy-book-large{order:-1;max-width:100%}
+html[data-design-world]:root #modal#modal .glossy-book-large .glossy-cover{width:min(100%,347px)!important;transform:rotate(-6deg);aspect-ratio:.71!important}
+.glossy-book-detail .glossy-lib-copy{grid-column:2;grid-row:1}.glossy-book-large{grid-column:1;grid-row:1}
+.glossy-lib-progress{display:flex;align-items:center;gap:12px;color:#58695f;margin:20px 0}.glossy-lib-progress progress{appearance:none;width:100%;height:7px;border:0;border-radius:999px;overflow:hidden;background:#dce5d7;color:#0d5a3b}.glossy-lib-progress progress::-webkit-progress-bar{background:#dce5d7}.glossy-lib-progress progress::-webkit-progress-value{background:#0d5a3b;border-radius:999px}.glossy-lib-progress progress::-moz-progress-bar{background:#0d5a3b;border-radius:999px}
+.glossy-note-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:21px;color:#34483f;max-height:45vh;overflow:auto}
+html[data-design-world]:root #modal#modal .glossy-detail-more{margin-top:12px;border:0!important;background:none!important;box-shadow:none!important}
+html[data-design-world]:root #modal#modal .glossy-remove{padding:8px 0 12px;color:#34483f}
+html[data-design-world]:root #modal#modal .glossy-library-editor .gallery-import-intro{background:none!important}
+html[data-design-world]:root #modal#modal .library-import {background:none!important;border:0!important;box-shadow:none!important}
+html[data-design-world]:root #modal#modal .library-import .library-option{background:transparent!important;border-color:#dce5d7!important;box-shadow:none!important}
+html[data-design-world]:root #modal#modal .library-import .gallery-import-intro{display:flex!important;align-items:center;justify-content:space-between;gap:20px;background:none!important;border:0!important;padding:0!important}
+html[data-design-world]:root #modal#modal .library-import .gallery-import-intro .glossy-lib-art{max-width:150px}
+html[data-design-world]:root #modal#modal .library-drop{background:#fbfcf7!important;color:#142720!important;border:1px dashed #86a68b!important;box-shadow:none!important}
+html[data-design-world]:root #modal#modal .library-drop.over{background:#dfeadb!important;border-color:#0d5a3b!important}
+html[data-design-world]:root #modal#modal .library-import label{color:#142720!important}
+html[data-design-world]:root #modal#modal :is(.library-tool-row,.queued-file,.library-bulk-item,.library-within-result){background:none!important;border:0!important;border-bottom:1px solid #dce5d7!important;box-shadow:none!important;border-radius:0!important;color:#142720!important;padding-block:12px!important}
+html[data-design-world]:root #modal#modal .library-evidence-status{background:#edf2e8!important;color:#34483f!important}
+html[data-design-world]:root #modal#modal.reader-immersive{--rr-page:#fbfcf7;--rr-ink:#142720;--rr-sub:#58695f;--rr-line:#dce5d7;--rr-soft:#edf2e8;--rr-accent:#0d5a3b;--rr-panel:#fbfcf7;background:var(--rr-page)!important}
+html[data-design-world]:root #modal#modal.reader-immersive[data-reader-paper="dark"]{--rr-page:#142720;--rr-ink:#fbfcf7;--rr-sub:#dfeadb;--rr-line:#49675a;--rr-soft:#273f34;--rr-accent:#b5dcc2;--rr-panel:#20392d}
+html[data-design-world]:root #modal#modal.reader-immersive[data-reader-paper="sepia"]{--rr-page:#f9f4e6;--rr-ink:#364438;--rr-sub:#48594b;--rr-line:#ded9c4;--rr-soft:#ede7d7;--rr-accent:#0d5a3b;--rr-panel:#f9f4e6}
+html[data-design-world]:root #modal#modal.reader-immersive #reader-section{font:400 clamp(40px,5vw,60px)/1.1 "Playfair Display",Georgia,serif!important;color:var(--rr-ink)!important;letter-spacing:-.05em!important;text-align:left!important;margin:0 0 26px!important}
+html[data-design-world]:root #modal#modal.reader-immersive #reader-content{font:400 var(--reader-font,25px)/1.66 "Playfair Display",Georgia,serif!important;color:var(--rr-ink)!important;max-width:780px!important;text-align:left!important}
+html[data-design-world]:root #modal#modal.reader-immersive[data-reader-face="sans"] #reader-content{font-family:inherit!important}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-paper{background:transparent!important;box-shadow:none!important;border:0!important}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-page-area{background:var(--rr-page)!important;grid-template-columns:minmax(44px,1fr) minmax(0,870px) minmax(44px,1fr)!important}
+html[data-design-world]:root #modal#modal.reader-immersive mark.reader-highlight{background:#dfeadb!important;color:#142720!important;border-radius:2px}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-bottom{background:var(--rr-page)!important;color:var(--rr-ink)!important}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome{background:var(--rr-page)!important;color:var(--rr-ink)!important}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-ui-button{color:var(--rr-accent)!important;box-shadow:none!important}
+html[data-design-world]:root #modal#modal.january-player-dialog .january-player-hero figure{background:none!important;box-shadow:none!important;border:0!important;position:relative;min-width:0!important}
+html[data-design-world]:root #modal#modal.january-player-dialog .january-player-hero figure img{width:100%;max-height:480px;object-fit:contain;background:none!important;border:0!important;box-shadow:none!important}
+html[data-design-world]:root #modal#modal.january-player-dialog .january-player-copy h1{font:400 clamp(38px,5vw,65px)/1.1 "Playfair Display",Georgia,serif!important;letter-spacing:-.05em!important;color:#142720!important}
+html[data-design-world]:root #modal#modal.january-player-dialog :is(.january-player-panel,.january-player-hero,.january-player,.january-player-tabs){background:none!important;box-shadow:none!important}
+@media(max-width:850px){
+ html[data-design-world]:root #main#main[data-view="library"] {padding-top:20px!important}
+ html[data-design-world]:root #main#main[data-view="library"] .library-top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title toolbar" "tabs tabs" "search search" "count count";gap:8px!important}
+ html[data-design-world]:root #main#main[data-view="library"] .library-title h1{font-size:40px!important}
+ html[data-design-world]:root #main#main[data-view="library"] .architecture-library-actions{gap:4px!important;justify-content:end!important;flex-wrap:wrap}
+ html[data-design-world]:root #main#main[data-view="library"] .architecture-library-actions .btn{font-size:14px!important;padding:9px 12px!important}
+ html[data-design-world]:root #main#main[data-view="library"] .library-tabs{flex-wrap:nowrap!important;gap:0!important;justify-content:space-between!important}
+ html[data-design-world]:root #main#main[data-view="library"] .library-tabs button{font-size:15px!important}
+ html[data-design-world]:root #main#main[data-view="library"] .library-bookshelf{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 22px!important}
+ html[data-design-world]:root #main#main[data-view="library"] .january-book-volume .library-cover{width:min(100%,150px)!important}
+ html[data-design-world]:root #main#main[data-view="library"] .library-book-title{font-size:17px!important}
+ html[data-design-world]:root #main#main[data-view="library"] .library-book-authors{font-size:15px!important}
+ html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-room{display:flex!important;flex-direction:column-reverse;align-items:stretch;gap:16px!important}
+ html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-room .glossy-lib-art{max-height:170px}
+ html[data-design-world]:root #main#main[data-view="library"] .glossy-reading-room .glossy-lib-art img{max-height:170px;}
+ html[data-design-world]:root #modal#modal:has(.glossy-lib-scene){width:calc(100% - 20px)!important;max-height:calc(100dvh - 22px)!important;padding:12px 16px 23px!important;border-radius:19px!important}
+ .glossy-lib-scene{display:flex;flex-direction:column-reverse;align-items:stretch;gap:10px;padding:0}
+ .glossy-lib-scene .glossy-lib-art{max-height:185px}
+ .glossy-lib-scene .glossy-lib-art>img{max-height:185px}
+ .glossy-lib-scene .glossy-lib-sprite{width:155px}
+ /* The book cover already has order:-1. A normal column direction
+    keeps it first, ahead of the reading and source controls. */
+ .glossy-book-detail{flex-direction:column}
+ html[data-design-world]:root #modal#modal .glossy-book-large .glossy-cover{width:122px!important}
+ html[data-design-world]:root #modal#modal .glossy-lib-copy h2{font-size:40px!important}
+ html[data-design-world]:root #modal#modal .glossy-lib-copy>p:not(.glossy-lib-eyebrow){font-size:17px!important}
+ html[data-design-world]:root #modal#modal .glossy-lib-line strong{font-size:17px!important}
+ html[data-design-world]:root #modal#modal .library-import .gallery-import-intro .glossy-lib-art{max-width:100px}
+ html[data-design-world]:root #modal#modal.reader-immersive .reader-page-area{grid-template-columns:minmax(0,1fr)!important}
+ html[data-design-world]:root #modal#modal.reader-immersive .reader-edge{display:none!important}
+ html[data-design-world]:root #modal#modal.reader-immersive .reader-paper{grid-column:1!important;padding-inline:23px!important}
+ html[data-design-world]:root #modal#modal.reader-immersive #reader-section{font-size:40px!important}
+}
+@media(max-width:700px){
+ /* Reading room and Saved lessons have longer titles and two real actions.
+    Give these titles their own row; retain both actions at full width. */
+ html[data-design-world]:root #main#main[data-view="library"]:has(.glossy-reading-room) .library-top{
+   grid-template-columns:minmax(0,1fr)!important;
+   grid-template-areas:"title" "toolbar" "tabs" "search" "count"!important
+ }
+ html[data-design-world]:root #main#main[data-view="library"]:has(.glossy-reading-room) .architecture-library-actions{
+   justify-content:flex-start!important;gap:8px!important
+ }
+ html[data-design-world]:root #main#main[data-view="library"]:has(.glossy-reading-room) .library-title h1{
+   overflow-wrap:normal!important;word-break:normal!important
+ }
+}
+@media(max-width:390px){
+ html[data-design-world]:root #main#main[data-view="library"] .library-title h1{font-size:34px!important}
+ html[data-design-world]:root #main#main[data-view="library"] .architecture-library-actions .btn{font-size:13px!important;padding-inline:8px!important}
+ html[data-design-world]:root #main#main[data-view="library"] .library-tabs button{font-size:14px!important}
+}
+@media(forced-colors:active){.glossy-lib-scene,.glossy-lib-copy{color:CanvasText!important}.glossy-lib-progress progress{forced-color-adjust:auto}html[data-design-world]:root #main#main[data-view="library"] .january-book-volume .library-cover{border:1px solid CanvasText!important;background:Canvas!important}.glossy-lib-art{forced-color-adjust:none}}
+@media(prefers-reduced-motion:reduce){.glossy-person,.glossy-lib-art{animation:none!important;transition:none!important}}
+html[data-design-world]:root #modal#modal.glossy-find-dialog{width:min(1190px,calc(100% - 60px))!important;max-width:none!important;background:radial-gradient(ellipse at 93% 40%,#dbe8d6a0,transparent 71%),#fbfcf7!important;border-radius:24px!important}
+html[data-design-world]:root #modal#modal.glossy-find-dialog>#form{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:70px!important;align-items:center;padding:20px 0!important;width:100%;max-width:none!important}
+html[data-design-world]:root #modal#modal.glossy-find-dialog>#form #error{grid-column:1/-1}
+html[data-design-world]:root #modal#modal.glossy-find-dialog .quick-find{min-width:0;background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+html[data-design-world]:root #modal#modal.glossy-find-dialog .quick-find h2{font:400 clamp(38px,5vw,65px)/1.12 "Playfair Display",Georgia,serif!important;letter-spacing:-.055em;color:#142720!important;margin:10px 0 25px!important}
+html[data-design-world]:root #modal#modal.glossy-find-dialog .quick-find h2 i{color:#0d5a3b}
+html[data-design-world]:root #modal#modal.glossy-find-dialog>.dialog-head #modal-title{position:absolute!important;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+html[data-design-world]:root #modal#modal.glossy-find-dialog>.dialog-head{justify-content:flex-end!important;background:none!important;box-shadow:none!important;border:0!important}
+html[data-design-world]:root #modal#modal.glossy-find-dialog .quick-find-row{border:0!important;border-bottom:1px solid #dce5d7!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:13px 0!important;color:#142720!important;gap:13px!important}
+html[data-design-world]:root #modal#modal.glossy-find-dialog .quick-find-row strong{color:#142720!important;font-size:20px!important}
+html[data-design-world]:root #modal#modal.glossy-find-dialog .quick-find-row small{color:#58695f!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html[data-design-world]:root #modal#modal.glossy-find-dialog .quick-find-row .quick-find-icon{background:none!important;box-shadow:none!important;color:#0d5a3b!important}
+html[data-design-world]:root #modal#modal.glossy-find-dialog .gallery-find-tabs{background:none!important;box-shadow:none!important;gap:12px!important;border:0!important;display:flex!important;flex-wrap:wrap}
+html[data-design-world]:root #modal#modal.glossy-find-dialog .gallery-find-tabs button{border:0!important;border-radius:0!important;background:none!important;color:#58695f!important;box-shadow:none!important;font-size:17px!important;padding-inline:3px!important;min-height:44px!important}
+html[data-design-world]:root #modal#modal.glossy-find-dialog .gallery-find-tabs button[aria-pressed="true"]{font-weight:700!important;color:#0d5a3b!important}
+html[data-design-world]:root #modal#modal.glossy-find-dialog #quick-find-input{border-radius:999px!important;border:1px solid #d2ddd0!important;background:#fbfcf7!important;color:#142720!important;box-shadow:none!important;padding:12px 18px!important;min-height:50px!important}
+@media(max-width:850px){
+ html[data-design-world]:root #modal#modal.glossy-find-dialog{width:calc(100% - 20px)!important;padding:10px 16px 24px!important}
+ html[data-design-world]:root #modal#modal.glossy-find-dialog>#form{display:flex!important;flex-direction:column-reverse;align-items:stretch;gap:13px!important;padding:0!important}
+ html[data-design-world]:root #modal#modal.glossy-find-dialog .glossy-lib-art,html[data-design-world]:root #modal#modal.glossy-find-dialog .glossy-lib-art img{max-height:160px}
+ html[data-design-world]:root #modal#modal.glossy-find-dialog .quick-find-row strong{font-size:17px!important}
+}
+html[data-design-world]:root #modal#modal .glossy-organise-art{float:right;width:min(38%,210px);margin:0 0 8px 15px}
+html[data-design-world]:root #modal#modal .glossy-organise-art .glossy-lib-sprite{width:min(100%,180px)}
+html[data-design-world]:root #main#main[data-view="library"] .glossy-lib-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin:25px 0 10px}
+html[data-design-world]:root #main#main[data-view="library"] .library-quicktools{display:flex!important;justify-content:space-between!important;gap:12px;align-items:center;flex-wrap:wrap}
+html[data-design-world]:root #main#main[data-view="library"] .glossy-lib-sort{display:flex!important;align-items:center;gap:9px;color:#58695f!important;font-size:15px!important}
+html[data-design-world]:root #main#main[data-view="library"] .glossy-lib-sort select{min-height:44px!important;width:auto!important;border:0!important;background:transparent!important;color:#0d5a3b!important;font-size:15px!important;box-shadow:none!important;padding:6px 8px!important}
+html[data-design-world]:root #main#main[data-view="library"] .library-empty-art{object-fit:contain!important;background:transparent!important;border:0!important;box-shadow:none!important;max-width:min(100%,270px);margin:auto}
+html[data-design-world]:root #main#main[data-view="library"] .library-cover>.badge{display:none!important}
+html[data-design-world]:root #modal#modal .glossy-edit-warning{border:1px solid #cedacd;border-radius:16px;padding:16px;background:#edf2e8;color:#142720;display:grid;gap:10px;margin-bottom:14px}
+html[data-design-world]:root #modal#modal .glossy-edit-warning>.actions{position:static!important;background:transparent!important;box-shadow:none!important;border:0!important;gap:10px!important;display:flex!important;flex-wrap:wrap}
+/* Saved videos use their own unclipped player area, not the 320px text
+   preview scroller. Keep the native controls and the video's actual shape. */
+html[data-design-world]:root #modal#modal:has(.glossy-video-heading){max-width:min(1000px,calc(100% - 30px))!important;width:100%!important}
+html[data-design-world]:root #modal#modal:has(.glossy-video-heading)>.dialog-head{justify-content:flex-end!important;padding:10px 18px 0!important;border:0!important;background:transparent!important;position:static!important}
+html[data-design-world]:root #modal#modal:has(.glossy-video-heading) #modal-title{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+html[data-design-world]:root #modal#modal:has(.glossy-video-heading)>#form{gap:10px!important;padding-block:0 18px!important}
+html[data-design-world]:root #modal#modal .glossy-video-heading h2{font:400 clamp(32px,4vw,52px)/1.14 "Playfair Display",Georgia,serif!important;letter-spacing:-.05em;color:#142720!important;overflow-wrap:anywhere;margin:0!important}
+html[data-design-world]:root #modal#modal .glossy-video-player{width:100%!important;height:auto!important;max-height:65dvh;object-fit:contain;background:#142720;border-radius:14px}
+html[data-design-world]:root #modal#modal:has(.glossy-video-heading) #previewfile{display:flex!important;flex-direction:column;gap:8px;max-height:none!important;overflow:visible!important;white-space:normal!important;min-width:0}
+html[data-design-world]:root #modal#modal:has(.glossy-video-heading) #previewfile:empty{display:none!important}
+html[data-design-world]:root #modal#modal:has(.glossy-video-heading) #previewfile>label{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;min-width:0;white-space:normal}
+html[data-design-world]:root #modal#modal:has(.glossy-video-heading) #previewfile>label select{appearance:auto!important;background-image:none!important;width:auto!important;min-width:86px!important;max-width:100%;min-height:40px!important;margin:0!important;padding:6px 10px!important}
+html[data-design-world]:root #modal#modal:has(.glossy-video-heading) #previewfile>.glossy-video-player{display:block!important;align-self:center;width:100%!important;max-width:900px!important;max-height:min(45dvh,420px)!important;height:auto!important;object-fit:contain!important}
+@media(max-width:700px){
+ html[data-design-world]:root #modal#modal:has(.glossy-video-heading)>#form{gap:8px!important;padding-inline:18px!important}
+ html[data-design-world]:root #modal#modal:has(.glossy-video-heading) #previewfile>label{justify-content:flex-start}
+ html[data-design-world]:root #modal#modal:has(.glossy-video-heading) #previewfile>.glossy-video-player{max-height:45dvh!important}
+}
+/* Explicit fallback only. A file without an original cover receives a restrained
+   enamel jacket with the real title and author, not a fabricated cover scan. */
+html.glossy[data-design-world]:root #main#main[data-view="library"] .library-bookshelf .january-book-volume>.library-source-row>.library-cover:not(.has-book-cover),
+html.glossy[data-design-world]:root #modal#modal .glossy-book-large .glossy-cover:not(.has-book-cover){
+  isolation:isolate!important;
+  background-color:#073e2b!important;
+  background-image:linear-gradient(90deg,#00231b88 0%,#174f39 3%,#ffffff30 4%,#002c2188 5.5%,transparent 8%),linear-gradient(136deg,#32735c 0%,#11553b 22%,#0a3c2a 68%,#0d4b35 100%)!important;
+  color:#fffdf5!important;border:1px solid #0a462c!important;box-shadow:inset 1px 1px 2px #dff5de66,0 6px 12px -7px #143b28a0!important;
+}
+html.glossy[data-design-world]:root #main#main[data-view="library"] .library-bookshelf .january-book-volume>.library-source-row>.library-cover:not(.has-book-cover)>.glossy-cover-fallback,
+html.glossy[data-design-world]:root #modal#modal .glossy-book-large .glossy-cover:not(.has-book-cover)>.glossy-cover-fallback{
+  position:absolute!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;inset:5% 6% 5% 11%!important;
+  border:1px solid #dcf3d74d!important;border-radius:3px!important;padding:10px 8px!important;color:#fffdf5!important;
+  background:linear-gradient(152deg,#165a42,#073e2b 67%,#0c4c35)!important;max-height:none!important;min-height:0!important;overflow:auto!important;
+}
+html.glossy[data-design-world]:root #main#main[data-view="library"] .library-bookshelf .library-cover:not(.has-book-cover) .january-cover-title,
+html.glossy[data-design-world]:root #modal#modal .glossy-book-large .glossy-cover:not(.has-book-cover) .glossy-cover-fallback strong {
+ color:#fffdf5!important;-webkit-text-fill-color:#fffdf5!important;font:400 clamp(14px,1.45vw,21px)/1.26 "Playfair Display",Georgia,serif!important;letter-spacing:-.015em;
+ text-shadow:0 1px 2px #00261988!important;text-align:center!important;overflow-wrap:anywhere!important;white-space:normal!important;
+ display:block!important;padding:0!important;margin:0!important;max-height:none!important;min-width:0!important;
+}
+html.glossy[data-design-world]:root :is(#main#main,#modal#modal) .glossy-cover:not(.has-book-cover) .glossy-cover-fallback small{display:block!important;font-family:inherit!important;font-size:clamp(10px,1.1vw,14px)!important;line-height:1.25!important;color:#eaf5e4!important;text-align:center;overflow-wrap:anywhere!important}
+html.glossy[data-design-world]:root #main#main[data-view="library"] .january-library-notes :is(.badge,.material-art){display:grid!important;place-items:center!important;width:32px!important;height:32px!important;min-width:0!important;background:none!important;border:0!important;border-radius:0!important;color:#0D5A3B!important;box-shadow:none!important;filter:none!important}
+html.glossy[data-design-world]:root #main#main[data-view="library"] .january-library-notes .badge :is(svg,img){color:#0d5a3b!important;background:transparent!important;box-shadow:none!important;filter:none!important}
+html.glossy[data-design-world]:root #main#main[data-view="library"] .january-reading-book .reader-book-art.glossy-cover:not(.has-book-cover){background:linear-gradient(145deg,#175d42,#083d2b)!important;color:#fffdf5!important;border:1px solid #1e6345!important;}
+html.glossy[data-design-world]:root #main#main[data-view="library"] .january-reading-book .reader-book-art.glossy-cover:not(.has-book-cover)::after{content:""!important;display:block!important;position:absolute!important;inset:10% 12% 10% 18%;border:1px solid #dfeadb55!important;border-radius:2px;pointer-events:none}
+@media(forced-colors:active){
+ html.glossy[data-design-world]:root #main#main[data-view="library"] .library-bookshelf .january-book-volume>.library-source-row>.library-cover:not(.has-book-cover),
+ html.glossy[data-design-world]:root #modal#modal .glossy-book-large .glossy-cover:not(.has-book-cover),
+ html.glossy[data-design-world]:root #main#main[data-view="library"] .library-bookshelf .january-book-volume>.library-source-row>.library-cover:not(.has-book-cover)>.glossy-cover-fallback,
+ html.glossy[data-design-world]:root #modal#modal .glossy-book-large .glossy-cover:not(.has-book-cover)>.glossy-cover-fallback{background:Canvas!important;border:1px solid CanvasText!important}
+ html.glossy[data-design-world]:root #main#main[data-view="library"] .library-bookshelf .library-cover:not(.has-book-cover) .january-cover-title,
+ html.glossy[data-design-world]:root #modal#modal .glossy-book-large .glossy-cover:not(.has-book-cover) .glossy-cover-fallback strong,
+ html.glossy[data-design-world]:root :is(#main#main,#modal#modal) .glossy-cover:not(.has-book-cover) .glossy-cover-fallback small{color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;text-shadow:none!important}
+}
+/* Fallback title itself must not inherit the old reader's cream panel. */
+html.glossy[data-design-world]:root #main .book-cover-slot:not(.has-book-cover) .glossy-cover-fallback .january-cover-title{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;color:#fffdf5!important;-webkit-text-fill-color:#fffdf5!important;text-shadow:none!important;text-align:center!important;padding:0!important}
+
+/* Reference 15: true full-screen reading room. Override the general dialog's
+   1190px desktop width and mobile dialog gutters only for the actual reader. */
+html.glossy[data-design-world]:root dialog#modal#modal.reader-immersive{
+  position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;
+  height:100dvh!important;max-height:none!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  overflow:hidden!important;background:var(--rr-page)!important;color:var(--rr-ink)!important;
+}
+html.glossy[data-design-world]:root dialog#modal#modal.reader-immersive[open]{display:flex!important;flex-direction:column!important}
+html.glossy[data-design-world]:root dialog#modal#modal.reader-immersive::backdrop{background:var(--rr-page)!important}
+html.glossy[data-design-world]:root dialog#modal#modal.reader-immersive>#form{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  width:100%!important;min-width:0!important;max-width:none!important;min-height:0!important;
+  padding:0!important;margin:0!important;gap:0!important;overflow:hidden!important;
+  background:transparent!important;color:var(--rr-ink)!important;
+}
+html.glossy[data-design-world]:root #modal#modal.reader-immersive .reader-room{flex:1 1 auto!important;min-height:0!important;min-width:0!important}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-brandbar{
+  width:100%;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:clamp(12px,2.1vh,23px) clamp(23px,5.4vw,78px) 8px;
+  background:var(--rr-page);box-sizing:border-box;
+}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-brandbar .reader-wordmark{
+  display:block;width:clamp(110px,10.7vw,154px);height:auto;aspect-ratio:3;
+  object-fit:contain;filter:none!important;box-shadow:none!important;animation:none!important;
+  border:0!important;border-radius:0!important;background:none!important;
+}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-brand-search{
+  display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;
+  color:var(--rr-ink)!important;background:transparent!important;box-shadow:none!important;
+  border:1px solid transparent!important;padding:8px;
+}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-brand-search:is(:hover,[aria-expanded="true"]){background:var(--rr-soft)!important}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  flex:0 0 auto;gap:12px!important;padding:6px clamp(23px,8.8vw,127px) 7px!important;
+  border:0!important;box-shadow:none!important;min-height:54px;
+}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome .reader-library-back{
+  font-size:16px!important;font-weight:400!important;padding-inline:0!important;
+  text-align:left;min-width:44px;white-space:nowrap;color:var(--rr-ink)!important;
+}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome-tools{flex:0 0 auto;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end!important;gap:4px!important}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome-tools .reader-ui-button{padding:5px!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;color:var(--rr-ink)!important}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-page-area{
+  --rr-measure:780px;
+  display:grid!important;grid-template-columns:minmax(44px,1fr) minmax(0,var(--rr-measure)) minmax(44px,1fr)!important;
+  align-items:start;justify-items:stretch;overflow:auto;
+}
+html[data-design-world]:root #modal#modal.reader-immersive[data-reader-width="narrow"] .reader-page-area{--rr-measure:590px}
+html[data-design-world]:root #modal#modal.reader-immersive[data-reader-width="wide"] .reader-page-area{--rr-measure:970px}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-paper{
+  grid-column:2!important;grid-row:1!important;width:100%!important;max-width:none!important;
+  padding:clamp(32px,10vh,96px) 0 38px!important;margin:0 auto!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;color:var(--rr-ink)!important;
+}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-kicker{
+  display:flex;flex-wrap:wrap;gap:5px 15px;align-items:baseline;min-width:0;
+  color:var(--rr-accent);font-size:.83rem;line-height:1.55;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px!important;overflow-wrap:anywhere;
+}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-kicker-position::before{content:"/";margin-inline-end:15px;opacity:.8}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-kicker-author{flex-basis:100%;color:var(--rr-sub);font-weight:400;text-transform:none;letter-spacing:normal}
+html[data-design-world]:root #modal#modal.reader-immersive #reader-section{max-width:none!important;overflow-wrap:anywhere;word-break:normal;margin:0 0 28px!important}
+html[data-design-world]:root #modal#modal.reader-immersive #reader-content{
+  width:100%!important;max-width:none!important;margin:0!important;overflow-wrap:break-word;word-break:normal;
+  font-size:var(--reader-font,25px)!important;line-height:1.66!important;
+}
+html[data-design-world]:root #modal#modal.reader-immersive[data-reader-spacing="compact"] #reader-content{line-height:1.4!important}
+html[data-design-world]:root #modal#modal.reader-immersive[data-reader-spacing="wide"] #reader-content{line-height:2!important}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-bottom{
+  display:grid!important;grid-template-columns:minmax(0,min(100%,600px))!important;
+  justify-content:center!important;gap:4px;padding:7px 23px max(12px,env(safe-area-inset-bottom))!important;
+  border:0!important;box-shadow:none!important;background:var(--rr-page)!important;
+}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-bottom #reader-location,
+html[data-design-world]:root #modal#modal.reader-immersive .reader-bottom #reader-status{text-align:center!important;color:var(--rr-sub)!important}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-pagination .btn{
+  background:transparent!important;background-image:none!important;color:var(--rr-accent)!important;
+  border:0!important;box-shadow:none!important;min-height:44px!important;font-size:.83rem!important;padding:5px!important;
+}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-panel{
+  background:var(--rr-panel)!important;color:var(--rr-ink)!important;border-color:var(--rr-line)!important
+}
+html[data-design-world]:root #modal#modal.reader-immersive .reader-panel .reader-ui-button{color:var(--rr-accent)!important}
+html[data-design-world]:root #modal#modal.reader-immersive[data-reader-paper="dark"] :is(input:not([type=range]),select,textarea){color-scheme:dark;background:var(--rr-page)!important;color:var(--rr-ink)!important;border-color:var(--rr-line)!important}
+@media(max-width:650px){
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-brandbar{padding:12px 23px 5px!important}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome{padding:4px 23px!important;gap:4px!important}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome .reader-library-back{font-size:.85rem!important}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome-tools{gap:0!important}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome-tools .reader-ui-button{width:44px!important;min-width:44px!important}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-page-area{display:block!important;padding:0!important}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-paper{padding:clamp(24px,9vh,76px) 23px 28px!important}
+  html[data-design-world]:root #modal#modal.reader-immersive #reader-section{font-size:clamp(32px,10.3vw,40px)!important;margin-bottom:20px!important}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-kicker{font-size:.72rem;margin-bottom:14px!important;gap:3px 10px}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-kicker-position::before{margin-inline-end:10px}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-bottom{padding-inline:15px!important}
+}
+@media(max-width:340px){
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome{padding-inline:13px!important}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome-tools .reader-ui-button{width:44px!important;min-width:44px!important}
+}
+@media(max-height:520px){
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-brandbar{padding-block:4px!important}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome{padding-block:0!important;min-height:44px}
+  html[data-design-world]:root #modal#modal.reader-immersive .reader-paper{padding-block:20px!important}
+}
+@media(forced-colors:active){
+  html[data-design-world]:root #modal#modal.reader-immersive{--rr-page:Canvas;--rr-ink:CanvasText;--rr-sub:CanvasText;--rr-accent:LinkText;--rr-panel:Canvas;--rr-line:CanvasText;--rr-soft:Canvas}
+}
+/* Actual 390px check exposed an old full-width toolbar rule. Keep every real
+   44px reading action within the mobile page, including the final More button. */
+@media(max-width:740px){
+ html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome{display:flex!important;justify-content:space-between!important;align-items:center!important;min-width:0!important}
+ html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome-tools{width:auto!important;min-width:0!important;max-width:100%!important;flex:0 0 auto!important;justify-content:flex-end!important}
+ html[data-design-world]:root #modal#modal.reader-immersive .reader-chrome .reader-library-back{width:auto!important;min-width:44px!important;flex:0 1 auto!important;white-space:nowrap!important}
+}

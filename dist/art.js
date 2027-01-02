@@ -1,6 +1,10 @@
 // Local interface artwork. Each sprig has three leaves that pivot independently.
 const Art=(()=>{
   const icons={
+    sliders:'M4 7h8m4 0h4M4 17h4m4 0h8M16 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm-4 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+    home:'M3 10 12 3l9 7v9a1.5 1.5 0 0 1-1.5 1.5H15v-7H9v7H4.5A1.5 1.5 0 0 1 3 19Z',
+    chat:'M3 19.7l.9-4A8.6 8.6 0 0 1 2.8 11C2.8 6.5 7 3 12 3s9.2 3.5 9.2 8-4 8.1-9.2 8.1a11 11 0 0 1-4.8-1L3 19.7ZM8 9h8M8 13h5',
+    playgame:'M8.4 5h7.2c3 0 4.4 2 5.1 5.8l1 6c.4 3-2.3 4.3-4.2 2.3L14.7 16H9.3l-2.8 3.1c-1.9 2-4.6.7-4.2-2.3l1-6C4 7 5.4 5 8.4 5ZM6 10.8h4m-2-2v4m7-1.8h.12m2.2-2.2h.12',
     progress:"M4 20V10m6 10V4m6 16v-7m5 7H2", checkin:"M2 12h5l3-8 4 16 3-8h5",catchup:"M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2",
     today:'M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 14h2v2H8z',
     library:'M3 4v16m4-16v16m4-16v16m4-15 5 14',
@@ -30,11 +34,7 @@ const Art=(()=>{
   const icon=(name,size=20)=>'<svg class="icon" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+(icons[name]||icons.note)+'"/></svg>'
   // Use the three existing photographs in one shared texture: the forest in the
   // morning, rolling fields in the afternoon, and a night sky in the evening.
-  const landscape=(part='morning',eager=false)=>{
-    const scene=['morning','afternoon','evening'].includes(part)?part:'morning'
-    return '<div class="landscape day-scene scene-'+scene+'" data-scene="'+scene+'" aria-hidden="true"><img src="hours.webp" alt="" width="1254" height="1254" loading="'+(eager?'eager':'lazy')+'" decoding="async" draggable="false"></div>'
-  }
-  const books=()=>'<img src="book.webp" class="books" width="1254" height="1254" alt="" draggable="false">'
+  const books=()=>'<img src="artwork/material-books.webp" class="books" width="320" height="320" alt="" draggable="false">'
   const sprig=()=>'<span class="sprig" aria-hidden="true"><i></i><i></i><i></i></span>'
-  return {icon,landscape,books,sprig}
+  return {icon,books,sprig}
 })()

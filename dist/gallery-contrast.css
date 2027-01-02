@@ -126,3 +126,153 @@ html[data-design-world]:root #main[data-view="today"] .returning-home{
 @media(forced-colors:active){
  html[data-design-world]:root #main[data-view="today"] .returning-home{--today-divider-ink:CanvasText}
 }
+
+/* Keep appearance-specific text and the underlying section colour together. */
+@layer cutouts {
+ #modal.quick-result-dialog{
+   --result-ink:var(--ink);--result-muted:var(--muted);--result-paper:var(--theme-panel);
+   --result-accent:var(--green);
+   color:var(--result-ink)!important;background:var(--result-paper)!important;border:1px solid var(--line)!important;
+ }
+ #modal.quick-result-dialog :is(form,.profile-result-copy,.profile-card-description,.profile-preview-action,.profile-result-actions,.profile-result-actions .actions){
+   background:transparent!important;box-shadow:none!important
+ }
+ #modal.quick-result-dialog .dialog-head{background:var(--result-paper)!important;box-shadow:none!important;border:none!important}
+ #modal.quick-result-dialog :is(h2,h3,p,strong,.profile-card-description,.theme-result-label span,.dialog-head .iconbtn,.profile-preview-action span){
+   background:none!important;color:var(--result-ink)!important;text-shadow:none!important
+ }
+ #modal.quick-result-dialog :is(.kicker,.btn.text,.profile-preview-example>div>strong){color:var(--result-accent)!important;text-shadow:none!important}
+ #modal.quick-result-dialog :is(.hint,small,.profile-preview-example p,.theme-result-label>span){color:var(--result-muted)!important}
+ #modal.quick-result-dialog .profile-style-card{padding-block:4px!important;min-height:0!important}
+ #modal.quick-result-dialog .profile-dashboard-preview{gap:8px!important;padding-block:6px!important;margin-top:16px!important}
+ #modal.quick-result-dialog .profile-result-actions .btn.outline{
+   background:none!important;border:1px solid color-mix(in srgb,var(--result-ink) 34%,transparent)!important;
+   color:var(--result-ink)!important;text-shadow:none!important;box-shadow:none!important;border-radius:999px!important;
+ }
+ #modal.quick-result-dialog .btn.outline:is(:hover,:focus-visible){background:color-mix(in srgb,var(--result-ink) 9%,transparent)!important}
+ #modal.quick-result-dialog .btn.outline::before,#modal.quick-result-dialog .btn.outline::after{content:none!important}
+ #modal.quick-result-dialog .profile-result-actions .btn{min-height:46px!important}
+ #modal.quick-result-dialog #form{gap:13px!important}
+ #modal.quick-result-dialog .profile-result-copy h3{font-size:1.15rem}
+ #modal.quick-result-dialog .profile-result-actions .actions{padding-top:10px}
+ #modal.quick-result-dialog .profile-result-actions .hint{line-height:1.45}
+ #modal.profile-refined:has(.gallery-account) :is(form,.dialog-head,.gallery-account,.gallery-style-screen,.gallery-account-rows){
+   box-sizing:border-box!important;min-width:0!important;max-width:100%!important
+ }
+ #modal.profile-refined:has(.gallery-account) .dialog-head{position:relative!important;padding-inline:clamp(14px,2.5vw,26px)!important}
+ #modal.profile-refined:has(.gallery-account) .dialog-head h2{inset:0 auto auto 0!important;margin:0!important;overflow:hidden!important}
+ #modal.profile-refined:has(.gallery-account){overflow-x:hidden!important}
+ #modal.profile-refined:has(.gallery-account) .gallery-account-back{margin-block:0 clamp(14px,2.5vw,32px)!important}
+ #modal.profile-refined:has(.gallery-account) .gallery-account {overflow-wrap:anywhere}
+ #modal.profile-refined:has(.gallery-account) .gallery-style-card h3{color:var(--ga-text)!important}
+ #modal:not(:has(.gallery-account)) :is(.gallery-lesson-room,.as-workspace,.gallery-planning-layout,.library-import,.studio-video-section) .notice{
+   box-shadow:none!important;color:var(--ink)!important;border:0!important;background:color-mix(in srgb,var(--ink) 6%,transparent)!important;
+   line-height:1.5!important
+ }
+ #modal :is(.gallery-lesson-room,.as-workspace,.gallery-planning-layout,.library-import) .notice strong{color:inherit!important}
+ #modal .gallery-lesson-room>.notice{padding:12px 16px;border-radius:14px}
+ #modal .gallery-lesson-room>.session-room-intro{background:transparent!important}
+ #modal .session-room .formats .chip{
+   background:transparent!important;border:1px solid var(--line)!important;border-radius:25px!important;
+   color:var(--ink)!important;box-shadow:none!important;text-shadow:none!important
+ }
+ #modal .session-room .formats .chip.active{background:color-mix(in srgb,var(--green) 12%,transparent)!important;border-color:var(--green)!important;color:var(--green)!important}
+ #modal .session-room .formats .chip::before,#modal .session-room .formats .chip::after{content:none!important}
+ #modal:has(.studio-video-grid) .studio-preview{
+   background:transparent!important;color:var(--green)!important;border:0!important;box-shadow:none!important;
+   padding:0!important;align-items:center;justify-content:center;gap:8px;display:flex;flex-direction:column;
+   font-weight:700;min-height:44px;line-height:1.25;
+ }
+ #modal .studio-preview img{height:108px;width:108px}
+ #modal .studio-preview>span{display:flex;align-items:center;gap:10px;font-size:.98rem}
+ #modal .studio-preview>span::before{
+   content:"";width:12px;height:14px;border-radius:2px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)
+ }
+ #modal:has(.studio-video-grid) .studio-preview:is(:hover,:focus-visible)>span{text-decoration:underline;text-underline-offset:5px}
+ #modal .studio-video [hidden]{display:none!important}
+ #modal .studio-video>a{justify-self:center!important;min-height:44px}
+ #modal .studio-video h3{color:var(--ink)!important}
+ #modal .studio-video p{color:var(--muted)!important}
+ @media(max-width:740px){
+   #modal.profile-refined:has(.gallery-account) :is(form,.dialog-head){width:100%!important}
+   #modal.profile-refined:has(.gallery-account) form{padding-inline:clamp(16px,5.5vw,26px)!important}
+   #modal.profile-refined:has(.gallery-account) .gallery-account{max-width:100%!important}
+   #modal.profile-refined:has(.gallery-account) .gallery-account-back{margin-top:-44px!important;position:relative;z-index:3;width:fit-content;max-width:calc(100% - 55px)}
+   #modal.profile-refined:has(.gallery-account) .gallery-account-back:empty{display:none}
+   #modal.profile-refined:has(.gallery-account) .gallery-account-back:has(>.btn){margin-bottom:24px!important}
+ }
+ @media(max-width:640px){
+   .returning-home .returning-hero .returning-actions{display:grid!important;
+     grid-template-columns:minmax(0,max-content) minmax(0,max-content) auto!important;
+     justify-content:start!important;align-items:center!important;gap:4px 10px!important
+   }
+   .returning-hero .returning-actions .hero-menu{grid-column:3;justify-self:end}
+   .returning-hero .returning-actions .hero-menu>summary{padding:0 1px!important;gap:4px!important;font-size:.88rem!important;min-height:44px!important}
+   .returning-hero .returning-actions>.btn{font-size:.875rem!important;gap:6px!important;min-height:45px!important;
+     padding-inline:0!important;box-sizing:border-box!important;line-height:1.25!important;white-space:normal!important}
+   .returning-hero .returning-actions>.btn.primary{padding-inline:14px!important;min-width:0!important}
+   .returning-hero .returning-actions>.btn.text{color:var(--ink)!important}
+   .returning-hero .returning-actions>.btn.text>.icon,.returning-hero .returning-actions>.btn.primary.leaf-button>.icon{display:none!important}
+   .returning-hero .returning-actions .hero-menu .layout-menu-body{left:auto!important;right:0!important}
+ }
+ @media(max-width:359px){
+   .returning-home .returning-hero .returning-actions{grid-template-columns:1fr auto!important;gap:4px 8px!important}
+   .returning-hero .returning-actions>.btn.primary{grid-column:1/-1;justify-content:center!important}
+   .returning-hero .returning-actions>.btn.text{justify-self:start}
+   .returning-hero .returning-actions .hero-menu{grid-column:2}
+ }
+ @media (forced-colors:active){
+   #modal.quick-result-dialog{--result-ink:CanvasText;--result-muted:CanvasText;--result-accent:LinkText;--result-paper:Canvas}
+ }
+}
+
+/* The study-style questions keep the same paper and ink from one step to the next. */
+@layer cutouts {
+ #modal.quick-quiz-dialog{
+  --question-paper:var(--theme-panel);--question-ink:var(--ink);--question-muted:var(--muted);--question-focus:var(--green);
+  color:var(--question-ink)!important;background:var(--question-paper)!important;
+  border:1px solid color-mix(in srgb,var(--question-ink) 14%,transparent)!important;
+ }
+ html[data-learning-theme="original"] #modal.quick-quiz-dialog{
+  color-scheme:dark;--question-paper:#0c241b;--question-ink:#f6f9f1;--question-muted:#c0d3c8;--question-focus:#bef196;
+ }
+ #modal.quick-quiz-dialog>.dialog-head{background:var(--question-paper)!important;box-shadow:none!important;border:0!important}
+ #modal.quick-quiz-dialog .dialog-head :is(#modal-title,.iconbtn),#modal.quick-quiz-dialog :is(form,.quick-quiz,.quick-quiz-meta,legend,.actions,.quiz-navigation){
+   color:var(--question-ink)!important;text-shadow:none!important;box-shadow:none!important;background:none!important
+ }
+ #modal.quick-quiz-dialog .quick-quiz{padding:4px 0 0!important;border:0!important}
+ #modal.quick-quiz-dialog .quick-quiz::before,#modal.quick-quiz-dialog .quick-quiz::after,
+ #modal.quick-quiz-dialog .quiz-tile::before,#modal.quick-quiz-dialog .quiz-tile::after{content:none!important}
+ #modal.quick-quiz-dialog .dialog-head #modal-title{font-size:1.14rem!important;font-weight:500!important;letter-spacing:0!important}
+ #modal.quick-quiz-dialog .quick-quiz legend{
+   font-family:var(--gallery-title)!important;font-size:clamp(1.65rem,4.7vw,2.1rem)!important;
+   letter-spacing:-.025em!important;line-height:1.14!important;font-weight:400!important;text-wrap:balance;
+ }
+ #modal.quick-quiz-dialog .quick-quiz-steps>span{background:color-mix(in srgb,var(--question-ink) 16%,transparent)!important}
+ #modal.quick-quiz-dialog .quick-quiz-steps>.active{background:var(--question-focus)!important}
+ #modal.quick-quiz-dialog :is(.quick-quiz-meta span,.quick-quiz-meta strong,.hint){color:var(--question-muted)!important}
+ #modal.quick-quiz-dialog :is(.quiz-tile,.quiz-tile:has(input:checked)){
+   background:color-mix(in srgb,var(--question-ink) 4%,transparent)!important;
+   border:1px solid color-mix(in srgb,var(--question-ink) 22%,transparent)!important;
+   box-shadow:none!important;border-radius:16px!important;color:var(--question-ink)!important;
+ }
+ #modal.quick-quiz-dialog .quiz-tile:has(input:checked){
+   background:color-mix(in srgb,var(--question-focus) 14%,transparent)!important;
+   border:1px solid var(--question-focus)!important;box-shadow:0 0 0 1px var(--question-focus)!important
+ }
+ #modal.quick-quiz-dialog .quiz-tile:hover{border-color:var(--question-focus)!important}
+ #modal.quick-quiz-dialog .quiz-tile:focus-within{outline-color:var(--question-focus)!important}
+ #modal.quick-quiz-dialog .quiz-tile :is(span,svg){color:inherit!important;text-shadow:none!important}
+ #modal.quick-quiz-dialog .quiz-tile input{accent-color:var(--question-focus)!important}
+ #modal.quick-quiz-dialog .quiz-navigation .btn.text{color:var(--question-focus)!important}
+ html[data-learning-theme="original"] #modal.quick-quiz-dialog .btn.primary{
+   background:linear-gradient(#d9fbb4,#b4e884)!important;color:#102d1e!important;text-shadow:none!important;
+   border-radius:999px!important;border:0!important;box-shadow:none!important;
+ }
+ html[data-learning-theme="original"] #modal.quick-quiz-dialog .btn.primary::before,
+ html[data-learning-theme="original"] #modal.quick-quiz-dialog .btn.primary::after{content:none!important}
+ html[data-learning-theme="original"] #modal.quick-quiz-dialog .btn.primary svg{color:currentColor!important}
+ @media(forced-colors:active){
+  html[data-learning-theme] #modal.quick-quiz-dialog{--question-paper:Canvas;--question-ink:CanvasText;--question-muted:CanvasText;--question-focus:LinkText}
+ }
+}

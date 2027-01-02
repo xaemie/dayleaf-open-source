@@ -1,0 +1,117 @@
+/* Full-page setup and account layouts: visual match to numbered user kit. */
+html.glossy[data-design-world] #modal.glossy-full-dialog,
+html.glossy[data-design-world] #modal.january-quiz-dialog,
+html.glossy[data-design-world] #modal.profile-refined:has(.gallery-account){
+ position:fixed!important;inset:0!important;margin:0!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;padding:0!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--canvas)!important;color:var(--ink)!important;overflow:auto!important;overscroll-behavior:contain;animation:glossy-page-in 180ms ease-out both
+}
+html.glossy[data-design-world] #modal:is(.glossy-full-dialog,.january-quiz-dialog,.profile-refined):has(.glossy-account,.glossy-setup)>.dialog-head{
+ position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;border:0!important
+}
+html.glossy[data-design-world] #modal:is(.glossy-full-dialog,.january-quiz-dialog,.profile-refined):has(.glossy-account,.glossy-setup) form{padding:0!important;margin:0!important;max-width:none!important;width:100%!important;display:block!important}
+html.glossy[data-design-world] #modal:is(.glossy-full-dialog,.january-quiz-dialog) form>.error{position:relative;max-width:1190px;margin:0 auto;z-index:1}
+html.glossy #modal.glossy-full-dialog::backdrop,html.glossy #modal.january-quiz-dialog::backdrop{background:var(--paper)!important}
+html.glossy #modal .glossy-setup{width:100%;max-width:none!important;min-height:100dvh;padding:0!important;margin:0!important;display:flex;flex-direction:column}
+html.glossy #modal .glossy-setup-bar,html.glossy #modal .glossy-account-header{height:113px;width:min(1550px,calc(100% - 2 * clamp(23px,5.14vw,74px)));margin:0 auto;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+html.glossy #modal .glossy-setup-bar>img,html.glossy #modal .glossy-account-header .logo img{width:149px;max-width:100%;height:auto;object-fit:contain;filter:none!important;animation:none!important;transform:none!important}
+html.glossy .glossy-step{display:flex;align-items:center;gap:8px;color:var(--gray);font:400 1rem/1.2 var(--sans)}
+html.glossy .glossy-step span{width:17px;height:5px;background:#cedbc8;border-radius:10px;display:inline-block}
+html.glossy .glossy-step span.on{width:30px;background:var(--g)}
+html.glossy #modal .glossy-setup-split{flex:1;width:min(1190px,calc(100% - 2 * clamp(23px,8.68vw,125px)));margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(35px,6.6vw,95px);align-items:center;padding:26px 0 68px}
+html.glossy #modal .glossy-setup-copy{min-width:0;text-align:left}
+html.glossy #modal .glossy-setup-copy .eyebrow{margin:0 0 21px}
+html.glossy[data-design-world] #modal .glossy-setup-copy :is(h2,legend#january-quiz-question){font:400 clamp(2.6rem,4.2vw,60px)/1.08 var(--s)!important;text-align:left!important;letter-spacing:-.049em!important;color:var(--ink)!important;overflow-wrap:anywhere;width:auto!important;margin:0!important;padding:0!important}
+html.glossy #modal .glossy-setup-copy em,html.glossy #modal .glossy-account-title em{color:var(--g);font-style:italic}
+html.glossy #modal .glossy-setup-lead,html.glossy #modal .january-quiz-intro{font:400 1.25rem/1.48 var(--sans);color:var(--body)!important;margin:11px 0 23px!important;text-align:left!important;max-width:540px}
+html.glossy #modal .glossy-setup-split>.glossy-art img{max-height:445px}
+html.glossy #modal .glossy-profile-intro .glossy-setup-copy h2{font-size:clamp(3rem,5.8vw,83px)!important}
+html.glossy #modal .glossy-profile-intro .glossy-art>img{max-height:524px}
+html.glossy #modal .glossy-setup-copy :is(.glossy-radio-group,fieldset){margin:0 0 18px!important;border:0!important;min-width:0;padding:0!important}
+html.glossy #modal .glossy-setup-copy .january-quiz-choices{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;max-width:none;width:100%;margin:0!important}
+html.glossy[data-design-world] #modal :is(.glossy-pick,.january-quiz-choice){display:grid!important;position:relative;grid-template-columns:26px minmax(0,1fr) 24px!important;min-height:65px!important;gap:17px!important;align-items:center!important;padding:12px 18px!important;margin:0 0 5px!important;border:1px solid transparent!important;border-radius:18px!important;background:transparent!important;box-shadow:none!important;color:var(--ink)!important;text-align:left!important}
+html.glossy[data-design-world] #modal :is(.glossy-pick,.january-quiz-choice):has(input:checked){background:linear-gradient(176deg,#edf6e8,#d9ebd4)!important;box-shadow:inset 1px 2px 2px #fff9,inset 0 0 0 1px #dce9d8!important}
+html.glossy[data-design-world] #modal :is(.glossy-pick,.january-quiz-choice) input[type=radio]{position:static!important;opacity:1!important;width:23px!important;height:23px!important;grid-column:3;grid-row:1;align-self:center;justify-self:center;clip:auto!important;clip-path:none!important;display:block;appearance:auto!important;cursor:pointer}
+html.glossy #modal :is(.glossy-pick,.january-quiz-choice)>.icon{grid-column:1;grid-row:1;width:23px;height:23px;color:var(--g)!important}
+html.glossy #modal :is(.glossy-pick,.january-quiz-choice)>span{grid-column:2;grid-row:1;display:block;min-width:0}
+html.glossy #modal :is(.glossy-pick,.january-quiz-choice)>span strong{font:700 1.22rem/1.2 var(--sans)!important;color:var(--ink)!important;display:block;text-align:left}
+html.glossy #modal :is(.glossy-pick,.january-quiz-choice)>span small{font:400 .95rem/1.2 var(--sans)!important;display:block;color:var(--gray)!important;text-align:left;margin-top:4px}
+html.glossy #modal .january-quiz-check{display:none!important}
+html.glossy #modal .january-quiz-choice .january-quiz-copy{display:block;min-height:0!important;padding:0!important}
+html.glossy #modal .january-quiz-navigation,html.glossy #modal .glossy-setup-copy>.actions{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:14px!important;flex-wrap:wrap}
+html.glossy #modal .glossy-interest-chips{display:flex;flex-wrap:wrap;gap:11px;margin-block:20px!important}
+html.glossy[data-design-world] #modal .glossy-interest-chips .choice{display:inline-flex!important;align-items:center;gap:7px;min-height:44px;border:1px solid var(--line)!important;border-radius:40px!important;padding:10px 15px;background:#fffaf8!important;color:var(--body)!important}
+html.glossy[data-design-world] #modal .glossy-interest-chips .choice:has(input:checked){background:var(--sage)!important;color:var(--g)!important;font-weight:700}
+html.glossy #modal .glossy-interest-chips input{width:16px;height:16px}
+html.glossy #modal .glossy-interest-other summary{font-weight:700;color:var(--g);padding:10px 0;cursor:pointer;min-height:44px}
+html.glossy #modal .glossy-time-fields{display:grid;gap:7px;margin:22px 0}
+html.glossy #modal .glossy-time-fields>label{display:grid;grid-template-columns:1fr minmax(125px,1fr);align-items:center;font-weight:700;gap:14px;border-bottom:1px solid var(--line);padding:8px 0;color:var(--ink)}
+html.glossy #modal .glossy-days{display:flex!important;flex-wrap:wrap;gap:7px;padding:12px 0!important;border-bottom:1px solid var(--line)!important}
+html.glossy #modal .glossy-days legend{font-weight:700}
+html.glossy #modal .glossy-days label{display:flex;align-items:center;gap:5px;min-height:44px;color:var(--body)}
+html.glossy[data-design-world] #modal.profile-refined:has(.gallery-account){--ga-surface:var(--paper);--ga-deep:var(--paper);--ga-text:var(--ink);--ga-muted:var(--gray);--ga-accent:var(--g)}
+html.glossy #modal .gallery-account.glossy-account{width:100%!important;max-width:none!important;margin:0!important;min-height:100dvh;padding:0!important}
+html.glossy #modal .glossy-account-header .logo{width:149px!important;background:none!important;border:0!important;box-shadow:none!important;filter:none!important}
+html.glossy #modal .gallery-account.glossy-account .gallery-account-body{width:min(1190px,calc(100% - 2 * clamp(23px,8.68vw,125px)));margin:0 auto;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(35px,6.6vw,95px);padding:32px 0 65px;min-height:min(650px,calc(100dvh - 135px));align-items:center}
+html.glossy #modal .gallery-account.glossy-account .gallery-account-title{font:400 clamp(2.4rem,4.2vw,60px)/1.08 var(--s)!important;letter-spacing:-.049em!important;color:var(--ink)!important;margin:8px 0 17px!important}
+html.glossy #modal .gallery-account.glossy-account .gallery-account-section{font:700 .8rem/1.4 var(--sans)!important;letter-spacing:.13em!important;color:var(--g)!important}
+html.glossy #modal .gallery-account.glossy-account .gallery-account-intro>p{font-size:1.22rem;color:var(--body)!important;max-width:525px;margin:0 0 20px}
+html.glossy #modal .gallery-account.glossy-account .gallery-account-content{margin-top:20px;gap:3px}
+html.glossy[data-design-world] #modal .gallery-account.glossy-account .gallery-account-row{color:var(--ink)!important;min-height:65px;padding:12px 0;border-bottom:1px solid var(--line)!important;border-radius:0!important;display:grid;grid-template-columns:26px minmax(0,1fr) 18px;gap:15px;background:none!important;box-shadow:none!important}
+html.glossy #modal .gallery-account.glossy-account .gallery-account-row:hover{background:#e8f0e6!important}
+html.glossy #modal .gallery-account.glossy-account .gallery-account-icon{color:var(--g)!important;background:none!important;box-shadow:none!important;width:26px;height:26px}
+html.glossy #modal .gallery-account.glossy-account .gallery-account-copy strong{font-size:1.18rem;color:var(--ink)!important;font-weight:700}
+html.glossy #modal .gallery-account.glossy-account .gallery-account-copy small{font-size:.93rem;color:var(--gray)!important;line-height:1.2}
+html.glossy #modal .gallery-account.glossy-account .gallery-account-art{width:100%!important;max-width:100%!important;height:auto!important;max-height:480px!important;object-fit:contain;filter:none!important;margin:0!important}
+html.glossy #modal .glossy-profile-card{background:transparent!important;color:var(--ink)!important;box-shadow:none!important;border:none!important}
+html.glossy #modal .glossy-profile-card .theme-art{width:100%;max-width:190px}
+html.glossy #modal .gallery-style-screen{padding:30px clamp(23px,7.5vw,100px) 60px!important;background:transparent!important}
+html.glossy #modal .gallery-style-grid .gallery-style-card{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+html.glossy #modal .gallery-style-grid .gallery-style-card.is-current{background:var(--sage)!important;border-color:var(--g)!important}
+html.glossy #modal .gallery-style-card img{object-fit:contain;filter:none!important;max-height:220px}
+html.glossy #modal .gallery-style-card :is(p,h3,small){color:var(--ink)!important}
+html.glossy #modal .profile-option{background:transparent!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important}
+html.glossy #modal .profile-option summary{color:var(--g)!important;min-height:44px}
+html.glossy #modal .glossy-account .gallery-account-content>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:1040px){
+ html.glossy #modal .glossy-setup-bar,html.glossy #modal .glossy-account-header{height:78px;width:calc(100% - 46px)}
+ html.glossy #modal .glossy-setup-bar>img,html.glossy #modal .glossy-account-header .logo img,html.glossy #modal .glossy-account-header .logo{width:110px!important}
+ html.glossy #modal .glossy-setup-split,html.glossy #modal .gallery-account.glossy-account .gallery-account-body{width:calc(100% - 46px);gap:28px;padding:14px 0 32px}
+}
+@media(max-width:680px){
+ html.glossy[data-design-world] #modal:is(.glossy-full-dialog,.january-quiz-dialog,.profile-refined):has(.glossy-account,.glossy-setup){width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;inset:0!important}
+ html.glossy #modal .glossy-setup-split,html.glossy #modal .gallery-account.glossy-account .gallery-account-body{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding:6px 0 35px;align-content:start;align-items:start;margin:0 auto}
+ html.glossy #modal .glossy-setup-split>.glossy-art,html.glossy #modal .gallery-account-artwrap{grid-row:1}
+ html.glossy #modal .glossy-setup-split>.glossy-art img,html.glossy #modal .gallery-account-artwrap img{max-height:190px!important;width:auto!important;max-width:100%;height:auto!important}
+ html.glossy #modal .glossy-profile-intro .glossy-art img{max-height:275px!important}
+ html.glossy[data-design-world] #modal .glossy-setup-copy :is(h2,legend#january-quiz-question),html.glossy[data-design-world] #modal .gallery-account.glossy-account .gallery-account-title{font-size:clamp(2rem,10vw,40px)!important}
+ html.glossy #modal .glossy-setup-copy .eyebrow{font-size:.7rem!important;margin-bottom:12px}
+ html.glossy #modal .glossy-setup-lead,html.glossy #modal .january-quiz-intro,html.glossy #modal .gallery-account.glossy-account .gallery-account-intro>p{font-size:1.06rem!important;margin:9px 0 16px!important}
+ html.glossy #modal .glossy-radio-group{margin:0 0 10px!important}
+ html.glossy[data-design-world] #modal :is(.glossy-pick,.january-quiz-choice){padding:10px 13px!important;gap:12px!important;min-height:55px!important}
+ html.glossy #modal :is(.glossy-pick,.january-quiz-choice)>span strong{font-size:1.08rem!important}
+ html.glossy #modal :is(.glossy-pick,.january-quiz-choice)>span small{font-size:.88rem!important}
+ html.glossy #modal .glossy-setup-copy .actions,html.glossy #modal .january-quiz-navigation{gap:5px!important}
+ html.glossy #modal .gallery-account.glossy-account .gallery-account-section{margin:5px 0 8px!important}
+ html.glossy #modal .gallery-account.glossy-account .gallery-account-row{min-height:58px;padding:10px 0}
+ html.glossy #modal .gallery-account.glossy-account .gallery-account-copy strong{font-size:1.08rem}
+ html.glossy #modal .gallery-account.glossy-account .gallery-account-copy small{font-size:.88rem}
+ html.glossy #modal .glossy-interest-chips{gap:6px;margin:12px 0!important}
+ html.glossy #modal .glossy-interest-chips .choice{font-size:.92rem;padding:7px 9px!important}
+ html.glossy #modal .glossy-profile-intro .glossy-setup-copy{text-align:center}
+ html.glossy #modal .glossy-profile-intro .glossy-setup-copy .actions{justify-content:center!important}
+}
+
+/* Lesson feedback only: the native radio is the sole selection indicator. */
+html.glossy[data-design-world] #modal .glossy-lesson-feedback>.glossy-pick{
+  grid-template-columns:minmax(0,1fr) 24px!important;gap:10px!important;
+  min-height:58px!important;padding:8px 12px!important;
+}
+html.glossy[data-design-world] #modal .glossy-lesson-feedback>.glossy-pick>.icon{
+  display:none!important;
+}
+html.glossy[data-design-world] #modal .glossy-lesson-feedback>.glossy-pick>span{
+  grid-column:1!important;grid-row:1!important;
+}
+html.glossy[data-design-world] #modal .glossy-lesson-feedback>.glossy-pick>input[type=radio]{
+  grid-column:2!important;grid-row:1!important;
+}

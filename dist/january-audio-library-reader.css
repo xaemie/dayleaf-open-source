@@ -1,0 +1,115 @@
+/* January 2027 reference: scoped to audio creation, library and reader. */
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-title{margin:0;padding:10px 0 22px;border-bottom:1px solid color-mix(in srgb,var(--muted) 24%,transparent)}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-title p{font-size:.82rem;text-transform:uppercase;letter-spacing:.13em;color:var(--theme-a);margin:0 0 8px}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-title h3{font-family:Newsreader,Georgia,serif;font-size:clamp(2.7rem,5vw,4.4rem);line-height:.98;font-weight:400;margin:0}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-workspace{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,60px);align-items:start}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-section-heading h3{font:400 clamp(1.6rem,2.8vw,2.5rem)/1.1 Newsreader,Georgia,serif}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode.btn{display:grid!important;grid-template-columns:1fr;justify-items:center;align-items:start;text-align:center;min-height:44px;gap:6px;padding:8px 0!important}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode .as-mode-icon{height:clamp(85px,11vw,145px);max-width:100%;width:100%}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode .as-mode-art{max-height:100%;width:100%;height:100%;object-fit:contain}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode .as-mode-content strong{font-family:Newsreader,Georgia,serif;font-size:clamp(1.2rem,2.1vw,1.9rem);font-weight:400}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode .as-mode-check{border:1px solid var(--muted)!important;border-radius:50%;width:24px;height:24px;display:grid!important;place-items:center;margin:4px auto}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode:not(.selected) .as-mode-check svg{visibility:hidden}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode.selected .as-mode-check{background:var(--theme-a)!important;color:var(--theme-ink,#10241a)!important;border-color:var(--theme-a)!important}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-shortcuts{display:flex;flex-wrap:wrap;gap:6px 16px;border-block-start:1px solid color-mix(in srgb,var(--muted) 24%,transparent);margin-top:12px;padding:8px 0}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-create{border-inline-start:1px solid color-mix(in srgb,var(--muted) 24%,transparent)!important;padding-inline-start:clamp(20px,4vw,48px)!important}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-create-top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+html[data-design-world]:root #modal.audio-studio-dialog .january-target{align-self:start;max-width:65%}
+html[data-design-world]:root #modal.audio-studio-dialog .january-target>summary{cursor:pointer;color:var(--theme-a);min-height:44px;line-height:1.4;padding:8px 0}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-time{display:block!important;border:0;background:none;padding:10px 0 4px}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-time-value{display:grid;gap:7px;text-align:left}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-time-value>span{color:var(--theme-a);font-size:.82rem;text-transform:uppercase;letter-spacing:.11em}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-time-value>strong{font-family:Newsreader,Georgia,serif;font-size:clamp(2rem,4vw,3.3rem);font-weight:400;line-height:1.05}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-create-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-create-actions .primary{width:auto;flex:0 1 auto}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .january-first-download{font-size:.82rem;color:var(--muted);margin:0;line-height:1.45}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-guidance{margin:0;line-height:1.45}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio :focus-visible{outline:2px solid var(--theme-a);outline-offset:3px}
+/* Bare original cover artwork in equal slots; the visible title remains intact. */
+html[data-design-world]:root #main[data-view="library"] .january-bookshelf,html[data-design-world]:root #main[data-view="library"] .reader-shelf{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px clamp(12px,3vw,35px);padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
+html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf)::before,html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book)::after{content:none!important;display:none!important}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book){display:flex!important;flex-direction:column;align-items:stretch;gap:4px;background:none!important;padding:0;border:0;box-shadow:none;min-width:0;max-width:100%;overflow:visible;margin:0}
+html[data-design-world]:root #main[data-view="library"] .january-book-volume>.library-source-row,html[data-design-world]:root #main[data-view="library"] .january-reader-open{display:flex!important;flex-direction:column;justify-content:start;align-items:stretch;gap:10px;background:none!important;border:0!important;border-radius:4px!important;box-shadow:none!important;width:100%!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;color:var(--ink);text-align:left;min-width:0;max-width:100%}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art){position:relative;display:grid!important;place-items:center;width:100%!important;height:auto!important;aspect-ratio:2/3!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:hidden!important;color:var(--ink)}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art)::before,html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art)::after{content:none!important;display:none!important}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) .library-cover-image{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;filter:none!important;border-radius:4px}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) .january-cover-title{background:var(--surface);color:var(--ink);width:100%;height:100%;display:grid;place-items:center;padding:12px;text-align:center;font:400 clamp(1rem,2vw,1.4rem)/1.25 Newsreader,Georgia,serif;overflow:auto;overflow-wrap:anywhere;border:1px solid color-mix(in srgb,var(--muted) 30%,transparent);border-radius:4px}
+html[data-design-world]:root #main[data-view="library"] .has-book-cover .january-cover-title{display:none}
+html[data-design-world]:root #main[data-view="library"] .january-book-volume .library-cover>.badge{display:none!important}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume .library-source-copy,.january-reading-book .reader-book-copy){display:grid!important;gap:3px;text-align:start;min-width:0;width:100%!important;max-width:100%!important;margin:0!important;color:var(--ink)}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) :is(.library-book-title,.reader-book-title){font-size:1rem;color:var(--ink)!important;margin:0;font-weight:700;overflow-wrap:anywhere}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book) :is(.library-book-authors,.reader-book-authors){font-size:.86rem;color:var(--muted)!important;margin:0;overflow-wrap:anywhere}
+html[data-design-world]:root #main[data-view="library"] .january-book-volume :is(.library-book-format,.library-status,.library-source-row>svg){display:none!important}
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume,.january-reading-book)>.btn{align-self:start;min-height:44px;background:none!important;border:0!important;padding:0 6px!important;font-size:.8rem;box-shadow:none!important}
+html[data-design-world]:root #main[data-view="library"] .january-library-section{font:400 clamp(1.7rem,3vw,2.5rem)/1 Newsreader,Georgia,serif;color:var(--ink);margin:16px 0}
+html[data-design-world]:root #main[data-view="library"] .january-library-section small{font:400 1rem/1.2 'DM Sans',sans-serif;color:var(--muted)}
+html[data-design-world]:root #main[data-view="library"] .january-library-notes{display:grid;margin-top:20px;gap:6px}
+html[data-design-world]:root #main[data-view="library"] .january-library-notes .library-source-row{width:100%;padding:10px 0;display:grid;grid-template-columns:50px minmax(0,1fr) auto auto;align-items:center;gap:10px;color:var(--ink);background:none!important;box-shadow:none!important;border:0;border-block-start:1px solid color-mix(in srgb,var(--muted) 20%,transparent);border-radius:0;text-align:left}
+html[data-design-world]:root #main[data-view="library"] .january-library-notes .library-source-row>.badge{width:48px;height:48px}
+html[data-design-world]:root #main[data-view="library"] .library-searchline{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+html[data-design-world]:root #main[data-view="library"] .library-searchline>label{min-width:0}
+html[data-design-world]:root #main[data-view="library"] :is(.january-reader-open,.january-book-volume>.library-source-row):focus-visible{outline:2px solid var(--theme-a);outline-offset:4px}
+/* Quiet reader: one compact, named toolbar with a clear return action. */
+html[data-design-world]:root #modal.reader-immersive>.dialog-head{position:absolute!important;clip-path:inset(50%);width:1px;height:1px;min-height:0!important;overflow:hidden;padding:0!important;pointer-events:none}
+html[data-design-world]:root #modal.reader-immersive .reader-chrome{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px clamp(12px,3vw,36px);border-bottom:1px solid var(--rr-line)}
+html[data-design-world]:root #modal.reader-immersive .reader-chrome-title{color:var(--rr-ink);text-align:center;font:600 .9rem/1.3 'DM Sans',sans-serif;overflow-wrap:anywhere;min-width:0}
+html[data-design-world]:root #modal.reader-immersive .reader-chrome-author{font-weight:400;color:var(--rr-sub)}
+html[data-design-world]:root #modal.reader-immersive .reader-chrome-tools{display:flex;flex-wrap:nowrap;justify-content:end;gap:2px}
+html[data-design-world]:root #modal.reader-immersive :is(.reader-toolbar-icon,.reader-toolbar-bookmark){font-size:1.3rem!important;display:grid;place-items:center;min-width:44px;padding:4px}
+html[data-design-world]:root #modal.reader-immersive .reader-toolbar-bookmark[aria-pressed="true"] svg{fill:currentColor}
+html[data-design-world]:root #modal.reader-immersive .reader-ui-button.reader-library-back{white-space:nowrap}
+html[data-design-world]:root #modal.reader-immersive .reader-paper{max-width:655px;width:100%;padding:clamp(28px,5vw,58px) 0 24px}
+html[data-design-world]:root #modal.reader-immersive .reader-page-area{grid-template-columns:clamp(30px,5vw,60px) minmax(0,655px) clamp(30px,5vw,60px)}
+html[data-design-world]:root #modal.reader-immersive #reader-section{font-family:Newsreader,Georgia,serif;font-size:clamp(2rem,4vw,3rem);line-height:1.13;margin:0 0 28px}
+html[data-design-world]:root #modal.reader-immersive #reader-content{line-height:1.5;max-width:655px}
+html[data-design-world]:root #modal.reader-immersive[data-reader-face="serif"] #reader-content{font-family:Newsreader,Georgia,serif}
+html[data-design-world]:root #modal.reader-immersive .reader-bottom{border-top:1px solid var(--rr-line)}
+html[data-design-world]:root #modal.reader-immersive .reader-one-page{display:flex;justify-content:space-between;flex-direction:row-reverse}
+html[data-design-world]:root #modal.reader-immersive .reader-more-choice{justify-self:start}
+@media(max-width:1000px){html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ html[data-design-world]:root #modal.audio-studio-dialog .january-audio-title{padding:4px 0 12px}
+ html[data-design-world]:root #modal.audio-studio-dialog .january-audio-title h3{font-size:2.65rem}
+ html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-workspace{grid-template-columns:1fr;gap:12px}
+ html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode-grid{grid-template-columns:1fr;gap:2px}
+ html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode.btn{grid-template-columns:57px minmax(0,1fr) 27px;align-items:center;justify-items:start;text-align:start;gap:12px;padding:2px 0!important}
+ html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode .as-mode-icon{height:57px;width:57px}
+ html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode .as-mode-content strong{font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600}
+ html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-create{border:0!important;padding-inline:0!important;gap:8px}
+ html[data-design-world]:root #modal.audio-studio-dialog .january-audio-shortcuts{margin-top:5px;padding:3px 0;border-block-end:1px solid color-mix(in srgb,var(--muted) 24%,transparent)}
+ html[data-design-world]:root #modal.audio-studio-dialog .january-audio-shortcuts>.btn{padding:6px 0}
+ html[data-design-world]:root #main[data-view="library"] :is(.january-bookshelf,.reader-shelf){grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+ html[data-design-world]:root #main[data-view="library"] .library-searchline{gap:4px}
+ html[data-design-world]:root #main[data-view="library"] .library-searchline>.btn{padding-inline:5px;white-space:nowrap;font-size:.8rem}
+ html[data-design-world]:root #main[data-view="library"] .january-library-notes .library-source-row{grid-template-columns:40px minmax(0,1fr) auto}
+ html[data-design-world]:root #main[data-view="library"] .january-library-notes .library-source-row>svg{display:none}
+ html[data-design-world]:root #modal.reader-immersive .reader-chrome{grid-template-columns:auto minmax(0,1fr);gap:2px}
+ html[data-design-world]:root #modal.reader-immersive .reader-chrome-title{grid-column:1/-1;grid-row:2;text-align:start;font-weight:500;font-size:.75rem;padding:3px 0}
+ html[data-design-world]:root #modal.reader-immersive .reader-chrome-tools{grid-column:2;grid-row:1}
+ html[data-design-world]:root #modal.reader-immersive .reader-paper{padding:30px clamp(18px,5vw,24px) 24px}
+ html[data-design-world]:root #modal.reader-immersive .reader-chrome-tools>.reader-ui-button{width:44px;min-width:44px;min-height:44px;padding:3px}
+}
+
+/* Browser QA: keep missing covers equal to real image slots. */
+html[data-design-world]:root #main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art){flex:0 0 auto!important;aspect-ratio:2/3!important;max-height:none!important}
+/* The reference uses a quiet dedicated page, not a floating dialog. */
+html[data-design-world]:root #modal.audio-studio-dialog:has(.january-audio-studio){position:fixed;inset:0;margin:0;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--gallery-canvas,var(--theme-paper))!important;overflow:auto}
+html[data-design-world]:root #modal.audio-studio-dialog:has(.january-audio-studio)>.dialog-head{width:min(1440px,calc(100% - 2 * clamp(20px,5.6vw,76px)));margin-inline:auto;padding:12px 0;min-height:60px;background:none;border:0;box-shadow:none;justify-content:space-between}
+html[data-design-world]:root #modal.audio-studio-dialog:has(.january-audio-studio)>.dialog-head h2{font:600 .85rem/1.3 'DM Sans',sans-serif!important;letter-spacing:.12em;text-transform:uppercase;outline:none!important;margin-inline:auto;color:var(--green);text-shadow:none}
+html[data-design-world]:root #modal.audio-studio-dialog:has(.january-audio-studio)>form{width:min(1440px,calc(100% - 2 * clamp(20px,5.6vw,76px)));margin-inline:auto;padding:20px 0 40px!important;background:none!important}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-create{border-radius:0!important;box-shadow:none!important;background:none!important;border-top:0!important;border-bottom:0!important;border-right:0!important}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-time-value>strong{color:var(--ink)!important}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-create-actions{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:10px!important}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-create-actions>.btn{width:auto!important;max-width:100%;flex:0 1 auto!important}
+html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-mode.selected::after{display:none!important}
+@media(max-width:650px){html[data-design-world]:root #modal.audio-studio-dialog:has(.january-audio-studio)>form{padding-top:4px!important}html[data-design-world]:root #modal.audio-studio-dialog .january-audio-studio .as-create{border:0!important}}
+/* Older tactile rules set the mobile cards to flex; explicitly restore the
+   reference's compact microphone / copy / checked-state rows. */
+@media(max-width:650px){
+  html[data-design-world]:root #modal#modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode.btn{display:grid!important;grid-template-columns:57px minmax(0,1fr) 27px!important;grid-template-rows:auto!important;align-items:center!important;justify-items:start!important;align-content:center!important;justify-content:normal!important;min-height:67px!important;height:auto!important;max-height:none!important;padding:4px 0!important;margin:0!important;gap:10px!important;text-align:left!important}
+  html[data-design-world]:root #modal#modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode .as-mode-icon{width:57px!important;height:57px!important;min-height:0!important;max-height:57px!important;margin:0!important}
+  html[data-design-world]:root #modal#modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode .as-mode-content{text-align:left!important;justify-items:start!important;align-items:center!important;gap:2px!important;margin:0!important;width:100%!important}
+  html[data-design-world]:root #modal#modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode .as-mode-check{margin:0!important;justify-self:end;align-self:center}
+  html[data-design-world]:root #modal#modal.audio-studio-dialog .january-audio-studio .as-mode-grid .as-mode:not(.selected) .as-mode-check{visibility:visible!important;opacity:1!important;color:var(--muted)!important}
+}

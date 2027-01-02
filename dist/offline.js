@@ -16,8 +16,17 @@ const Offline=(()=>{
       }
     }
     result.done=[...new Set([...local.done,...incoming.done])]
+    if(incoming.askChats){
+      result.askChats=result.askChats||[]
+      for(const chat of incoming.askChats){
+        const at=result.askChats.findIndex(c=>c.id===chat.id)
+        if(at<0){if(result.askChats.length>=100)throw Error('Combining these backups would exceed 100 chats. Delete an unneeded chat or keep a separate backup.');result.askChats.push(clone(chat))}
+        else if(!equal(result.askChats[at],chat)){conflicts.push({area:'Ask chats',title:chat.title,id:chat.id});if(policy==='incoming')result.askChats[at]=clone(chat)}
+      }
+    }
+    // The optional model is a receiving-device preference, never imported consent.
     for(const key of Object.keys(incoming)){
-      if(['version','revision','materials','sessions','outputs','done'].includes(key))continue
+      if(['version','revision','materials','sessions','outputs','done','askChats','askLocalModel'].includes(key))continue
       if(result[key]==null)result[key]=clone(incoming[key])
       else if(incoming[key]!=null&&!equal(result[key],incoming[key])){
         conflicts.push({area:key,title:key})
@@ -165,45 +174,54 @@ if(typeof document!=='undefined'){
     if(typeof setProfileDialog==='function')setProfileDialog('profile-device-dialog')
   }
   function accessibilityGallery(){
-    show('Accessibility',accountPage('Accessibility','Reading and motion','Choose text size and whether to reduce moving effects. These settings follow you across lessons on this device.',
+    show('Accessibility',accountPage('Make it comfortable.','My account / Device','Choose what makes reading and listening easier on this device.',
       '<div class="gallery-setting-controls">'+select('textSize','Text size',['Normal','Large','Extra large'],data.settings?.textSize||'Normal')+
       '<label class="choice"><input name="reduceMotion" type="checkbox" '+(data.settings?.reduceMotion?'checked':'')+'><span><strong>Reduce motion</strong><small>Keep moving details still</small></span></label>'+
-      '<p class="hint">Captions can be turned on from each video’s controls when available.</p></div>'+
+      '<label class="choice"><input name="highContrast" type="checkbox" '+(data.settings?.highContrast?'checked':'')+'><span><strong>Higher contrast</strong><small>Make words and controls stand out.</small></span></label>'+
+      '<label class="choice"><input name="showCaptions" type="checkbox" '+(data.settings?.showCaptions?'checked':'')+'><span><strong>Show captions</strong><small>Use captions when a video includes them.</small></span></label></div>'+
       '<div class="gallery-readable-example"><strong>Reading preview</strong><p>One clear idea at a time. Choose words that make sense to you.</p></div>',
-      {art:'raised-hero-leaf.webp',section:'Display options',back:'device',backLabel:'Settings',actionsHtml:foot(submit('Save settings','check'))}),async fd=>{
+      {art:'green/read.png',section:'Display options',back:'device',backLabel:'Settings',actionsHtml:foot(submit('Save changes','check'),button('resetAccessibility','Reset to defaults','','text'))}),async fd=>{
       const textSize=fd.get('textSize')
       if(!['Normal','Large','Extra large'].includes(textSize))throw Error('Choose a text size.')
-      await update(d=>{d.settings={...(d.settings||{}),textSize,reduceMotion:fd.has('reduceMotion')}})
-      deviceSettings();toast('Device settings saved')
+      await update(d=>{d.settings={...(d.settings||{}),textSize,reduceMotion:fd.has('reduceMotion'),highContrast:fd.has('highContrast'),showCaptions:fd.has('showCaptions')}})
+      accessibilityGallery();toast('Device settings saved')
     },true)
     if(typeof setProfileDialog==='function')setProfileDialog('profile-accessibility-dialog')
     const size=$('[name="textSize"]'),preview=$('.gallery-readable-example')
     if(size&&preview){const refresh=()=>{preview.dataset.size=size.value};size.addEventListener('change',refresh);refresh()}
   }
   function installGallery(){
-    show('Install Dayleaf',accountPage('Install Dayleaf','Device and offline access','Open your library from your home screen and get straight back to the last lesson.',
+    show('Offline access',accountPage('Study offline.','This device','Keep learning when you have no internet. Your saved source files stay here.',
       '<div class="gallery-install-status"><p id="offline-ready">Checking offline app files…</p><p id="capacity">'+esc(bytes(Offline.total(data)))+' of your saved files.</p></div>'+
-      '<div class="gallery-account-rows">'+accountRow('installApp','Add to Home Screen','Install from your browser, if supported','download')+
+      '<div class="gallery-account-rows"><div class="device-status-row"><span><strong>Books and notes</strong><small>Saved on this device</small></span><span class="device-status">'+esc(plural(data.materials.filter(m=>m.kind==='book'||m.kind==='note').length,'source'))+'</span></div><div class="device-status-row"><span><strong>Saved audio</strong><small>Available recordings</small></span><span class="device-status">'+esc(plural(data.outputs.filter(o=>o.format==='audio'&&o.file).length,'lesson'))+'</span></div><div class="device-status-row"><span><strong>Voice tools</strong><small>Natural voice engine download, 92.4 MB</small></span><span class="device-status" id="offline-voice-status">Checking…</span></div>'+accountRow('installApp','Add to Home Screen','Install from your browser, if supported','download')+
       accountRow('keepStorage','Keep files offline','Ask this browser to preserve local files','lock')+
       accountRow('backup','Save a backup','Keep your own private copy','download')+'</div>'+
       hint('Use your browser’s Install app or Add to Home Screen option when the install prompt is not offered. NotebookLM and web links still need internet.'),
-      {art:'raised-hero-leaf.webp',section:stateText(),back:'device',backLabel:'Settings',actionsHtml:foot(button('installApp','Install Dayleaf','download','primary'))}),null,true)
+      {art:'green/read.png',section:stateText(),back:'device',backLabel:'Settings',actionsHtml:foot(button('installApp','Install Dayleaf','download','primary'))}),null,true)
     if(typeof setProfileDialog==='function')setProfileDialog('profile-install-dialog')
-    checkOfflineReady()
+    checkOfflineReady();const voice=$('#offline-voice-status');if(voice){if(typeof VoiceModel!=='undefined'&&VoiceModel.has){VoiceModel.has().then(v=>{if(voice.isConnected)voice.textContent=v?'Available':'Not downloaded'}).catch(()=>{if(voice.isConnected)voice.textContent='Check in Audio studio'})}else voice.textContent='Check in Audio studio'}
   }
   function syncGallery(){
-    show('Sync progress',accountPage('Sync progress','Optional connection','Set up a compatible encrypted progress service to share study progress across devices. Your books stay on this device.',
+    show('Sync progress',accountPage('Connect another device.','My account / My data','Pair your own devices to keep your place. Your books stay on this device.',
       '<div class="gallery-sync-controls">'+syncSection()+'</div>'+accountRow('backup','Use a backup instead','Move files yourself','download'),
-      {art:'artwork/material-link.webp',section:syncConfig()?'Paired device':'Connection status',back:'data',backLabel:'My data'}),null,true)
+      {art:'green/privacy.png',section:syncConfig()?'Paired device':'Connection status',back:'data',backLabel:'My data'}),null,true)
     if(typeof setProfileDialog==='function')setProfileDialog('profile-sync-dialog')
     if(!syncConfig()){
       const el=$('#sync-status')
       if(el)syncAvailable().then(()=>{if(el.isConnected)el.textContent='Optional encrypted sync service is ready.'}).catch(()=>{if(el.isConnected)el.textContent='The optional sync server is not connected on this copy. Private backups remain available.'})
     }
   }
+  function applyPreferredCaptions(video){
+    if(!data?.settings?.showCaptions||video?.tagName!=='VIDEO'||video.dataset.dayleafCaptionApplied)return
+    const track=Array.from(video.textTracks||[]).find(t=>t.kind==='captions'||t.kind==='subtitles')
+    if(track){video.dataset.dayleafCaptionApplied='true';track.mode='showing'}
+  }
+  document.addEventListener('loadedmetadata',e=>applyPreferredCaptions(e.target),true)
   function applyDeviceSettings(){
     document.documentElement.dataset.textSize=data.settings?.textSize||'Normal'
     document.documentElement.classList.toggle('reduce-motion',!!data.settings?.reduceMotion)
+    document.documentElement.classList.toggle('high-contrast',data.settings?.highContrast??(window.matchMedia?.('(prefers-contrast: more)').matches||false))
+    if(data.settings?.showCaptions)for(const video of document.querySelectorAll('video'))applyPreferredCaptions(video)
   }
   function openMerge(){
     show('Combine two private backups',hint('Keep both libraries by adding new records. Review any differences first. If the same record changed on both devices, choose which copy to keep.')+'<label>Dayleaf backup<input type="file" name="backup" accept=".dayleaf,application/octet-stream" required></label>'+foot(button('device','Cancel'),submit('Compare the two copies')),async fd=>{
@@ -225,6 +243,7 @@ if(typeof document!=='undefined'){
   }
   Object.assign(actions,{
     device:deviceSettings,accessibilityGallery,installGallery,syncGallery,
+    resetAccessibility:async()=>{await update(d=>{d.settings={...(d.settings||{}),textSize:'Normal',reduceMotion:false,showCaptions:false};delete d.settings.highContrast});accessibilityGallery();toast('Accessibility settings reset.')},
     mergeBackup:openMerge,
     syncCreate:makePair,syncJoin:joinPair,syncShowCode:showPair,
     syncCopyDraft:()=>copy(pairingDraft),syncCopyCode:()=>{const c=syncConfig();if(c)return copy(c.secret)},
@@ -246,6 +265,6 @@ if(typeof document!=='undefined'){
   window.addEventListener('online',()=>{if(data)render();if(syncConfig()?.auto&&!modal.open)runDeviceSync(true)})
   window.addEventListener('offline',()=>{if(data)render()})
   if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline app shell not installed:',e.message))
+    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(e=>console.warn('Offline app shell not installed:',e.message))
   })
 }

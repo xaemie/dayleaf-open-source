@@ -10,11 +10,43 @@ function fileKind(file){
 function kindOptions(kind) {
   return Object.entries(D.kinds).map(([id,v])=>`<option value="${id}" ${kind===id?'selected':''}>${v}</option>`).join('')
 }
+
+function glossyLibraryArt(asset='paper'){
+  return ['paper','mic','cal','key'].includes(asset)?'<figure class="glossy-lib-art" aria-hidden="true"><div class="glossy-lib-sprite '+asset+'"><img src="green/glass.png" alt="" draggable="false"></div></figure>':'<figure class="glossy-lib-art glossy-person" aria-hidden="true"><img src="green/'+esc(asset)+'.png" alt="" draggable="false"></figure>'
+}
+function glossyLibraryScene(label,title,content,art='paper',className=''){
+  return '<section class="glossy-lib-scene '+className+'"><div class="glossy-lib-copy"><p class="glossy-lib-eyebrow">'+esc(label)+'</p><h2>'+title+'</h2>'+content+'</div>'+glossyLibraryArt(art)+'</section>'
+}
+function glossyLibraryAdd(){
+  const rows=[['files','Choose files','Add several files at once.','upload'],['note','Write or paste notes','Save text for a lesson.','edit'],['link','Add a link','Keep a page or video address.','link']]
+  show('Add a source',glossyLibraryScene('Library','Add a <i>source.</i>', '<p>Bring in a book, your own notes or a recording.</p><div class="glossy-lib-lines">'+rows.map(([mode,title,detail,icon])=>'<button type="button" class="glossy-lib-line" data-act="addMode" data-mode="'+mode+'">'+I(icon,22)+'<span><strong>'+title+'</strong>'+(detail?'<small>'+detail+'</small>':'')+'</span>'+I('right',18)+'</button>').join('')+'</div>'+foot(button('close','Back to library','','text'))),null,true)
+}
+function glossyReadingPlace(m){
+  const r=m.readerState||{}
+  if(!r.key)return {label:'Start reading',percent:null}
+  if(r.mode==='pdf'&&Number.isInteger(r.sectionIndex)&&r.sectionCount>0){
+    const page=Math.min(r.sectionCount,r.sectionIndex+1)
+    return {label:'Page '+page+' of '+r.sectionCount,percent:Math.min(100,Math.max(0,Math.round(page/r.sectionCount*100))),chapter:r.chapterTitle}
+  }
+  if(r.sectionCount>0&&Number.isInteger(r.sectionIndex)){
+    const n=Math.max(0,Math.min(r.sectionCount,r.sectionIndex+1)),page=Math.max(1,(r.page||0)+1)
+    return {label:'Section '+n+' of '+r.sectionCount+' · Page '+page,percent:null,chapter:r.chapterTitle}
+  }
+  return {label:'Return to your saved reading place',percent:null,chapter:r.chapterTitle}
+}
+function glossyCover(m,cls=''){
+  return '<span class="book-cover-slot glossy-cover '+cls+'" data-cover-tone="'+coverTone(m)+'" aria-hidden="true" data-book-cover-id="'+esc(m.id)+'"><span class="glossy-cover-fallback"><strong'+bookTitleAttrs(m)+'>'+esc(bookDisplayTitle(m))+'</strong><small'+bookAuthorAttrs(m)+'>'+esc(bookDisplayAuthor(m))+'</small></span></span>'
+}
+function glossyImportReview(records,duplicates=[]){
+  const ready=libraryReadable(records),missing=records.filter(m=>!ready.includes(m))
+  const rows=(items,isReady)=>items.map(m=>'<div class="glossy-lib-line">'+I(m.kind==='audio'?'headphones':m.kind==='note'?'edit':'book',22)+'<span><strong>'+esc(m.filename||m.title)+'</strong><small>'+esc(isReady?plural(Materials.passages(m).length,'readable part'):libraryMaterialState(m).explanation)+'</small></span>'+(isReady?I('check',17):button('source','Open','','text','data-id="'+esc(m.id)+'"'))+'</div>').join('')
+  show('Ready to study?',glossyLibraryScene('Import · '+plural(records.length,'file'),'Ready to <i>study?</i>',hint(plural(ready.length,'source')+' ready.'+(missing.length?' '+plural(missing.length,'source')+(missing.length===1?' needs':' need')+' readable text. Your original files were kept.':''))+(ready.length?'<div class="glossy-lib-lines">'+rows(ready,true)+'</div>':'')+(missing.length?'<h3>Needs attention</h3><div class="glossy-lib-lines">'+rows(missing,false)+'</div>':'')+(duplicates.length?hint(plural(duplicates.length,'duplicate')+' skipped; existing files were kept.'):'')+foot(missing.length&&['audio','video'].includes(missing[0].kind)?button('attachTranscript','Add transcript','edit','primary','data-id="'+esc(missing[0].id)+'"'):button('new','Plan a lesson','plus','primary','data-ids="'+records.map(r=>r.id).join(',')+'"'),button('close','Finish later','','text')),missing.some(m=>['audio','video'].includes(m.kind))?'mic':'paper'),null,true)
+}
 function addMaterial(mode='files',record=null) {
   const m=record||{},files=mode==='files'&&!record
   let queuedFiles=[],queueNotice=''
   const tabs=`<div class="segmented library-import-tabs" aria-label="Material format">${[['files','Files','upload'],['note','Note','edit'],['link','Link','link']].map(([key,name,ic])=>button('addMode',name,ic,'chip '+(mode===key?'active':''),'data-mode="'+key+'" aria-pressed="'+(mode===key)+'"')).join('')}</div>`
-  const content='<div class="library-import">'+(record?'':`<aside class="gallery-import-intro"><p>${files?'Add books, notes and recordings. Your original files stay on this device.':mode==='link'?'Save a web address and the passage you want to study.':'Write a thought while it is fresh. You can use it in a lesson later.'}</p><img src="artwork/${mode==='link'?'material-link':'material-notes'}.webp" alt="" width="320" height="320"></aside>`+tabs)+
+  const content='<div class="library-import">'+(record?'':`<aside class="gallery-import-intro"><p>${files?'Add books, notes and recordings. Your original files stay on this device.':mode==='link'?'Save a web address and the passage you want to study.':'Write a thought while it is fresh. You can use it in a lesson later.'}</p>${glossyLibraryArt('paper')}</aside>`+tabs)+
     (files?`<label class="drop library-drop" id="drop">${I('upload',24)}<strong>Choose files or drop them here</strong>
       <span>Books, notes, pictures, audio and video · Up to 100 files per batch</span>
       <input type="file" accept="${acceptFiles}" name="media" multiple aria-label="Choose files to add"></label>
@@ -27,12 +59,12 @@ function addMaterial(mode='files',record=null) {
     <div class="library-option-body">${record&&canHaveBookCover(m)?`<div class="book-cover-edit"><label>Exact title on the book cover (optional)<textarea name="cover-title" rows="3" maxlength="200000" placeholder="Leave blank to use the original book metadata">${esc(m.bookCoverDetails?.title||'')}</textarea></label><label>Exact author names (one per line)<textarea name="cover-authors" rows="3" maxlength="200000" placeholder="Leave blank to use the original book metadata">${esc((m.bookCoverDetails?.authors||[]).join('\n'))}</textarea></label><p class="hint">Only fill these in if the original book details are missing or different from its cover.</p></div>`:''}<div class="form-grid library-metadata-grid">${field('author','Author (optional)',m.author,'maxlength="100"')}${field('subject','Subject or course',m.subject,'maxlength="100"')}${field('folder','Folder',m.folder,'maxlength="80"')}${field('collection','Collection',m.collection,'maxlength="80"')}${field('difficulty','Difficulty',m.difficulty,'maxlength="80"')}${field('tags','Tags, separated by commas',(m.tags||[]).join(', '),'maxlength="200"')}</div>
     ${field('focus','Focus for the lesson (optional)',m.focus,'maxlength="96" placeholder="e.g. Chapter 3 or the example at 04:20"')}</div></details></div>
     <p class="hint" id="filehint" hidden>Each file uses its own name and type. Optional organising details apply to all files. You can edit each later.</p>
-    ${files?hint('Scanned pictures and pages can be opened as originals. Automatic OCR is not bundled; paste notes for searchable text.'):''}
+    ${files?`<details class="library-option"><summary>Text extraction <small>Manual notes for scanned PDFs and pictures</small></summary><div class="library-option-body"><label class="choice"><input type="checkbox" name="recognise"> Read scanned PDF pages or pictures with English OCR (up to three pages; may be slow)</label>${hint('OCR reads visible English text on this device. Review its accuracy before using it.')}</div></details>`:''}
     <div id="extract-status" class="hint" role="status" aria-live="polite"></div>
     ${files?button('cancelExtract','Skip reading text','','text','hidden'):''}
     ${hint('Saved on this device. The original stays available. Dayleaf extracts readable text locally when possible.')}${files?hint('For recordings, attach a transcript later or add timestamped video notes.'):''}
-    ${foot(afterMaterial?button('cancelMaterial','Back to my plan'):button('close','Cancel'),submit(record?'Save changes':'Save to library','check'))}</div>`
-  show(record?'Edit material':'Add to library',content,async fd=>{
+    ${foot(afterMaterial?button('cancelMaterial','Back to my plan'):button('close','Cancel'),submit(record&&m.kind==='note'&&!m.file?'Save note':record?'Save changes':'Save to library','check'))}</div>`
+  show(record&&m.kind==='note'&&!m.file?'Edit note':record?'Edit material':'Add a source',content,async fd=>{
     if(extractController)throw Error('An import is already running.');const media=files?[...queuedFiles]:[null],records=[],blobs=[],duplicates=[];
     if(files&&!media.length)throw Error('Choose one or more files that have content.')
     let unlock=()=>{}
@@ -88,9 +120,20 @@ function addMaterial(mode='files',record=null) {
     if(record)return viewMaterial(m.id)
     toast(plural(records.length,'material')+' saved'+(duplicates.length?' · '+duplicates.length+' duplicate files skipped':''))
     if(tab==='library'){libraryPage='sources';kind='all';search='';resetMaterialFilters();render()}
-    if(!data.sessions.length)show('Saved to your library',hint('Plan your first lesson from '+(records.length===1?'“'+esc(records[0].title)+'”':'these materials')+'.')+
-      foot(button('close','Done'),button('new','Plan a lesson','sparkle','primary','data-ids="'+records.map(r=>r.id).join(',')+'"')))
+    if(files)glossyImportReview(records,duplicates)
+    else if(!data.sessions.length)show('Saved to your library',hint('Plan your first lesson from '+(records.length===1?'“'+esc(records[0].title)+'”':'these materials')+'.')+foot(button('close','Done'),button('new','Plan a lesson','sparkle','primary','data-ids="'+records.map(r=>r.id).join(',')+'"')))
   })
+  modal.classList.add('glossy-library-editor');
+  if(record&&typeof document.createElement==='function'){
+    const form=$('#form'),status=document.createElement('p');status.className='hint glossy-edit-status';status.setAttribute('role','status');status.textContent='Saved on this device';form.insertBefore(status,form.firstChild);
+    let dirty=false;form.addEventListener('input',()=>{dirty=true;status.textContent='Unsaved changes'});
+    const confirmDiscard=()=>{if(!dirty||!form.isConnected)return false;let notice=form.querySelector('.glossy-edit-warning');if(!notice){notice=document.createElement('div');notice.className='glossy-edit-warning';notice.setAttribute('role','alert');notice.innerHTML='<p>Leave without saving your changes?</p><div class="actions"><button type="button" class="btn primary" data-keep-editing>Keep editing</button><button type="button" class="btn text" data-discard-edit>Discard changes</button></div>';form.prepend(notice);notice.querySelector('[data-keep-editing]').onclick=()=>{notice.remove();form.querySelector('input,textarea')?.focus()};notice.querySelector('[data-discard-edit]').onclick=()=>{dirty=false;hide()}}
+      notice.querySelector('[data-keep-editing]')?.focus();notice.scrollIntoView({block:'nearest'});return true
+    };
+    const editAbort=new AbortController();modal.addEventListener('close',()=>editAbort.abort(),{once:true});
+    modal.addEventListener('cancel',e=>{if(confirmDiscard())e.preventDefault()},{signal:editAbort.signal});
+    for(const close of [modal.querySelector('.dialog-head [data-act=close]'),form.querySelector('.actions button[data-act=close]')])close?.addEventListener('click',e=>{if(confirmDiscard()){e.preventDefault();e.stopImmediatePropagation()}},{capture:true})
+  }
   if(files) {
     const fileInput=$('[name=media]'),drop=$('#drop'),list=$('#queue-list'),summary=$('#queue-summary')
     const skip=$('[data-act=cancelExtract]');if(skip){skip.disabled=true;skip.hidden=true}
@@ -131,6 +174,15 @@ async function previewFile(item) {
     viewerURL=URL.createObjectURL(blob)
     node.src=viewerURL
     node.controls=true
+    if(tag==='video'){
+      node.playsInline=true
+      node.className='glossy-video-player'
+      // Only actual saved timed transcript passages become captions. No synthetic times.
+      if(typeof node.addTextTrack==='function'&&typeof VTTCue==='function'){
+        const timed=Materials.passages(item).filter(p=>p.kind==='transcript'&&Number.isFinite(p.start)&&Number.isFinite(p.end)&&p.start>=0&&p.end>p.start&&typeof p.text==='string')
+        if(timed.length)try{const track=node.addTextTrack('captions','Saved transcript');track.mode='disabled';for(const p of timed)track.addCue(new VTTCue(p.start,p.end,p.text.replace(/[<>]/g,c=>c==='<'?'‹':'›')))}catch{}
+      }
+    }
     if(tag!=='img'){
       node.preload='metadata';
       node.addEventListener('loadedmetadata',()=>{if(item.resume?.seconds>0&&item.resume.seconds<node.duration)node.currentTime=item.resume.seconds})
@@ -151,10 +203,10 @@ function localMediaControls(item){
   const duration=seconds?Materials.clock(seconds).split('.')[0]:'Runtime shown when playable'
   return `<section class="guide"><h3>Understand this ${media==='video'?'video':'recording'}</h3>
   ${hint(esc(duration)+(info?.width?' · '+info.width+' × '+info.height:''))}
-  ${hint('Speech and pictures are separate sources of evidence. Attach a local transcript for what was said. '+(media==='video'?'Add a note about what was shown, or write down text visible in a chosen frame. ':'')+'Import a transcript or type notes. Automatic transcription and OCR are not bundled.')}
+  ${hint('Speech and pictures are separate sources of evidence. Attach a local transcript for what was said. '+(media==='video'?'Add a note about what was shown, or read text visible in a chosen frame. ':'')+'Optional local speech recognition needs a compatible model file. Review all recognised text before saving.')}
   ${item.transcriptInfo?hint('Transcript: '+esc(item.transcriptInfo.filename)+' · '+item.transcriptInfo.passages+' passages'+(item.transcriptInfo.timed?' with times':'')):''}
-  <div class="row">${button('attachTranscript',item.transcriptInfo?'Replace spoken words':'Add spoken words','upload','outline','data-id="'+item.id+'"')}
-  ${media==='video'?button('videoNote','Note what I see','edit','outline','data-id="'+item.id+'"'):''}
+  <div class="row">${button('localSpeech','Turn speech into text','','outline','data-id="'+item.id+'"')}${button('attachTranscript',item.transcriptInfo?'Replace spoken words':'Add spoken words','upload','outline','data-id="'+item.id+'"')}
+  ${media==='video'?button('videoNote','Note what I see','edit','outline','data-id="'+item.id+'"')+button('frameRead','Read text in this frame','','outline','data-id="'+item.id+'"'):''}
   ${item.transcriptInfo?button('removeTranscript','Remove written speech','','text','data-id="'+item.id+'"'):''}</div><p id="frame-status" class="hint" role="status" aria-live="polite"></p></section>`
 }
 function transcriptDialog(id){
@@ -162,7 +214,7 @@ function transcriptDialog(id){
   show('Add spoken words',hint('Paste the spoken words or choose a text or subtitle file. A transcript is a written copy of speech. Dayleaf can search those words and use them to help you study. No audio or video is sent anywhere.')+
     (m.transcriptInfo?hint('Saving replaces the previous transcript only. The original recording and visual notes remain.'): '')+
     '<label>Transcript file<input type="file" name="transcript" accept=".srt,.vtt,.txt,.md,text/plain,text/vtt"></label><label>Or paste transcript text<textarea name="words" rows="7" maxlength="2000000" placeholder="Paste transcript text or timed subtitles"></textarea></label>'+
-    hint('Need a transcript? Make subtitles in another app, then import them here.')+
+    hint('Need a transcript? Use Transcribe locally with an optional Vosk model or make subtitles in another app and import them here.')+
     foot(button('source','Back to material','','outline','data-id="'+id+'"'),submit('Add spoken words')),async fd=>{
       const file=fd.get('transcript'),pasted=String(fd.get('words')||'').trim()
       if(file?.size&&pasted)throw Error('Choose a file or paste text, not both.')
@@ -174,7 +226,25 @@ function transcriptDialog(id){
     })
 }
 let speechController=null
-function localSpeechDialog(id){return transcriptDialog(id)}
+function localSpeechDialog(id){
+  const m=material(id);if(!m)return
+  show('Turn this recording into text',hint('Select Dayleaf’s optional English Speech Model (.tar.gz), or another compatible small Vosk model for the spoken language. The file and recording stay on this device. No external speech service, account or microphone is used.')+
+    hint('Use recordings up to ten minutes and 64 MB. A small model may still need several hundred MB of free memory. It can take longer on a low-memory device. The model is not saved in browser storage.')+
+    '<label>Local speech model<input type="file" name="model" accept=".gz,.tar.gz,application/gzip" required></label><p id="speech-status" class="hint" role="status" aria-live="polite"></p>'+
+    foot(button('cancelSpeech','Cancel'),submit('Turn speech into text')),async (fd,form)=>{
+      if(speechController)throw Error('Transcription already running.')
+      const modelFile=fd.get('model'),file=await S.file(id)
+      if(!file)throw Error('Original recording unavailable.')
+      const ctrl=new AbortController();speechController=ctrl
+      const status=$('#speech-status'),btn=form.querySelector('[type=submit]'),close=()=>ctrl.abort();modal.addEventListener('close',close,{once:true})
+      btn.disabled=true
+      try{
+        const vtt=await Extractors.transcribe(file,modelFile,{signal:ctrl.signal,onProgress:t=>{if(status?.isConnected)status.textContent=t}})
+        if(!status?.isConnected||!modal.open)return
+        speechReviewDialog(id,vtt)
+      }finally{btn.disabled=false;if(speechController===ctrl)speechController=null;modal.removeEventListener('close',close)}
+    })
+}
 function speechReviewDialog(id,vtt){
   show('Review recognised speech',hint('This text came from speech recognition on your own device. Speech recognition can make mistakes, especially with names, accents or noise. Check the words against the recording. The times are approximate. Saving replaces any previous speech transcript, but leaves the original and visual notes intact.')+
     '<label>Transcript (editable timed subtitles)<textarea name="transcript" rows="12" maxlength="2000000" required>'+esc(vtt)+'</textarea></label>'+
@@ -212,7 +282,17 @@ async function viewMaterial(id){
   if(!m)throw Error('This material is unavailable.')
   const a='data-id="'+esc(id)+'"'
   const state=libraryMaterialState(m)
-  show(bookDisplayTitle(m),(canHaveBookCover(m)?hint(esc(bookDisplayAuthor(m))):'')+`<div class="library-evidence-status"><span class="library-status ${state.ready?'library-ready':'library-pending'}">${esc(state.label)}</span><small>${esc(state.explanation)}</small></div>`+hint((m.demo?'Example · ':'')+D.kinds[m.kind])+librarySourceTools(m)+fileControls(m)+(!resumeLesson?libraryLinkedLessons(m):'')+
+  if(canHaveBookCover(m)&&!resumeLesson){
+    const place=glossyReadingPlace(m),idAttr='data-id="'+esc(m.id)+'"',highlights=Array.isArray(m.readerState?.highlights)?m.readerState.highlights.length:0
+    const progress=place.percent===null?'':('<div class="glossy-lib-progress"><progress max="100" value="'+place.percent+'" aria-label="Reading position"></progress><small>'+place.percent+'%</small></div>')
+    show(bookDisplayTitle(m),'<section class="glossy-lib-scene glossy-book-detail"><div class="glossy-lib-copy"><p class="glossy-lib-eyebrow">Book · '+esc(bookDisplayAuthor(m))+'</p><h2'+bookTitleAttrs(m)+'>'+esc(bookDisplayTitle(m))+'</h2>'+hint(esc(place.chapter||place.label))+progress+(place.chapter?hint(esc(place.label)):'')+foot(button('openReader',m.readerState?'Keep reading':'Read book','book','primary',idAttr),button('askFromSource','Ask this book','book','text',idAttr))+'<div class="glossy-lib-lines">'+button('glossyBookContents','Chapters','book','text',idAttr)+button('glossyBookHighlights','My highlights'+(highlights?' ('+highlights+')':''),'book','text',idAttr)+'</div><details class="library-option glossy-detail-more"><summary>More book options</summary>'+librarySourceTools(m)+fileControls(m)+libraryLinkedLessons(m)+foot(button('editSource','Edit','edit','text',idAttr),button('saveBookmark','Save my place','','text',idAttr),button('new','Plan a lesson','plus','primary','data-ids="'+esc(m.id)+'"'),button('deleteSource','Remove book','trash','danger',idAttr))+'</details></div><figure class="glossy-lib-art glossy-book-large">'+glossyCover(m)+'</figure></section>',null,true)
+    if(typeof DayleafCovers!=='undefined')DayleafCovers.refresh(modal,[m]);await previewFile(m);return
+  }
+  if(m.kind==='note'&&!m.file&&!resumeLesson&&!m.demo){
+    const idAttr='data-id="'+esc(id)+'"',date=m.importedAt&&Number.isFinite(Date.parse(m.importedAt))?new Intl.DateTimeFormat(undefined,{dateStyle:'medium'}).format(new Date(m.importedAt)):'Saved on this device'
+    show(m.title,glossyLibraryScene('My notes · '+date,esc(m.title),'<div class="glossy-note-text">'+esc(m.body||'')+'</div>'+foot(button('editSource','Edit note','edit','primary',idAttr),button('glossyAllNotes','All notes','book','text'))+'<details class="library-option"><summary>More note options</summary>'+librarySourceTools(m)+button('askFromSource','Ask about this source','book','text',idAttr)+fileControls({...m,body:''})+libraryLinkedLessons(m)+foot(button('copyNote','Copy text','copy','text',idAttr),button('new','Plan a lesson','plus','text','data-ids="'+esc(m.id)+'"'),button('deleteSource','Remove note','trash','danger',idAttr))+'</details>'),null,true);return
+  }
+  show(bookDisplayTitle(m),(canHaveBookCover(m)?hint(esc(bookDisplayAuthor(m))):'')+`<div class="library-evidence-status"><span class="library-status ${state.ready?'library-ready':'library-pending'}">${esc(state.label)}</span><small>${esc(state.explanation)}</small></div>`+hint((m.demo?'Example · ':'')+D.kinds[m.kind])+librarySourceTools(m)+(!m.demo?button('askFromSource','Ask about this source','book','outline','data-id="'+esc(m.id)+'"'):'')+fileControls(m)+(!resumeLesson?libraryLinkedLessons(m):'')+
     foot(...(resumeLesson?[button('resume','Back to session')]:
       m.demo?[button('useSample','Try this lesson','plus','primary',a)]:
       [button('deleteSource','Delete','trash','danger',a),button('editSource','Edit','edit','outline',a),button('saveBookmark','Save my place','','outline',a),button('new','Plan a lesson','plus','primary','data-ids="'+id+'"')])))
@@ -220,7 +300,7 @@ async function viewMaterial(id){
 }
 function outputRow(o) {
   return `<button type="button" class="agenda" data-act="output" data-id="${o.id}">
-  ${badge(D.formats[o.format].icon,o.format)}<span><strong>${esc(o.title)}</strong><small>${P.pretty(o.day)} · ${D.formats[o.format].name} · ${o.file?bytes(o.bytes):'Link'}</small></span>${I('right',18)}</button>`
+  ${badge(D.formats[o.format].icon,o.format)}<span><strong>${esc(o.title)}</strong><small>${P.pretty(o.day)} · ${D.formats[o.format].name} · ${o.format==='audio'&&Number.isFinite(o.runtimeSeconds)&&o.runtimeSeconds>0?esc(januaryTimeLeft(o.runtimeSeconds,o.resume?.seconds||0)||Lessons.runtime(o.runtimeSeconds)):o.file?bytes(o.bytes):'Link'}</small></span>${I('right',18)}</button>`
 }
 // Saved recordings use the same media file and keep the listening position
 // on this device. No new upload or voice model is needed.
@@ -267,23 +347,46 @@ async function savedAudioSwitch(id){
   if(listener?.media===$('#saved-lesson-audio')){listener.media.pause();await saveAudioListeningPosition(listener,true)}
   return viewOutput(id)
 }
+// Actual recorded cue segments are the only timed transcript. Never estimate
+// word or sentence times from an untimed script or imported media duration.
+function januaryReadAlong(o,runtime){
+  const cues=DayleafAudio.validCues(o.audioCues,runtime)
+  if(!cues.length)return o.audioScript?'<p class="hint">Transcript · no timing information</p><p class="reading january-untimed">'+esc(o.audioScript)+'</p>':'<p class="hint">No transcript saved with this recording.</p>'
+  return '<p class="hint january-cue-hint">Tap a recorded speech section to replay it.</p><div class="january-cues">'+cues.map((c,i)=>'<button type="button" class="january-cue" data-act="januaryReplayCue" data-start="'+c.start+'" data-end="'+c.end+'" data-index="'+i+'" aria-label="Replay at '+esc(audioPlayerClock(c.start))+': '+esc(c.text)+'"><time>'+esc(audioPlayerClock(c.start))+'</time><span>'+esc(c.text)+'</span></button>').join('')+'</div>'
+}
+function januaryPaintCue(media,o){
+  const panel=$('#january-read-along')
+  if(!panel)return
+  for(const row of panel.querySelectorAll('.january-cue')){
+    const active=media.currentTime>=Number(row.dataset.start)&&media.currentTime<Number(row.dataset.end)
+    if(active)row.setAttribute('aria-current','true')
+    else row.removeAttribute('aria-current')
+  }
+}
 async function openSavedAudio(o){
-  const tag=attrs({id:o.session},o.day),id='data-id="'+esc(o.id)+'"',runtime=Lessons.runtime(o.runtimeSeconds)
+  const tag=attrs({id:o.session},o.day),id='data-id="'+esc(o.id)+'"'
   const completed=o.resume?.finished===true||(Number.isFinite(o.runtimeSeconds)&&o.runtimeSeconds>0&&o.resume?.seconds>=o.runtimeSeconds-.15),hasResume=!completed&&o.resume?.seconds>0
-  const theme=audioStudioTheme({plan:{profile:data.profile||{}}}),queue=savedAudioQueue(o)
-  show(o.title,`<div class="saved-listener">
-    <div class="saved-listener-heading"><div><span class="session-kicker">${o.audioMode?esc(DayleafAudio.modeLabel(o.audioMode)):'Saved audio'} · On this device</span><h3>${completed?'Play it again!':hasResume?'Pick up where you left off.':'Earphones on!'}</h3><p id="saved-listener-runtime">${esc(runtime)} · ${bytes(o.bytes)}</p><p id="saved-listener-position">${completed?'Played to the end.':hasResume?'Saved place: '+audioPlayerClock(o.resume.seconds):'Available offline on this device.'}</p></div><img class="saved-listener-art" src="${esc(theme.art)}" alt="" draggable="false"></div>
-    <section class="as-player-card saved-listener-player" aria-label="Saved recording">${audioStudioPlayerMarkup(o.runtimeSeconds,'saved-lesson-audio','Listen to this saved lesson')}<p class="hint" id="saved-audio-status">Your listening position is saved while you play.</p></section>
-    <div class="session-next"><div><h3>Let’s see what stuck</h3><p>Practise from the sources in this lesson.</p></div>${button('savedAudioPractice','Try practice questions','book','primary',tag)}</div>
-    <details class="session-disclosure audio-bookmarks"><summary>Save a moment <small>Return to a favourite idea without searching.</small></summary><label>What do you want to remember? (optional)<input id="saved-bookmark-note" maxlength="160" placeholder="A quick note"></label>${button('savedAudioBookmark','Save this moment','plus','outline')}<div id="saved-bookmark-list" class="audio-bookmark-list">${savedAudioBookmarkRows(o)}</div></details>
-    ${o.audioScript?'<details class="session-disclosure"><summary>Read along</summary>'+audioTranscriptMarkup(o.audioScript,o.audioCues,o.runtimeSeconds,o.audioMode)+'</details>':''}
-    ${audioSourceTraceMarkup(o.audioSources)}
-    ${queue.length?'<details class="session-disclosure audio-replay-queue"><summary>Listen next <small>'+queue.length+' other saved recording'+(queue.length===1?'':'s')+'</small></summary><p class="hint">Choose manually. Recordings from this lesson come first; nothing plays automatically.</p>'+queue.map(v=>'<div class="audio-queue-row"><div><strong>'+esc(v.title)+'</strong><small>'+esc(Lessons.runtime(v.runtimeSeconds))+' · '+(v.session===o.session?'This lesson':'Another lesson')+'</small></div>'+button('savedAudioNext','Open audio','headphones','outline','data-id="'+esc(v.id)+'"')+'</div>').join('')+'</details>':''}
-    <div class="saved-listener-actions">${button('downloadFile','Download my audio','download','outline',id)}${button('savedAudioBack','Back to my lesson','left','text',tag)}</div>
-    <details class="session-disclosure"><summary>About this audio</summary>${hint(esc(o.filename)+' · '+bytes(o.bytes))}${o.link?external(o.link,'Open original link'):''}${o.audioEngine?hint('Voice engine: '+esc(o.audioEngine)):''}${button('deleteOutput','Delete saved lesson','trash','danger',id)}</details>
+  const queue=savedAudioQueue(o),s=session(o.session),title=s?.title||o.title
+  const outcome=s?.focus||s?.goal||''
+  show(o.title,`<div class="january-player">
+    <header class="january-player-top"><button type="button" class="btn text" data-act="januaryPlayerExit">${I('left',20)} Back</button><span>Now listening</span><details class="january-player-more"><summary aria-label="More playback options">•••</summary><div>${button('downloadFile','Download audio','download','text',id)}<div id="january-basic-slot"></div>${button('savedAudioBack','Back to my lesson','left','text',tag)}${button('deleteOutput','Delete saved lesson','trash','danger',id)}${o.link?external(o.link,'Open original link'):''}</div></details></header>
+    <div class="january-player-hero"><figure><img src="green/audio.png" class="glossy-person" alt="" draggable="false"></figure>
+       <section class="january-player-copy" aria-label="Saved recording"><p class="january-player-meta">${o.audioMode?esc(DayleafAudio.modeLabel(o.audioMode)):'Saved audio'} · On this device</p><h1>${esc(title)}</h1>${outcome?'<p>'+esc(outcome)+'</p>':''}<div class="january-player-controls">${audioStudioPlayerMarkup(o.runtimeSeconds,'saved-lesson-audio','Listen to this saved lesson')}</div><p class="hint" id="saved-audio-status">Your listening position is saved while you play.</p><p id="saved-listener-position" class="as-sr-only" aria-live="polite">${completed?'Played to the end.':hasResume?'Saved place: '+audioPlayerClock(o.resume.seconds):'Available offline on this device.'}</p><p id="saved-listener-runtime" class="as-sr-only">${esc(Lessons.runtime(o.runtimeSeconds))} · ${bytes(o.bytes)}</p></section>
+    </div>
+    <nav class="january-player-tabs" aria-label="Recording information">${['Read along','Bookmarks','Sources'].map((x,i)=>'<button type="button" class="btn text" data-act="januaryPlayerTab" data-panel="'+i+'" aria-pressed="'+(i===0)+'">'+x+'</button>').join('')}</nav>
+    <section id="january-read-along" class="january-player-panel" data-player-panel="0">${januaryReadAlong(o,Number(o.runtimeSeconds))}</section>
+    <section class="january-player-panel" data-player-panel="1" hidden><label>Bookmark note (optional)<input id="saved-bookmark-note" maxlength="160" placeholder="A quick note"></label>${button('savedAudioBookmark','Save this moment','plus','outline')}<div id="saved-bookmark-list" class="audio-bookmark-list">${savedAudioBookmarkRows(o)}</div></section>
+    <section class="january-player-panel" data-player-panel="2" hidden>${audioSourceTraceMarkup(o.audioSources)||'<p class="hint">No source trace was saved with this recording.</p>'}${o.audioEngine?hint('Voice engine: '+esc(o.audioEngine)):''}</section>
+    ${queue.length?'<details class="session-disclosure audio-replay-queue"><summary>Listen next <small>'+queue.length+' other saved recording'+(queue.length===1?'':'s')+'</small></summary><p class="hint">Choose manually. Nothing plays automatically.</p>'+queue.map(v=>'<div class="audio-queue-row"><div><strong>'+esc(v.title)+'</strong><small>'+esc(Lessons.runtime(v.runtimeSeconds))+' · '+(v.session===o.session?'This lesson':'Another lesson')+'</small></div>'+button('savedAudioNext','Open audio','headphones','outline','data-id="'+esc(v.id)+'"')+'</div>').join('')+'</details>':''}
+    <section class="january-practice"><h2>Ready to practise?</h2><p>Try questions from this lesson when you finish listening.</p>${button('savedAudioPractice','Try practice questions','book','outline',tag)}</section>
   </div>`,null,true)
   audioStudioDialog('result')
-  modal.classList?.add('saved-audio-dialog')
+  modal.classList?.add('saved-audio-dialog','january-player-dialog')
+  const basic=$('#as-standard-controls'),slot=$('#january-basic-slot')
+  if(basic&&slot)slot.append(basic)
+  const transport=$('.as-transport'),speed=$('.as-player-speed')
+  if(transport&&speed){transport.prepend(speed);const mark=document.createElement('button');mark.type='button';mark.className='january-player-mark';mark.dataset.act='savedAudioBookmark';mark.setAttribute('aria-label','Bookmark this moment');mark.title='Bookmark this moment';mark.innerHTML=I('book',23);transport.append(mark)}
+  $('.january-player-top button')?.focus?.({preventScroll:true})
   const media=$('#saved-lesson-audio'),box=$('#saved-audio-status')
   const blob=await S.file(o.id)
   if(!media.isConnected||!modal.open||media!==$('#saved-lesson-audio'))return
@@ -297,13 +400,14 @@ async function openSavedAudio(o){
   media.addEventListener('loadedmetadata',()=>{
     if(Number.isFinite(media.duration)&&media.duration>0){
       $('#saved-listener-runtime').textContent=Lessons.runtime(media.duration)+' · '+bytes(o.bytes)
+      const transcript=$('#january-read-along');if(transcript){transcript.innerHTML=januaryReadAlong(o,media.duration);januaryPaintCue(media,o)}
       if(hasResume&&o.resume.seconds<media.duration-.15)media.currentTime=o.resume.seconds
       // Merely opening a completed recording must not reset its completion.
       if(!o.runtimeSeconds&&!saving)update(d=>{const x=d.outputs.find(x=>x.id===o.id);if(x)x.runtimeSeconds=media.duration}).catch(()=>{})
     }
   })
   media.addEventListener('play',()=>{listener.started=true})
-  media.addEventListener('timeupdate',()=>saveAudioListeningPosition(listener))
+  media.addEventListener('timeupdate',()=>{saveAudioListeningPosition(listener);januaryPaintCue(media,o)})
   for(const event of ['pause','seeked','ratechange','ended'])media.addEventListener(event,()=>saveAudioListeningPosition(listener,true))
   // If the user seeks before playing, remember an actual deliberate interaction
   // (but do not confuse the programmatic resume seek with user input).
@@ -315,6 +419,9 @@ async function openSavedAudio(o){
   bindAudioStudioPlayer(media,{runtime:o.runtimeSeconds||0})
 }
 Object.assign(actions,{
+  januaryPlayerExit:async()=>{const listener=savedAudioListener;if(listener?.media===$('#saved-lesson-audio')){listener.media.pause();await saveAudioListeningPosition(listener,true)}hide()},
+  januaryPlayerTab:b=>{const selected=b.dataset.panel;for(const x of $$('.january-player-tabs [data-panel]'))x.setAttribute('aria-pressed',String(x===b));for(const x of $$('[data-player-panel]'))x.hidden=x.dataset.playerPanel!==selected},
+  januaryReplayCue:async b=>{const listener=savedAudioListener,media=listener?.media,start=Number(b.dataset.start);if(!media||media!==$('#saved-lesson-audio')||!Number.isFinite(media.duration)||!Number.isFinite(start)||start<0||start>=media.duration)return;listener.started=true;media.currentTime=start;try{await media.play()}catch{toast('Playback could not start. Try Play audio.')}},
   savedAudioBookmark:async()=>{
     const listener=savedAudioListener,media=listener?.media
     if(!media||media!==$('#saved-lesson-audio')||!Number.isFinite(media.duration)||media.duration<=0)throw Error('Wait for your audio to load.')
@@ -345,13 +452,17 @@ async function viewOutput(id){
   const o=data.outputs.find(x=>x.id===id)
   if(!o)return
   if(o.format==='audio'&&o.file&&Materials.mediaKind({name:o.filename,type:o.mime})==='audio')return openSavedAudio(o)
-  show(o.title,hint(D.formats[o.format].name+' · '+P.pretty(o.day)+(['audio','video'].includes(o.format)?' · '+esc(Lessons.runtime(o.runtimeSeconds)):''))+fileControls(o)+(o.audioScript?'<details class="guide"><summary>Lesson transcript</summary><p class="reading">'+esc(o.audioScript)+'</p></details>':'')+foot(button('deleteOutput','Delete saved lesson','trash','danger','data-id="'+id+'"'),button('reviewSession','Try practice questions','book','outline',attrs({id:o.session},o.day)),resumeLesson?button('resume','Back to my lesson'):button('close','Done')))
+  show(o.title,(o.format==='video'?'<div class="glossy-video-heading"><p class="glossy-lib-eyebrow">Video lesson</p><h2>'+esc(o.title)+'</h2></div>':'')+hint(D.formats[o.format].name+' · '+P.pretty(o.day)+(['audio','video'].includes(o.format)?' · '+esc(Lessons.runtime(o.runtimeSeconds)):''))+fileControls(o)+(o.audioScript?'<details class="guide"><summary>Lesson transcript</summary><p class="reading">'+esc(o.audioScript)+'</p></details>':'')+foot(button('deleteOutput','Delete saved lesson','trash','danger','data-id="'+id+'"'),button('reviewSession','Try practice questions','book','outline',attrs({id:o.session},o.day)),resumeLesson?button('resume','Back to my lesson'):button('close','Done')))
   await previewFile(o)
 }
 Object.assign(actions,{
-  add:()=>{afterMaterial=null;resumeLesson=null;addMaterial()},
+  add:()=>{afterMaterial=null;resumeLesson=null;glossyLibraryAdd()},
   addMode:b=>addMaterial(b.dataset.mode),cancelMaterial:()=>{const cb=afterMaterial;afterMaterial=null;cb([])},
   source:b=>viewMaterial(b.dataset.id),output:b=>viewOutput(b.dataset.id),
+  glossyAllNotes:()=>glossyNotes(),
+  glossyBookContents:async b=>{await openReader(b.dataset.id);modal.querySelector('[aria-controls="reader-panel-contents"]')?.click()},
+  glossyBookHighlights:async b=>{await openReader(b.dataset.id);modal.querySelector('[aria-controls="reader-panel-bookmarks"]')?.click()},
+
   downloadFile:async b=>{
     const m=material(b.dataset.id)||data.outputs.find(item=>item.id===b.dataset.id)
     download(await S.file(m.id),m.filename)
@@ -362,10 +473,12 @@ Object.assign(actions,{
     const m=material(b.dataset.id)
     const inUse=data.sessions.filter(s=>s.sourceIds.includes(m.id))
     if(inUse.length)return show('Material in use',hint('Edit these plans to remove the material before deleting it.')+inUse.map(s=>agendaRow(s,nextDate(s))).join(''))
-    confirmChange('Delete this material?',esc(m.title)+' will be removed from this browser along with its source-based practice questions, saved quotes and annotations.','Delete',async()=>{
+    const title='Remove '+(canHaveBookCover(m)?'book':m.kind==='note'?'note':'material')+'?'
+    backAction=()=>viewMaterial(m.id)
+    show(title,'<section class="glossy-remove"><p>'+esc(bookDisplayTitle(m))+' will be removed from this device along with its source-based practice questions, saved quotes and annotations. Keep an original copy if you want to add it again later.</p><div class="actions">'+button('back',canHaveBookCover(m)?'Keep book':'Keep material','','primary')+'<button type="submit" class="btn text">Remove '+(canHaveBookCover(m)?'book':'material')+'</button></div></section>',async()=>{
       await update(d=>{d.materials=d.materials.filter(x=>x.id!==m.id);if(d.review){d.review.cards=d.review.cards.filter(c=>c.sourceId!==m.id);d.review.attempts=d.review.attempts.filter(a=>a.sourceId!==m.id)}if(d.learner)d.learner.quizzes=d.learner.quizzes.filter(q=>!q.results?.some(r=>r.sourceId===m.id));if(d.connectionNotes)for(const k of Object.keys(d.connectionNotes))if(k.split('/').includes(m.id))delete d.connectionNotes[k];if(d.connectionLabels)for(const k of Object.keys(d.connectionLabels))if(k.split('/').includes(m.id))delete d.connectionLabels[k];if(d.dismissedConnections)d.dismissedConnections=d.dismissedConnections.filter(k=>!k.split('/').includes(m.id))},[],[m.id])
       hide()
-    },()=>viewMaterial(m.id))
+    })
   },
   deleteOutput:b=>confirmChange('Remove this saved lesson?','The copy in Dayleaf will be removed. Your session and notebook stay available.','Remove lesson',async()=>{
     await update(d=>d.outputs=d.outputs.filter(o=>o.id!==b.dataset.id),[],[b.dataset.id])
@@ -376,6 +489,7 @@ Object.assign(actions,{
 let extractController=null,selectedConnections=null,frameController=null
 const relationLabels={agreement:'Possible agreement',difference:'Possible difference',complementary:'May complement each other',related:'Related idea — compare meaning'}
 async function saveMaterialPosition(id,info){await update(d=>{const m=[...d.materials,...d.outputs].find(x=>x.id===id);if(m)m.resume=Materials.resume(m,info)})}
+let glossyLibrarySort='recent'
 const materialFilters={subject:'',progress:'all',since:'',groupType:'',groupName:''}
 function resetMaterialFilters(){Object.assign(materialFilters,{subject:'',progress:'all',since:'',groupType:'',groupName:''})}
 function libraryFilterCount(){return Number(kind!=='all')+Number(!!materialFilters.subject)+Number(materialFilters.progress!=='all')+Number(!!materialFilters.since)+Number(!!materialFilters.groupType)}
@@ -416,27 +530,38 @@ function libraryFiltersDialog(){
     ${hint('Narrow what is shown. Your search stays the same.')}${materialFilters.groupType?hint('Showing '+esc(libraryGroupText(materialFilters.groupType,materialFilters.groupName))+'. Clear the group from the library if needed.'):''}
     <label>Material type<select name="filter-kind"><option value="all" ${kind==='all'?'selected':''}>All types</option>${Object.entries(D.kinds).map(([k,v])=>`<option value="${k}" ${kind===k?'selected':''}>${esc(v)}</option>`).join('')}</select></label>
     ${field('filter-subject','Subject, tag or folder',materialFilters.subject,'maxlength="100"')}
+    <label>Collection<select name="filter-collection"><option value="">All collections</option>${libraryGroups(data.materials).filter(g=>g.type==='collection').map(g=>`<option value="${esc(g.name)}" ${materialFilters.groupType==='collection'&&materialFilters.groupName===g.name?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
     <label>Reading progress<select name="filter-progress"><option value="all" ${materialFilters.progress==='all'?'selected':''}>All</option><option value="new" ${materialFilters.progress==='new'?'selected':''}>New</option><option value="started" ${materialFilters.progress==='started'?'selected':''}>Started</option></select></label>
     ${field('filter-since','Added since',materialFilters.since,'type="date"')}
     ${foot(button('libraryClearFilters','Reset options','','text'),submit('Show results','check'))}</div>`,fd=>{
       const choice=fd.get('filter-kind'),progress=fd.get('filter-progress')
       kind=choice==='all'||Object.hasOwn(D.kinds,choice)?choice:'all'
       Object.assign(materialFilters,{subject:String(fd.get('filter-subject')||'').trim(),progress:['new','started'].includes(progress)?progress:'all',since:String(fd.get('filter-since')||'')})
-      hide();render();$('[data-act=libraryTools]')?.focus()
+      const collection=String(fd.get('filter-collection')||'');if(collection){materialFilters.groupType='collection';materialFilters.groupName=collection}else if(materialFilters.groupType==='collection'){materialFilters.groupType='';materialFilters.groupName=''}
+      hide();render();$('[data-act=libraryFilters]')?.focus()
     })
 }
 function materialSearchRows(items, query, kind){
   const matches=libraryFilteredRows(items,query,kind)
+  if(glossyLibrarySort==='title')matches.sort((a,b)=>bookDisplayTitle(a.m).localeCompare(bookDisplayTitle(b.m)))
+  else if(glossyLibrarySort==='author')matches.sort((a,b)=>bookDisplayAuthor(a.m).localeCompare(bookDisplayAuthor(b.m))||bookDisplayTitle(a.m).localeCompare(bookDisplayTitle(b.m)))
+  else if(glossyLibrarySort==='recent')matches.sort((a,b)=>String(b.m.importedAt||'').localeCompare(String(a.m.importedAt||'')))
   const count=$('#library-result-count')
   if(count)count.textContent=plural(matches.length,'material')+(query.trim()?' found':'')
   if(!items.length)return ''
   const q=query.trim(),tools=libraryWorkbench(items,matches)
-  if(!matches.length)return tools+emptyState('No matches','Try a different search or group.',button('clearSearch',libraryFilterCount()?(q?'Reset search and options':'Reset options'):'Clear search'))
-  const cards=matches.map(({m,hit})=>{
+  if(!matches.length)return tools+emptyState('No matches',q?'Nothing matched “'+esc(q)+'”. Try a different search or clear the filters.':'Try a different search or group.',button('libraryClearFilters','Clear filters','','outline')+(q?button('clearSearch','Clear search','','text'):''))
+  const card=({m,hit},book=false)=>{
     const found=q?libraryPassageMatches(m,q):[]
-    return `<article class="library-item${q?'':' shelf-volume'}" data-material-kind="${esc(m.kind)}">${sourceRow(m,!q)}${hit?`<div class="library-match"><span class="library-match-location">${esc(hit.location)} · ${plural(found.length,'matching part')}</span><p>${libraryMatchSnippet(hit.text,q)}</p>${button('sourcePassage','Read this part','','text','data-id="'+esc(m.id)+'" data-index="'+Materials.passages(m).findIndex(p=>p.location===hit.location&&p.text===hit.text)+'" data-query="'+esc(q)+'"')}${found.length>1?button('materialSearchWithin','See all '+found.length+' matches','','text','data-id="'+esc(m.id)+'" data-query="'+esc(q)+'"'):''}</div>`:''}</article>`
-  }).join('')
-  return tools+(q?cards:'<div class="library-bookshelf" role="group" aria-label="My bookshelf">'+cards+'</div>')
+    return `<article class="library-item${book?' shelf-volume january-book-volume':''}" data-material-kind="${esc(m.kind)}">${sourceRow(m,book)}${hit?`<div class="library-match"><span class="library-match-location">${esc(hit.location)} · ${plural(found.length,'matching part')}</span><p>${libraryMatchSnippet(hit.text,q)}</p>${button('sourcePassage','Read this part','','text','data-id="'+esc(m.id)+'" data-index="'+Materials.passages(m).findIndex(p=>p.location===hit.location&&p.text===hit.text)+'" data-query="'+esc(q)+'"')}${found.length>1?button('materialSearchWithin','See all '+found.length+' matches','','text','data-id="'+esc(m.id)+'" data-query="'+esc(q)+'"'):''}</div>`:''}</article>`
+  }
+  const books=matches.filter(({m})=>canHaveBookCover(m)),other=matches.filter(({m})=>!canHaveBookCover(m))
+  const recent=!q&&!libraryFilterCount()&&typeof readerEligible==='function'?books.map(x=>x.m).filter(m=>typeof m.readerState?.key==='string'&&readerEligible(m)).sort((a,b)=>String(b.readerState.updatedAt||'').localeCompare(String(a.readerState.updatedAt||'')))[0]:null
+  const resume=recent?architectureLibraryResume(recent):''
+  return tools+(books.length?'<h2 class="january-library-section architecture-books-label">Books <small>'+books.length+'</small></h2><div class="library-bookshelf january-bookshelf" role="group" aria-label="My bookshelf">'+books.map(x=>card(x,true)).join('')+'</div>':'')+resume+(other.length?'<div class="january-library-notes">'+other.map(x=>card(x,false)).join('')+'</div>':'')+'<div class="glossy-lib-footer">'+button('askFromLibrary','Choose sources to ask about','book','text')+button('glossyNotes','My notes','edit','text')+button('libraryBulk','Organise','','text')+'</div>'
+}
+function architectureLibraryResume(m){
+  return '<section class="architecture-resume" aria-labelledby="architecture-resume-title"><h2 id="architecture-resume-title">Continue reading</h2><button type="button" class="architecture-resume-book" data-act="openReader" data-id="'+esc(m.id)+'"'+bookShelfAccessAttrs(m,'Continue reading ')+'><span class="architecture-resume-cover" data-book-cover-id="'+esc(m.id)+'" aria-hidden="true"><span'+bookTitleAttrs(m)+'>'+esc(bookDisplayTitle(m))+'</span></span><span class="architecture-resume-copy"><strong'+bookTitleAttrs(m)+'>'+esc(bookDisplayTitle(m))+'</strong><small'+bookAuthorAttrs(m)+'>'+esc(bookDisplayAuthor(m))+'</small><small>Return to your saved reading place</small></span>'+I('right',20)+'</button></section>'
 }
 function libraryComparePick(){
   const choose=libraryReadable(data.materials),missing=data.materials.filter(m=>!choose.includes(m))
@@ -445,10 +570,10 @@ function libraryComparePick(){
     return show('Get ready to compare',`<div class="library-filter-sheet">${hint('Add '+(needed===1?'one more readable source':'two readable sources')+' to compare. You have '+plural(choose.length,'ready source')+'.')}${missing.length?`<h3>Needs readable text</h3><div class="library-compare-list">${missing.map(m=>`<div class="library-compare-option"><span><strong>${esc(m.title)}</strong><small>${esc(libraryMaterialState(m).explanation)}</small></span>${button('source','Open','','outline','data-id="'+esc(m.id)+'"')}</div>`).join('')}</div>`:hint('Add a book with text, write a note or attach a transcript.')}${foot(button('close','Done','','text'),button('add','Add to library','plus','primary'))}</div>`)
   }
   const selected=choose.filter(m=>(selectedConnections||[]).includes(m.id))
-  show('Compare materials',`<div class="library-filter-sheet">${hint('Choose two to eight sources with readable passages.')}${missing.length?hint(plural(missing.length,'source')+' need readable text. Open them from your library to attach notes or transcripts.'):''}<p id="library-selected-count" role="status" aria-live="polite"></p>
+  show('Compare materials',`<div class="library-filter-sheet">${hint('Pick 2 to 8 sources to compare.')}${missing.length?hint(plural(missing.length,'source')+' need readable text. Open them from your library to attach notes or transcripts.'):''}<p id="library-selected-count" role="status" aria-live="polite"></p>
     <div class="library-compare-list">${choose.map(m=>`<label class="library-compare-option check"><input type="checkbox" name="connection-material" value="${esc(m.id)}" ${selected.includes(m)?'checked':''}><span><strong>${esc(m.title)}</strong><small>${plural(Materials.passages(m).length,'readable passage')}</small></span></label>`).join('')}</div>${foot(button('close','Cancel'),submit('Compare these','check'))}</div>`,fd=>{
       const chosen=[...new Set(fd.getAll('connection-material'))].filter(id=>libraryReadable(data.materials).some(m=>m.id===id))
-      if(chosen.length<2||chosen.length>8)throw Error('Choose between two and eight materials.')
+      if(chosen.length<2||chosen.length>8)throw Error('Choose between 2 and 8 sources.')
       selectedConnections=chosen;actions.connections()
     })
   const count=$('#library-selected-count'),submitButton=$('#form button[type=submit]')
@@ -457,7 +582,7 @@ function libraryComparePick(){
 }
 Object.assign(actions,{
  cancelExtract:()=>{if(extractController){extractController.abort();toast('Text extraction skipped. Original files will still be saved.')}},
- libraryFilters:libraryFiltersDialog,libraryClearFilters:()=>{kind='all';resetMaterialFilters();hide();render();$('[data-act=libraryTools]')?.focus()},
+ libraryFilters:libraryFiltersDialog,libraryClearFilters:()=>{kind='all';resetMaterialFilters();hide();render();$('[data-act=libraryFilters]')?.focus()},
  sourcePassage:async b=>{
   const m=material(b.dataset.id),index=Number(b.dataset.index),p=m&&Materials.passages(m)[index]
   if(!p)return
@@ -472,7 +597,14 @@ Object.assign(actions,{
  attachTranscript:b=>transcriptDialog(b.dataset.id),
  removeTranscript:b=>{const m=material(b.dataset.id);confirmChange('Remove this transcript?','The recording and video notes stay in your library. Earlier practice questions or exported copies may still contain transcript excerpts.','Remove written speech',async()=>{await update(d=>{const x=d.materials.find(v=>v.id===m.id);x.passages=(x.passages||[]).filter(p=>p.kind!=='transcript');delete x.transcriptInfo;x.extraction='manual';x.extractionMessage='Original kept. Attach a transcript when you need one.'});await viewMaterial(m.id)},()=>viewMaterial(m.id))},
  videoNote:b=>videoNoteDialog(b.dataset.id,$('#previewfile video')?.currentTime||0),
- frameRead:b=>videoNoteDialog(b.dataset.id,$('#previewfile video')?.currentTime||0),
+ frameRead:async b=>{
+  if(frameController)throw Error('Frame reading is already running.')
+  const video=$('#previewfile video'),id=b.dataset.id,status=$('#frame-status')
+  frameController=new AbortController();b.disabled=true
+  const close=()=>frameController?.abort();modal.addEventListener('close',close,{once:true})
+  try{const result=await Extractors.frameText(video,{signal:frameController.signal,onProgress:t=>{if(status?.isConnected)status.textContent=t}});if(!status?.isConnected||!modal.open)return;if(!result.text){toast('No readable text in this frame. Add a visual note instead.');return}videoNoteDialog(id,result.seconds,result.text)}
+  finally{frameController=null;b.disabled=false;modal.removeEventListener('close',close)}
+ },
  passageBookmark:async b=>{const m=material(b.dataset.id),index=Number(b.dataset.index);if(!m.demo){await saveMaterialPosition(m.id,{location:Materials.passages(m)[index].location,passage:index,...(Number.isFinite(Materials.passages(m)[index].start)?{seconds:Materials.passages(m)[index].start}:{})});toast('Position saved')}},
  saveBookmark:b=>{const m=material(b.dataset.id);show('Save your place',field('location','Chapter, page or timestamp',m.resume?.location||'','maxlength="180"')+foot(button('source','Back','','outline','data-id="'+m.id+'"'),submit('Save my place')),async fd=>{await saveMaterialPosition(m.id,{location:fd.get('location')});viewMaterial(m.id)})},
  connectionPick:libraryComparePick,
@@ -530,14 +662,32 @@ function libraryGalleryTools(){
     ...(libraryFilterCount()?[['libraryClearFilters','Reset options','Show all materials','close']]:[]),
     ['libraryGroups','Browse groups','Folders, collections and tags','library'],
     ['libraryBulk','Organise materials','Move several materials together','edit'],
+    ['glossyNotes','My notes','Notes you wrote and saved in books','edit'],
     ['librarySavedParts','Saved parts',plural(saved,'saved part'),'book'],
     ['connectionPick','Compare materials','Choose two to eight readable sources','book'],
     ['libraryReadiness','Ready to study',ready+' of '+data.materials.length+' have text','check'],
     ['data','My backups','Save or restore your library','download']
   ];
-  show('Library tools',`<section class="gallery-library-tool-screen"><aside><p>Find a group, revisit a passage or see which files are ready for a lesson.</p><img src="artwork/material-books.webp" width="320" height="320" alt="" loading="lazy"></aside><div class="gallery-library-tool-list">${rows.map(([act,title,desc,icon])=>`<button type="button" data-act="${act}" class="gallery-library-tool"><span class="gallery-tool-icon">${I(icon,18)}</span><span><strong>${esc(title)}</strong><small>${esc(desc)}</small></span>${I('right',16)}</button>`).join('')}</div></section>`,null,true)
+  show('Library tools',`<section class="gallery-library-tool-screen"><aside><p>Find a group, revisit a passage or see which files are ready for a lesson.</p>${glossyLibraryArt('read')}</aside><div class="gallery-library-tool-list">${rows.map(([act,title,desc,icon])=>`<button type="button" data-act="${act}" class="gallery-library-tool"><span class="gallery-tool-icon">${I(icon,18)}</span><span><strong>${esc(title)}</strong><small>${esc(desc)}</small></span>${I('right',16)}</button>`).join('')}</div></section>`,null,true)
 }
 actions.libraryTools=libraryGalleryTools;
+function glossyNotes(){
+ const notes=data.materials.filter(m=>m.kind==='note'&&!m.file),readerNotes=data.materials.flatMap(m=>(Array.isArray(m.readerState?.notes)?m.readerState.notes:[]).filter(n=>n&&typeof n.text==='string'&&n.text.trim()).map(n=>({m,n})))
+ const list=notes.map(m=>'<button type="button" data-act="source" data-id="'+esc(m.id)+'" class="glossy-lib-line">'+I('edit',22)+'<span><strong>'+esc(m.title)+'</strong><small>'+esc(String(m.body||'').slice(0,140))+'</small></span>'+I('right',18)+'</button>').join('')
+ const reads=readerNotes.map(({m,n},i)=>'<button type="button" data-act="glossyReaderNote" data-id="'+esc(m.id)+'" data-key="'+esc(n.key)+'" data-page="'+Number(n.page)+'" class="glossy-lib-line">'+I('book',22)+'<span><strong>'+esc(bookDisplayTitle(m))+'</strong><small>'+esc(n.text.slice(0,140))+'</small></span>'+I('right',18)+'</button>').join('')
+ show('My notes',glossyLibraryScene('Library','My <i>notes.</i>',(list||reads?'<div class="glossy-lib-lines">'+list+reads+'</div>':hint('No notes yet. Write your own note or save a thought while reading.'))+foot(button('addMode','Write a note','plus','primary','data-mode="note"'),button('close','Back to library','','text'))),null,true)
+}
+function glossyReaderNote(b){
+  const m=material(b.dataset.id),key=b.dataset.key,page=Number(b.dataset.page),notes=m?.readerState?.notes||[],item=notes.find(n=>n.key===key&&n.page===page)
+  if(!m||!item)return toast('This note is unavailable.')
+  const attrs='data-id="'+esc(m.id)+'" data-key="'+esc(key)+'" data-page="'+page+'" data-mode="'+esc(m.readerState.mode||'text')+'"'
+  show('Edit note',glossyLibraryScene('My notes / Saved on this device','Edit <i>note.</i>', '<label>Note<textarea name="reader-note" rows="8" required maxlength="1000">'+esc(item.text)+'</textarea></label>'+button('glossyReaderOpenBookmark',esc(bookDisplayTitle(m))+' · Saved page','book','text',attrs)+foot(submit('Save note','check'),button('glossyNotes','Cancel','','text'))),async fd=>{
+    const text=String(fd.get('reader-note')||'').trim().slice(0,1000);if(!text)throw Error('Write a note before saving.')
+    await update(d=>{const x=d.materials.find(n=>n.id===m.id),target=x?.readerState?.notes?.find(n=>n.key===key&&n.page===page);if(!target)throw Error('This note has moved or been removed.');target.text=text});glossyNotes();toast('Note saved')
+  },true)
+}
+actions.glossyNotes=glossyNotes;actions.glossyReaderNote=glossyReaderNote
+
 function libraryGroupBrowser(){
   const groups=libraryGroups(data.materials)
   const paint=q=>{
@@ -555,21 +705,24 @@ function libraryApplyGroup(type,name){
   Object.assign(materialFilters,{groupType:type,groupName:String(name||'').slice(0,500)})
   hide();render()
 }
-function libraryBulkChange(ids,folder,collection){
+function libraryBulkChange(ids,folder,collection,addTags='',removeTags=''){
   const selected=new Set(ids.filter(id=>typeof id==='string'))
   const fields={}
   if(typeof folder==='string'&&folder.trim())fields.folder=folder.trim().slice(0,80)
   if(typeof collection==='string'&&collection.trim())fields.collection=collection.trim().slice(0,80)
-  if(!Object.keys(fields).length)throw Error('Choose a folder or collection.')
+  const cleanTags=value=>String(value||'').split(',').map(v=>v.trim()).filter(Boolean).slice(0,30).map(v=>v.slice(0,80));
+  const add=cleanTags(addTags),remove=cleanTags(removeTags),removed=new Set(remove.map(libraryFold))
+  const tagsFor=m=>[...new Map([...(Array.isArray(m.tags)?m.tags:[]),...add].filter(t=>!removed.has(libraryFold(t))).map(t=>[libraryFold(t),t])).values()]
+  if(!Object.keys(fields).length&&!add.length&&!remove.length)throw Error('Choose a folder, collection or tag.')
   if(!selected.size)throw Error('Choose at least one material.')
-  const entries=data.materials.filter(m=>selected.has(m.id)&&Object.entries(fields).some(([key,value])=>m[key]!==value))
-  return {fields,entries}
+  const entries=data.materials.filter(m=>selected.has(m.id)&&(Object.entries(fields).some(([key,value])=>m[key]!==value)||((add.length||remove.length)&&JSON.stringify(tagsFor(m))!==JSON.stringify(m.tags||[]))))
+  return {fields,entries,add,remove,tagsFor}
 }
 function libraryBulkDialog(){
   const visible=libraryFilteredRows(data.materials).map(x=>x.m)
   if(!visible.length)return show('Organise materials',hint('There are no materials in this view. Clear your search or add a material first.')+foot(button('close','Done')))
   const items=visible.slice(0,100)
-  show('Organise materials',hint('Choose materials to put in a folder or collection. Your original files, notes and lessons stay in place.')+
+  show('Organise materials','<div class="glossy-organise-art">'+glossyLibraryArt('paper')+'</div>'+hint('Choose materials to put in a folder or collection or update tags. Your original files, notes and lessons stay in place.')+
     (visible.length>100?hint('Showing the first 100 matching materials. Use a search or group to choose a smaller set.'):'')+
     '<label class="check"><input type="checkbox" id="library-bulk-all"> Choose all shown</label><p id="library-bulk-count" role="status" aria-live="polite">0 chosen</p>'+
     '<div class="library-tool-list">'+items.map(m=>`<label class="library-bulk-item check"><input type="checkbox" name="bulk-material" value="${esc(m.id)}"><span><strong>${esc(m.title)}</strong><small>${esc([m.folder?'Folder: '+m.folder:'',m.collection?'Collection: '+m.collection:''].filter(Boolean).join(' · ')||'No folder or collection')}</small></span></label>`).join('')+'</div>'+
@@ -577,14 +730,14 @@ function libraryBulkDialog(){
     '<datalist id="library-folders">'+libraryGroups(data.materials).filter(g=>g.type==='folder').map(g=>'<option value="'+esc(g.name)+'"></option>').join('')+'</datalist>'+
     field('bulk-collection','Collection (optional)','','maxlength="80" list="library-collections" placeholder="e.g. Asana course"')+
     '<datalist id="library-collections">'+libraryGroups(data.materials).filter(g=>g.type==='collection').map(g=>'<option value="'+esc(g.name)+'"></option>').join('')+'</datalist>'+
-    hint('Leave a field blank to keep its existing value.')+foot(button('close','Cancel'),submit('Check changes','check')),fd=>{
-    const chosen=fd.getAll('bulk-material').filter(id=>items.some(m=>m.id===id)),change=libraryBulkChange(chosen,fd.get('bulk-folder'),fd.get('bulk-collection'))
+    field('bulk-add-tags','Add tags (separated by commas)','','maxlength="200" placeholder="e.g. Colour, Posters"')+field('bulk-remove-tags','Remove tags (separated by commas)','','maxlength="200"')+hint('Leave a field blank to keep its existing value. Removing a tag does not remove any source.')+foot(button('close','Cancel'),submit('Check changes','check')),fd=>{
+    const chosen=fd.getAll('bulk-material').filter(id=>items.some(m=>m.id===id)),change=libraryBulkChange(chosen,fd.get('bulk-folder'),fd.get('bulk-collection'),fd.get('bulk-add-tags'),fd.get('bulk-remove-tags'))
     if(!change.entries.length)return toast('Those materials already have the chosen groups.')
     const names=change.entries.map(m=>esc(m.title)).slice(0,8)
-    const fields=Object.entries(change.fields).map(([k,v])=>'<strong>'+esc(libraryGroupNames[k])+':</strong> '+esc(v)).join('<br>')
+    const fields=[...Object.entries(change.fields).map(([k,v])=>'<strong>'+esc(libraryGroupNames[k])+':</strong> '+esc(v)),...(change.add.length?['Add tags: '+esc(change.add.join(', '))]:[]),...(change.remove.length?['Remove tags: '+esc(change.remove.join(', '))]:[])].join('<br>')
     confirmChange('Save these groups?',plural(change.entries.length,'material')+' will get these names:<br>'+fields+'<br><br>'+names.join('<br>')+(change.entries.length>8?'<br>and '+(change.entries.length-8)+' more':'')+'<br><br>Original files and linked lessons stay unchanged.','Save groups',async()=>{
       const ids=new Set(change.entries.map(m=>m.id))
-      await update(d=>{for(const m of d.materials)if(ids.has(m.id))Object.assign(m,change.fields)})
+      await update(d=>{for(const m of d.materials)if(ids.has(m.id)){Object.assign(m,change.fields);if(change.add.length||change.remove.length)m.tags=change.tagsFor(m)}})
       hide();render();toast('Groups saved for '+plural(ids.size,'material'))
     },()=>libraryBulkDialog())
   })
@@ -713,3 +866,5 @@ Object.assign(actions,{
     },()=>librarySavedPartsDialog(scope))
   }
 })
+
+modal.addEventListener('close',()=>{if(tab==='library'&&typeof refreshLibraryCovers==='function')refreshLibraryCovers()})

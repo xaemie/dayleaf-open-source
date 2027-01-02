@@ -52,25 +52,38 @@ const LessonFocus=(()=>{
       return line.match(/[^.!?]+(?:[.!?]+|$)/gu)||[]
     }).map(clean).filter(s=>s.length>=18&&s.length<=600);
   }
-  function select(materials,query,limit=60){
+  function select(materials,query,limit=60,{context=false}={}){
     const q=scope(query),groups=[],seen=new Set();let candidates=0;
     for(const m of (materials||[]).filter(Boolean).slice(0,200)){
       const readable=M.passages(m).slice(0,500),local=[];let sourceCandidates=0;
       for(const p of readable){
         if(sourceCandidates>=12000)break;
         let lastDirect=null;
-        for(const text of sentences(p.text).slice(0,250)){
+        const lines=sentences(p.text).slice(0,250);let activeBudget=false,contextCount=0;
+        for(const text of lines){
           if(sourceCandidates>=12000)break;
           candidates++;sourceCandidates++;
           const direct=score(text,q);
           // Include only the immediate dependent continuation in the SAME passage.
           // Independent sentences about the next subject never inherit relevance.
           const linked=q.explicit&&!direct&&lastDirect&&/^(?:This|That|It|These|Those) (?:means|helps|allows|makes|reduces|increases|prevents|shows|is why|can|will|should)\b/i.test(text);
-          const relevance=direct||linked?direct||1:0;
+          // Audio can retain a short, contiguous scheduling case with its
+          // actual constraints and task estimates. Do not turn an unrelated
+          // paragraph into evidence just because it sits nearby.
+          const timeUnit=/\b(?:hours?|minutes?|days?)\b/i;
+          const amount=/\b(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/i;
+          const budgetCase=context&&q.explicit&&q.groups.some(g=>g.equivalent.some(x=>['deadline','capacity'].includes(x)))&&direct&&timeUnit.test(text)&&amount.test(text)&&/\b(?:available|remaining|left|budget|before)\b/i.test(text);
+          if(budgetCase){activeBudget=true;contextCount=0}
+          const scheduleContext=activeBudget&&!direct&&contextCount<6&&(
+            timeUnit.test(text)&&amount.test(text)&&/\b(?:takes?|requires?|needs?|spend|costs?|lasts?)\b/i.test(text)||
+            /\b(?:accept|agree|approve|allow|permit|optional|without|defer|postpone)\w*\b/i.test(text)&&/\b(?:launch|delivery|deadline|finish|complete|client|customer|task)\w*\b/i.test(text)
+          );
+          if(scheduleContext)contextCount++;else if(!budgetCase&&!direct&&!linked)activeBudget=false;
+          const relevance=direct||linked||scheduleContext?direct||1:0;
           lastDirect=direct?text:null;
           if(!relevance)continue;
           const key=normalized(text);if(seen.has(key))continue;
-          seen.add(key);local.push({sourceId:String(m.id||''),title:clean(m.title)||'Source',location:clean(p.location)||'Passage',text,score:relevance});
+          seen.add(key);local.push({sourceId:String(m.id||''),title:clean(m.title)||'Source',location:clean(p.location)||'Passage',text,score:relevance,...(scheduleContext?{matchKind:"context"}:{})});
         }
       }
       local.sort((a,b)=>b.score-a.score);if(local.length)groups.push(local);

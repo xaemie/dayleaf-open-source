@@ -2,7 +2,7 @@
 
 A local-first learning studio for books, notes and recordings. Day Leaf helps you decide what to study next, read your own documents, practise what you have learned and plan lessons without sending your library to a cloud service by default.
 
-> Public source edition of v0.9.9. The private edition is maintained separately.
+> Public preview of v0.11.23; the stable main branch and private hosted edition are maintained separately. **Read RELEASE-v0.11.23.md for the smoke-test results and remaining legacy test failures.**
 
 ## Get started
 
@@ -15,11 +15,11 @@ No npm package installation, account or paid API is needed for the core studio. 
 
 ## What works locally
 
-- Personal learning preferences and a themed study space with neatly divided sections, matching study styles and responsive navigation.
+- Personal learning preferences, the emerald study-space layout, all four study profiles and responsive navigation.
 - Immersive EPUB and PDF reading, original embedded covers, aligned book cases, complete available title and author metadata, bookmarks, saved reading places and notes.
 - Organise files, extract readable text, search passages and prepare source-linked lessons.
 - Study schedules, review questions and 15 lesson-related games.
-- Editable lesson and NotebookLM prompt preparation, progress views and private backups.
+- Editable lesson and NotebookLM prompt preparation, progress and private backups. Ask offers local source-linked guides and optional explicitly configured local AI; the private ChatGPT account bridge is not distributed.
 - Device playback where supported. Automatic OCR and speech transcription are not bundled. Import a transcript or written notes; original PDF pages remain readable including scanned pages. External integrations have separate requirements.
 
 Source materials do not always contain readable text. Protected or damaged ebooks may need a readable copy. Metadata may differ from a printed cover; you can correct it. Local teaching templates are not a general-purpose AI model. Review extracted passages and generated guidance.
@@ -45,6 +45,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report bugs and make changes, 
 
 ## Release-specific availability and licence
 
-Original Day Leaf code is offered under MIT. Third-party files retain their own licences; see THIRD-PARTY.md. This edition omits the bundled natural-voice recording runtime and its weights, OCR runtime and speech recognition runtime, and replaces private-edition pictures and carved navigation artwork with simple public-edition illustrations and label graphics. Built-in device speech, script download, imported audio playback and original text guides remain available. It does not offer a downloadable natural-voice WAV.
+Original Day Leaf code is offered under MIT. Third-party files retain their own licences; see THIRD-PARTY.md. This edition omits the bundled natural-voice recording runtime and its weights, OCR runtime and speech recognition runtime, and reuses simple public-edition illustrations and label graphics instead of distributing the private glossy character art. The owner-approved name and logo/favicon are visible brand identifiers, not a blanket MIT licence for imagery or trademarks. Built-in device speech, script download, imported audio playback and original text guides remain available. It does not offer a downloadable natural-voice WAV.
 
 Day Leaf is an independent project, not affiliated with OpenAI or Google.

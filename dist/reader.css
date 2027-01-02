@@ -140,3 +140,22 @@ html[data-design-world]:root #modal.reader-immersive :is(.reader-chrome-tools,.r
 html[data-design-world]:root #modal.reader-immersive :is(.reader-chrome-tools,.reader-choice-row) .reader-ui-button::before,html[data-design-world]:root #modal.reader-immersive :is(.reader-chrome-tools,.reader-choice-row) .reader-ui-button::after{content:none!important;display:none!important}
 /* Equal compact controls on phones, without shrinking the hit area. */
 @media(max-width:520px){html[data-design-world]:root #modal.reader-immersive .reader-chrome-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}html[data-design-world]:root #modal.reader-immersive .reader-chrome-tools>.reader-ui-button{width:100%;min-width:0;min-height:44px;padding-inline:3px;font-size:.74rem}}
+
+/* Paper Garden reading preferences and excerpt actions */
+html[data-design-world]:root #modal.reader-immersive[data-reader-spacing="compact"] #reader-content{line-height:1.4}
+html[data-design-world]:root #modal.reader-immersive[data-reader-spacing="comfortable"] #reader-content{line-height:1.7}
+html[data-design-world]:root #modal.reader-immersive[data-reader-spacing="wide"] #reader-content{line-height:2}
+html[data-design-world]:root #modal.reader-immersive[data-reader-width="narrow"] #reader-content{max-width:46ch}
+html[data-design-world]:root #modal.reader-immersive[data-reader-width="standard"] #reader-content{max-width:68ch}
+html[data-design-world]:root #modal.reader-immersive[data-reader-width="wide"] .reader-paper{max-width:920px}
+html[data-design-world]:root #modal.reader-immersive[data-reader-width="wide"] #reader-content{max-width:90ch}
+#modal .reader-passage-actions{grid-column:1/-1;padding:8px 14px;background:var(--rr-panel,#fff9f1);border-radius:14px;max-height:35dvh;overflow:auto}
+#modal .reader-passage-actions[hidden]{display:none}
+#modal .reader-passage-buttons{display:flex;gap:5px;flex-wrap:wrap}
+#modal .reader-passage-buttons button{min-height:44px}
+#modal .reader-highlight{background:#e8d994;color:#252119;border-radius:3px}
+#modal .reader-highlight-row{display:flex;gap:8px;align-items:center}
+#modal .reader-highlight-row button{flex:0 0 auto}
+#modal.reader-immersive[data-reader-motion="true"] .reader-page-turn{animation:reader-leaf-turn .48s ease-out}
+@keyframes reader-leaf-turn{from{opacity:.55;transform:perspective(800px) rotateY(-4deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#modal.reader-immersive .reader-page-turn{animation:none!important}}

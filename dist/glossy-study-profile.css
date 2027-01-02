@@ -1,0 +1,47 @@
+/* Profile studio: no new palette. Each study desk has a different job and
+ * composition with shared typography, touch sizes and accessible focus. */
+html.glossy #main .study-profile-desk{
+ display:grid;align-items:center;gap:clamp(20px,3vw,42px);padding:clamp(24px,4vw,48px);margin:10px 0 28px;border:1px solid #dae5da;
+ background:linear-gradient(135deg,#fffef8 25%,#f1f6ed);border-radius:26px;overflow:hidden;min-width:0;color:var(--ink);
+}
+.study-profile-intro{min-width:0}.study-profile-tag{font:700 .75rem/1.4 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--g)}
+html.glossy #main .study-profile-intro h2{font:400 clamp(1.9rem,3.3vw,3rem)/1.08 var(--s)!important;letter-spacing:-.037em!important;color:var(--ink)!important;margin:8px 0 10px!important;overflow-wrap:anywhere}
+.study-profile-intro p,.study-profile-steps li p{font:400 1rem/1.45 var(--sans);color:var(--body);margin:0}
+html.glossy #main .study-profile-intro .btn{margin-top:19px;min-height:44px!important;padding:8px 16px!important;max-width:100%;white-space:normal}
+.study-profile-art{margin:0;min-width:0;display:flex;align-items:center;justify-content:center}
+html.glossy #main .study-profile-art img{max-width:min(100%,165px);max-height:165px;width:auto;height:auto;object-fit:contain}
+.study-profile-steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;min-width:0}
+.study-profile-steps li{display:grid;grid-template-columns:34px 1fr;align-items:start;gap:10px;padding:10px 0;min-width:0}
+.study-profile-number{display:grid;place-items:center;font:700 .83rem/1 var(--sans);color:var(--g);width:32px;height:32px;border-radius:50%;background:#e0ece0}
+html.glossy #main .study-profile-steps h3{font:700 1.05rem/1.25 var(--sans)!important;letter-spacing:0!important;color:var(--ink)!important;margin:2px 0 4px!important}
+html.glossy #main .study-profile-desk[data-style="explorer"]{grid-template-columns:minmax(0,1fr) minmax(90px,.42fr) minmax(0,1fr)}
+.study-profile-desk[data-style="explorer"] .study-profile-steps li+li{border-top:1px solid #d9e5d9}
+html.glossy #main .study-profile-desk[data-style="planner"]{grid-template-columns:minmax(0,1fr) minmax(90px,.28fr);align-items:center}
+.study-profile-desk[data-style="planner"] .study-profile-steps{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.study-profile-desk[data-style="planner"] .study-profile-steps li{padding:15px;border-radius:14px;background:#fffef9;border:1px solid #dce7db}
+html.glossy #main .study-profile-desk[data-style="maker"]{grid-template-columns:minmax(0,1fr) minmax(110px,.4fr);align-items:center}
+.study-profile-desk[data-style="maker"] .study-profile-steps{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.study-profile-desk[data-style="maker"] .study-profile-steps li{display:flex;flex-direction:column;border-top:3px solid #337b53;padding-top:15px}
+html.glossy #main .study-profile-desk[data-style="storyteller"]{grid-template-columns:minmax(100px,.44fr) minmax(0,1fr) minmax(0,1fr)}
+.study-profile-desk[data-style="storyteller"] .study-profile-art{grid-column:1;grid-row:1}
+.study-profile-desk[data-style="storyteller"] .study-profile-intro{grid-column:2;grid-row:1}
+.study-profile-desk[data-style="storyteller"] .study-profile-steps{border-left:1px solid #d3dfd1;padding-left:20px}
+.study-profile-desk[data-style="storyteller"] .study-profile-number{border-radius:10px}
+@media(max-width:900px){
+ html.glossy #main .study-profile-desk:is([data-style="explorer"],[data-style="storyteller"]){grid-template-columns:minmax(0,1fr) minmax(85px,.3fr)}
+ .study-profile-desk[data-style="storyteller"] .study-profile-art{grid-column:2}
+ .study-profile-desk[data-style="storyteller"] .study-profile-intro{grid-column:1}
+ .study-profile-desk:is([data-style="explorer"],[data-style="storyteller"]) .study-profile-steps{grid-column:1/-1;border:0;padding:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .study-profile-desk[data-style="explorer"] .study-profile-steps li+li{border-top:0}
+}
+@media(max-width:540px){
+ html.glossy #main .study-profile-desk{grid-template-columns:minmax(0,1fr) minmax(58px,95px)!important;gap:16px;padding:18px;border-radius:18px}
+ html.glossy #main .study-profile-intro h2{font-size:1.95rem!important}
+ .study-profile-intro p,.study-profile-steps li p{font-size:.95rem}
+ html.glossy #main .study-profile-art img{max-width:95px!important;max-height:95px!important}
+ .study-profile-desk .study-profile-art{grid-column:2!important;grid-row:1!important}
+ .study-profile-desk .study-profile-intro{grid-column:1!important;grid-row:1!important}
+ .study-profile-desk .study-profile-steps{grid-column:1/-1!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;border:0;padding:0}
+ .study-profile-desk[data-style="maker"] .study-profile-steps li{display:grid}
+ .study-profile-desk[data-style="storyteller"] .study-profile-steps li+li,.study-profile-desk[data-style="explorer"] .study-profile-steps li+li{border-top:1px solid #d9e5d9}
+}

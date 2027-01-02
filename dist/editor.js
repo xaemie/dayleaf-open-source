@@ -4,14 +4,18 @@ function planningShow(title,content,onSubmit,wide=false){
   const stage=['Learn now','New session','Edit plan'].includes(title)?'references':title==='Start learning now'?'immediate':title==='Times and goals'?'timing':'manage';
   const progress=stage==='references'||stage==='immediate'||stage==='timing'?'<div class="plan-step-rail" aria-hidden="true"><span class="complete"></span><span class="'+(stage==='references'?'':'complete')+'"></span></div>':'';
   const galleryCopy={
-    'New session':['Plan a lesson','Choose what you want to learn and the materials to use. Pick your time in the next step.'],
-    'Times and goals':['Time and date','Choose a time that fits your day. Repeat your lesson on selected days if you want.'],
-    'Plan your week':['Your study time','Choose days, available times and materials. Dayleaf will suggest a plan for you to check.'],
+    'Learn now':['Make a lesson','Pick a topic and one or more sources.'],
+    'Start learning now':['How much time do you have?','Pick a length and a format.'],
+    'Edit plan':['Plan a lesson','Choose your topic and materials.'],
+    'New session':['Make a lesson','Select your sources and give the lesson a name.'],
+    'Times and goals':['Time and date','Choose a time. You can repeat this lesson on other days.'],
+    'Plan your week':['Your study time','Choose your free times and sources. Review the plan before you save.'],
     'Review your study plan':['Preview your plan','Review the suggested sessions and protect the time you want to keep.'],
     'Move or skip':['Available times','Move this lesson to a free time or skip it. The remaining dates stay where they are.'],
     'Check my change':['Check the new time','Review your change before saving it. Your other lessons stay in place.']
   }[title];
-  const layout=galleryCopy?'<div class="gallery-planning-layout"><aside class="gallery-planning-lead"><span class="kicker">Schedule</span><h3>'+galleryCopy[0]+'</h3><img src="artwork/material-notes.webp" alt="" decoding="async"><p>'+galleryCopy[1]+'</p></aside><div class="gallery-planning-controls">'+progress+content+'</div></div>':progress+content;
+  const image=title==='Start learning now'?'read.png':'study.png';
+  const layout=galleryCopy?'<div class="gallery-planning-layout"><div class="gallery-planning-controls"><span class="kicker">'+(stage==='immediate'?'Learn now':'Lesson studio')+'</span><h3 class="glossy-learning-title">'+galleryCopy[0]+'</h3><p class="glossy-learning-description">'+galleryCopy[1]+'</p>'+progress+content+'</div><aside class="gallery-planning-lead glossy-learning-art"><img src="green/'+image+'" alt="" decoding="async" draggable="false"></aside></div>':progress+content;
   return show(title,'<div class="tactile-plan tactile-plan-'+stage+'">'+layout+'</div>',onSubmit,wide);
 }
 function slot(values={}) {
@@ -112,12 +116,12 @@ function startNowOptions(alreadyCollected=false){
   planningShow('Start learning now', '<div class="kicker">2 of 2 · '+esc(draft.title)+'</div>'+ 
     '<details class="schedule-form-options"><summary>'+plural(draft.ids.length,'reference')+' selected</summary><ul>'+draft.ids.map(id=>'<li>'+esc(material(id)?.title||'Reference')+'</li>').join('')+'</ul></details>'+ 
     hint('One lesson, starting now in '+esc(zone().replaceAll('_',' '))+'. Your other plans stay unchanged.')+
-    '<div class="quick-duration"><span class="label">A little time or a longer lesson?</span><div class="row">'+[5,10,20,30].map(n=>button('quickStudyMinutes',n+' min','','chip'+(n===Number(length)?' active':''),'data-minutes="'+n+'" aria-pressed="'+(n===Number(length))+'"')).join('')+'</div></div>'+
-    field('minutes','Minutes to study',length,'type="number" min="1" max="240" step="1" required')+
+    '<div class="quick-duration"><span class="label">Lesson length</span><div class="row">'+[5,10,20,30].map(n=>button('quickStudyMinutes',n+' min','','chip'+(n===Number(length)?' active':''),'data-minutes="'+n+'" aria-pressed="'+(n===Number(length))+'"')).join('')+'</div></div>'+
+    field('minutes','Minutes',length,'type="number" min="1" max="240" step="1" required')+
     '<div class="label">Lesson format</div><div class="format-picks" role="group" aria-label="Lesson format">'+Object.entries(D.formats).map(([id,f])=>'<label class="choice"><input type="checkbox" name="formats" value="'+id+'" '+(base.formats.includes(id)?'checked':'')+'>'+I(f.icon,17)+f.label+'</label>').join('')+'</div>'+
     '<details class="schedule-form-options" id="start-now-goal" '+(base.moreOpen?'open':'')+'><summary>More options <span>Learning goal</span></summary><div class="fields">'+select('path','Purpose',D.paths,base.path)+select('goal','Learning goal',Object.keys(D.goals),base.goal)+'</div>'+field('focus','What would you like to learn? (optional)',base.focus,'maxlength="180"')+'</details>'+
     hint('The study length is your target. Saved audio or other lesson files may have a different length.')+
-    foot(button('startNowBack','Back'),button('close','Cancel','','text'),submit('Start lesson','sparkle')),async fd=>{
+    foot(button('startNowBack','Back'),button('close','Cancel','','text'),submit('Start now','sparkle')),async fd=>{
       // If saving succeeded but opening the studio failed, retry the same
       // occurrence rather than adding another copy.
       const prior=draft.startedSessionId&&data.sessions.find(s=>s.id===draft.startedSessionId);
@@ -147,13 +151,13 @@ function quickStudyMinutes(b){
 function scheduleDate(b){
   const d=b.dataset.day,focus=b.dataset.focus||''
   if(!P.isDate(d))return
-  if(focus==='month-day'&&window.matchMedia?.('(max-width: 760px)').matches) scheduleMonthOpen=false
+  if(focus==='month-day') scheduleMonthOpen=false
   tab='schedule';selectedDay=d;render()
   if(focus==='date')$('#schedule-date')?.focus({preventScroll:true})
   else if(focus==='month-day'&&!$('#schedule-month')?.open){
     const title=$('#schedule-selected-title');title?.setAttribute('tabindex','-1');title?.focus({preventScroll:true})
   }else if(focus){
-    const item=focus==='month-day'?$('[data-focus="month-day"][data-day="'+d+'"]'):$('[data-focus="'+focus+'"]')
+    const item=focus==='month-day'||focus==='week-day'?$('[data-focus="'+focus+'"][data-day="'+d+'"]'):$('[data-focus="'+focus+'"]')
     item?.focus({preventScroll:true})
   }
 }
@@ -416,6 +420,7 @@ function missedSessions(){
 }
 function moveSession(s,day){
  if(!s||!P.occurs(s,day))return toast('This session is no longer planned.')
+ if(done(s,day))return toast('This lesson is already finished. Your saved progress stays unchanged.')
  if(s.locked)return planningShow('This plan is locked',note('This protects its time. Unlock the plan in its lesson options first if you need to move it.')+foot(button('close','Done')),null)
  const prefs=studyPrefs(),next=P.plus(today(),1);
  const busy=typeof DayleafCalendarUI!=='undefined'&&typeof DayleafCalendarUI.busyIntervals==='function'?DayleafCalendarUI.busyIntervals():null;

@@ -242,7 +242,7 @@ const DayleafReader=(()=>{
     const found=typeof place?.key==='string'?book.chapters.findIndex(c=>c.key===place.key):-1
     const index=found>=0?found:0,page=found>=0&&Number.isInteger(place.page)&&place.page>=0?place.page:0
     const font=place?.font??saved?.font
-    return {index,page,font:[16,18,20,24].includes(font)?font:18}
+    return {index,page,font:[16,18,19,20,23,24,25,28].includes(font)?font:18}
   }
   const isEpub=m=>!!m?.file&&(/\.epub$/i.test(m.filename||'')||m.mime==='application/epub+zip')
   const isPdf=m=>!!m?.file&&(/\.pdf$/i.test(m.filename||'')||m.mime==='application/pdf')
@@ -265,10 +265,11 @@ if(typeof actions!=='undefined'){
     const eligible=data.materials.filter(canRead),filtered=eligible.filter(m=>[m.title,m.filename,m.author,m.subject,typeof DayleafBookMetadata!=='undefined'?DayleafBookMetadata.searchText(m):''].join(' ').toLowerCase().includes(String(q||'').toLowerCase().trim()))
     const count=$('#library-result-count');if(count)count.textContent=plural(filtered.length,'document')
     filtered.sort((a,b)=>String(readerState(b).updatedAt||'').localeCompare(String(readerState(a).updatedAt||'')))
-    return filtered.length?'<div class="reader-shelf">'+filtered.map((m,index)=>{
-      const state=readerState(m),ready=typeof state.key==='string',meta=DayleafReader.isEpub(m)?'EPUB book':DayleafReader.isPdf(m)?'PDF book':'Text reading'
-      return '<article class="reader-book'+(index===0&&ready&&!String(q||'').trim()?' gallery-reader-recent':'')+'"><div class="reader-book-art'+(canHaveBookCover(m)?' book-cover-slot" data-book-cover-id="'+esc(m.id):'')+'" aria-hidden="true">'+I('book',26)+'</div><div class="reader-book-copy"><h3 class="reader-book-title"'+bookTitleAttrs(m)+'>'+esc(bookDisplayTitle(m))+'</h3>'+(canHaveBookCover(m)?'<p class="reader-book-authors"'+bookAuthorAttrs(m)+'>'+esc(bookDisplayAuthor(m))+'</p>':'')+'<p>'+esc(meta+(ready?' · Saved reading place':''))+'</p></div>'+button('openReader',ready?'Continue reading':'Read document','book','primary','data-id="'+esc(m.id)+'"')+'</article>'
-    }).join('')+'</div>':emptyState(q?'No matching documents':'Your reading room',q?'Try a different title.':'Add an EPUB, PDF, Word document or a note. Read it here whenever you want.',button('add','Add to library','plus','primary'))
+    return '<div class="glossy-reading-room"><section class="glossy-reading-list">'+(filtered.length?'<div class="reader-shelf">'+filtered.map(m=>{
+      const state=readerState(m),ready=typeof state.key==='string',place=glossyReadingPlace(m)
+      return '<article class="reader-book january-reading-book"><button type="button" class="january-reader-open" data-act="openReader" data-id="'+esc(m.id)+'"'+bookShelfAccessAttrs(m,ready?'Continue reading ':'Read ')+'>'+(canHaveBookCover(m)?glossyCover(m,'reader-book-art'):'<span class="reader-book-art">'+I('book',26)+'</span>')+'<div class="reader-book-copy"><h3 class="reader-book-title"'+bookTitleAttrs(m)+'>'+esc(bookDisplayTitle(m))+'</h3><p>'+esc(place.label)+'</p>'+(canHaveBookCover(m)?'<p class="reader-book-authors"'+bookAuthorAttrs(m)+'>'+esc(bookDisplayAuthor(m))+'</p>':'')+'</div>'+I('right',18)+'</button>'+button('source','Details','','text','data-id="'+esc(m.id)+'"'+bookShelfAccessAttrs(m,'Details for '))+'</article>'
+    }).join('')+'</div>':emptyState(q?'No matching documents':'Your reading room',q?'Try a different title.':'Add an EPUB, PDF, Word document or a note. Read it here whenever you want.',button('add','Add source','plus','primary')))+foot(button('glossyReaderBookmarks','View bookmarks','book','text'))+'</section>'+glossyLibraryArt('read')+'</div>'
+
   }
   async function persist(r,extra={}){
     if(r.demo)return
@@ -277,12 +278,13 @@ if(typeof actions!=='undefined'){
       const old=readerState(m),place={key:r.book.chapters[r.index].key,page:r.page,font:r.font},places={...(old.places||{})}
       if(old.mode&&typeof old.key==='string')places[old.mode]={key:old.key,page:old.page,font:old.font}
       places[r.book.mode]=place
-      m.readerState={...old,...place,mode:r.book.mode,places,updatedAt:new Date().toISOString(),...extra}
+      m.readerState={...old,...place,mode:r.book.mode,places,sectionIndex:r.index,sectionCount:r.book.chapters.length,chapterTitle:String(r.current.title||'').slice(0,300),sectionPageCount:r.current.pages.length,updatedAt:new Date().toISOString(),...extra}
     })
   }
   function paint(r,focus=false){
     if(reading!==r||!modal.open||!$('#reader-content'))return
     $('#reader-section').textContent=r.current.title
+    $('#reader-section').hidden=String(r.current.title||'').trim().toLowerCase()===String(r.displayTitle||'').trim().toLowerCase()
     $('#reader-location').textContent=r.book.mode==='pdf'?'PDF page '+(r.index+1)+' of '+r.book.chapters.length:'Section '+(r.index+1)+' of '+r.book.chapters.length+' · Page '+(r.page+1)+' of '+r.current.pages.length
     const article=$('#reader-content');for(const u of readerIllustrationURLs)URL.revokeObjectURL(u);readerIllustrationURLs=[];article.replaceChildren()
     article.style.setProperty('--reader-font',r.font+'px')
@@ -299,7 +301,7 @@ if(typeof actions!=='undefined'){
       if(readerImageURL)URL.revokeObjectURL(readerImageURL);readerImageURL=readerImageBlob=null
       const images=(r.current.illustrations||[]).filter(x=>x.page===r.page),done=new Set()
       function showPicture(x){const url=URL.createObjectURL(x.blob);readerIllustrationURLs.push(url);const figure=document.createElement('figure'),img=document.createElement('img');figure.className='reader-illustration';img.src=url;img.alt=x.alt||'Original book illustration';figure.append(img);article.append(figure);done.add(x)}
-      for(const para of text.split(/\n\s*\n/)){if(!para.trim())continue;const p=document.createElement('p');p.textContent=para;article.append(p);for(const x of images)if(!done.has(x)&&x.anchor&&para.includes(x.anchor))showPicture(x)}
+      let firstParagraph=true;for(const para of text.split(/\n\s*\n/)){if(!para.trim())continue;const duplicateHeading=firstParagraph&&r.page===0&&!$('#reader-section').hidden&&para.trim().replace(/\s+/g,' ')===String(r.current.title||'').trim().replace(/\s+/g,' ');firstParagraph=false;if(!duplicateHeading){const p=document.createElement('p');p.textContent=para;article.append(p)}for(const x of images)if(!done.has(x)&&x.anchor&&para.includes(x.anchor))showPicture(x)}
       for(const x of images)if(!done.has(x))showPicture(x)
     }
     const select=$('#reader-section-select');if(select) {select.value=String(r.index);const option=select.options?.[r.index];if(option)option.textContent=r.current.title;for(const i of r.book.unreadable||[])if(select.options[i])select.options[i].disabled=true}
@@ -316,7 +318,7 @@ if(typeof actions!=='undefined'){
   async function move(r,index,page){
     if(!r||r.busy||reading!==r||!Number.isInteger(index)||!Number.isInteger(page)||index<0||index>=r.book.chapters.length||page< -1)return
     if($('#reader-note')?.value.trim()!==(noteRows(material(r.id)).find(n=>n.key===r.book.chapters[r.index].key&&n.page===r.page)?.text||'').trim()&&!r.demo){toast('Save or clear your note before turning the page.');const select=$('#reader-section-select');if(select) {select.value=String(r.index);const option=select.options?.[r.index];if(option)option.textContent=r.current.title};$('#reader-page').value=String((r.book.mode==='pdf'?r.index:r.page)+1);return}
-    r.busy=true;paint(r)
+    r.busy=true;if($('#reader-status'))$('#reader-status').textContent='Saving your reading place…';paint(r)
     const previous={index:r.index,page:r.page,current:r.current}
     try{
       const result=index===r.index?{index,current:r.current,skipped:0}:await DayleafReader.findReadable(r.book,index,index<r.index?-1:1,{signal:r.signal})
@@ -325,7 +327,7 @@ if(typeof actions!=='undefined'){
       const current=result.current;r.index=result.index;r.current=current;r.page=Math.min(current.pages.length-1,Math.max(0,page===-1?current.pages.length-1:page))
       await persist(r)
       if($('#reader-status'))$('#reader-status').textContent=r.demo?'Example reading only':(result.skipped?'Skipped '+result.skipped+' empty or unreadable section(s). ':'')+'Your place is saved on this device.'
-    }catch(e){Object.assign(r,previous);if(reading===r&&modal.open&&$('#reader-content'))fail(e)}
+    }catch(e){Object.assign(r,previous);if(reading===r&&modal.open&&$('#reader-content')){if($('#reader-status'))$('#reader-status').textContent='Could not save this reading place.';fail(e)}}
     finally{r.busy=false;paint(r,true)}
   }
   function readerRecovery(m,message){
@@ -377,18 +379,25 @@ if(typeof actions!=='undefined'){
     if(!stillOpen()){book?.close?.();return}
     if(!found.current){readerRecovery(m,originalIssue||'This document has no readable page that Dayleaf can display.');return}
     const current=found.current,page=found.index===saved.index?Math.min(saved.page,current.pages.length-1):0
-    const r={...saved,index:found.index,id,book,current,page,demo:!!m.demo,busy:false,signal,initialSkipped:found.skipped||0};reading=r;openingBook=null
-    show(bookDisplayTitle(m),'<section class="reader-room">'+(canHaveBookCover(m)?'<p class="reader-book-byline">'+esc(bookDisplayAuthor(m))+'</p>':'')+'<div class="reader-toolbar"><label>Section<select id="reader-section-select">'+book.chapters.map((c,i)=>'<option value="'+i+'">'+esc(c.title)+'</option>').join('')+'</select></label><label>Text size<select id="reader-font">'+[16,18,20,24].map(n=>'<option value="'+n+'">'+n+' px</option>').join('')+'</select></label></div><p id="reader-location" aria-live="polite"></p><div class="reader-paper"><h3 id="reader-section"></h3><article id="reader-content" tabindex="0" aria-label="Reading text"></article></div><div class="reader-pagination">'+button('readerPrev','Previous page','left','outline','id="reader-prev"')+'<label>Page<input id="reader-page" type="number" min="1" step="1"></label>'+button('readerNext','Next page','right','primary','id="reader-next"')+'</div><p class="reader-format-note hint">'+esc(modeNote|| (book.mode==='epub'?'EPUB text, in the book’s reading order. Image-only and unreadable sections are skipped. Supported original PNG, JPEG and WebP illustrations may accompany the reflowed text. Original complex layouts are not reproduced.':book.mode==='pdf'?'Original PDF page displayed locally. Use Zoom in or the selectable text when available.':'Text extracted previously. Some pages or layouts may be missing.'))+'</p><p id="reader-status" class="hint" role="status">Saving your reading place…</p><details class="reader-notes"><summary>My note for this page</summary><label>Write a note<textarea id="reader-note" maxlength="1000" rows="3" placeholder="What did you learn here?"></textarea></label>'+button('readerSaveNote','Save note','check','outline','id="reader-save-note"')+'<p class="hint">Clear and save to remove this note. Notes stay with your document.</p></details>'+foot(button('readerBack','Material details','book','text','data-id="'+esc(id)+'"'),m.file?button('downloadFile','Download original','download','text','data-id="'+esc(id)+'"'):'',DayleafReader.isPdf(m)&&book.mode!=='pdf'?button('openReader','Read original PDF','book','outline','data-id="'+esc(id)+'" data-mode="pdf"'):DayleafReader.isPdf(m)&&book.mode==='pdf'&&parts.length?button('openReader','Read extracted text','','outline','data-id="'+esc(id)+'" data-mode="text"'):'',DayleafReader.isEpub(m)&&book.mode==='text'?button('openReader','Try original EPUB','book','outline','data-id="'+esc(id)+'" data-mode="epub"'):'',button('close','Done'))+'</section>',null,true)
+    const savedPlace=old?.mode===book.mode?old:old?.places?.[book.mode];if(![16,18,19,20,23,24,25,28].includes(savedPlace?.font??old?.font))saved.font=matchMedia('(max-width:650px)').matches?19:25
+    const r={...saved,displayTitle:bookDisplayTitle(m),returnLabel:tab==='library'?'Library':'Back',index:found.index,id,book,current,page,demo:!!m.demo,busy:false,signal,initialSkipped:found.skipped||0};reading=r;openingBook=null
+    show(bookDisplayTitle(m),'<section class="reader-room">'+(canHaveBookCover(m)?'<p class="reader-book-byline">'+esc(bookDisplayAuthor(m))+'</p>':'')+'<div class="reader-toolbar"><label>Section<select id="reader-section-select">'+book.chapters.map((c,i)=>'<option value="'+i+'">'+esc(c.title)+'</option>').join('')+'</select></label><label>Text size<select id="reader-font">'+[16,18,19,20,23,24,25,28].map(n=>'<option value="'+n+'">'+n+' px</option>').join('')+'</select></label></div><p id="reader-location" aria-live="polite"></p><div class="reader-paper"><h3 id="reader-section"></h3><article id="reader-content" tabindex="0" aria-label="Reading text"></article></div><div class="reader-pagination">'+button('readerPrev','Previous page','left','outline','id="reader-prev"')+'<label>Page<input id="reader-page" type="number" min="1" step="1"></label>'+button('readerNext','Next page','right','primary','id="reader-next"')+'</div><p class="reader-format-note hint">'+esc(modeNote|| (book.mode==='epub'?'EPUB text, in the book’s reading order. Image-only and unreadable sections are skipped. Supported original PNG, JPEG and WebP illustrations may accompany the reflowed text. Original complex layouts are not reproduced.':book.mode==='pdf'?'Original PDF page displayed locally. Use Zoom in or the selectable text when available.':'Text extracted previously. Some pages or layouts may be missing.'))+'</p><p id="reader-status" class="hint" role="status">Saving your reading place…</p><details class="reader-notes"><summary>My note for this page</summary><label>Write a note<textarea id="reader-note" maxlength="1000" rows="3" placeholder="What did you learn here?"></textarea></label>'+button('readerSaveNote','Save note','check','outline','id="reader-save-note"')+'<p class="hint">Clear and save to remove this note. Notes stay with your document.</p></details>'+foot(button('readerBack','Material details','book','text','data-id="'+esc(id)+'"'),m.file?button('downloadFile','Download original','download','text','data-id="'+esc(id)+'"'):'',DayleafReader.isPdf(m)&&book.mode!=='pdf'?button('openReader','Read original PDF','book','outline','data-id="'+esc(id)+'" data-mode="pdf"'):DayleafReader.isPdf(m)&&book.mode==='pdf'&&parts.length?button('openReader','Read extracted text','','outline','data-id="'+esc(id)+'" data-mode="text"'):'',DayleafReader.isEpub(m)&&book.mode==='text'?button('openReader','Try original EPUB','book','outline','data-id="'+esc(id)+'" data-mode="epub"'):'',button('close','Done'))+'</section>',null,true)
     if(typeof DayleafReadingExperience!=='undefined')DayleafReadingExperience.mount(r,{dialog:modal,state:()=>readerState(material(r.id)),persist,move,prev:()=>actions.readerPrev(),next:()=>actions.readerNext(),toast,fail})
     $('#reader-section-select').onchange=e=>move(r,Number(e.target.value),0)
     $('#reader-page').onchange=e=>{const n=e.target.valueAsNumber,pdf=r.book.mode==='pdf',max=pdf?r.book.chapters.length:r.current.pages.length;if(!Number.isInteger(n)||n<1||n>max){e.target.value=String((pdf?r.index:r.page)+1);return}if(pdf)move(r,n-1,0);else move(r,r.index,n-1)}
-    $('#reader-font').onchange=async e=>{const font=Number(e.target.value);if(![16,18,20,24].includes(font)||r.busy)return;r.font=font;$('#reader-content').style.setProperty('--reader-font',font+'px');try{await persist(r)}catch(error){fail(error)}}
+    $('#reader-font').onchange=async e=>{const font=Number(e.target.value);if(![16,18,19,20,23,24,25,28].includes(font)||r.busy)return;r.font=font;$('#reader-content').style.setProperty('--reader-font',font+'px');try{await persist(r)}catch(error){fail(error)}}
     r.busy=true;paint(r)
     try{await persist(r);if($('#reader-status'))$('#reader-status').textContent=r.demo?'Example reading only':(r.initialSkipped?'Skipped '+r.initialSkipped+' empty or unreadable section(s). ':'')+'Your place is saved on this device.'}catch(e){if(reading===r&&$('#reader-content')){if($('#reader-status'))$('#reader-status').textContent='Could not save this reading place.';fail(e)}}finally{r.busy=false;paint(r)}
   }
   globalThis.openReader=open
   Object.assign(actions,{
     openReader:b=>open(b.dataset.id,b.dataset.mode),
+    glossyReaderBookmarks:()=>{
+      const entries=data.materials.flatMap(m=>(Array.isArray(readerState(m).bookmarks)?readerState(m).bookmarks:[]).map(mark=>({m,mark})))
+      show('My bookmarks',glossyLibraryScene('Reading room','My <i>bookmarks.</i>',(entries.length?'<div class="glossy-lib-lines">'+entries.map(({m,mark})=>'<div class="glossy-lib-line">'+I('book',22)+'<span><strong>'+esc(bookDisplayTitle(m))+'</strong><small>'+esc(mark.title||'Saved reading page')+' · Page '+(Math.max(0,Number(mark.page)||0)+1)+'</small></span>'+button('glossyReaderOpenBookmark','Open','','text','data-id="'+esc(m.id)+'" data-key="'+esc(mark.key)+'" data-mode="'+esc(mark.mode)+'" data-page="'+(Math.max(0,Number(mark.page)||0))+'"')+'</div>').join('')+'</div>':hint('No bookmarks yet. Open a book and tap the bookmark icon to save a reading place.'))+foot(button('close','Back to reading room','','text')),'read'),null,true)
+    },
+    glossyReaderOpenBookmark:async b=>{const {id,mode,key,page}=b.dataset;await open(id,mode);const r=reading;if(r&&r.id===id&&r.book.mode===mode){const index=r.book.chapters.findIndex(c=>c.key===key);if(index>=0)await move(r,index,Math.max(0,Number(page)||0))}},
+
     readerBack:b=>{discardReader();return viewMaterial(b.dataset.id)},
     readerPrev:()=>{const r=reading;if(r)return r.page>0?move(r,r.index,r.page-1):move(r,r.index-1,-1)},
     readerNext:()=>{const r=reading;if(r)return r.page<r.current.pages.length-1?move(r,r.index,r.page+1):move(r,r.index+1,0)},

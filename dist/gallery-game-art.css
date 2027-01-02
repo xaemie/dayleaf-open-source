@@ -1,0 +1,133 @@
+/* Play & Learn: match the gallery's individual raised, softly bevelled
+   game tokens. The artwork is a single responsive object, not stacked fixed
+   size blocks clipped inside the narrow game-card grid. */
+#main .dl-games {
+ --game-face:linear-gradient(146deg,#86bf91 0%,#3b805f 36%,#225943 76%,#1c4c36);
+ --game-edge:#7caf8b; --game-depth:#153f2c; --game-glyph:#f8fff1;
+ --game-highlight:#f8ffed73; --game-gleam:#fff2;
+ --game-shadow:#0004; --game-angle:-7deg;
+}
+/* Use each learner's actual material palette, including their default and
+   alternate appearances, rather than copying Explorer's green to everyone. */
+html[data-learning-theme="explorer"] #main .dl-games {
+ --game-face:radial-gradient(ellipse at 12% 8%,#b8f2cb85,transparent 49%),linear-gradient(145deg,#6aa886,#36765a 50%,#235139);
+ --game-edge:#8cba99; --game-depth:#1a4530; --game-glyph:#f7fff0;
+}
+html[data-learning-theme="planner"] #main .dl-games {
+ --game-face:radial-gradient(ellipse at 14% 3%,#ffffeec4,transparent 56%),linear-gradient(145deg,#c5dfb4,#8ab69b 54%,#79a58a);
+ --game-edge:#b8d4b4; --game-depth:#54836c; --game-glyph:#103d2c;
+ --game-highlight:#fff9; --game-shadow:#18392938;
+}
+html[data-learning-theme="maker"] #main .dl-games {
+ --game-face:linear-gradient(145deg,#fff0cf6b,transparent 42%,#5a301827),repeating-linear-gradient(97deg,#e2b8862a 0 2px,#ad77462c 3px 4px,transparent 5px 12px),linear-gradient(146deg,#dbb985,#b6824e 58%,#966236);
+ --game-edge:#e3c399; --game-depth:#704624; --game-glyph:#301d0c;
+ --game-highlight:#fff4cdad;
+}
+html[data-learning-theme="storyteller"] #main .dl-games {
+ --game-face:radial-gradient(ellipse at 13% 5%,#ffd8ed63,transparent 52%),repeating-linear-gradient(45deg,#ffffff09 0px 1px,transparent 1px 4px),linear-gradient(145deg,#b081a6,#805374 58%,#603c59);
+ --game-edge:#ca9fc0; --game-depth:#4d2b47; --game-glyph:#fff8f5;
+ --game-highlight:#fff0f98f;
+}
+/* A cooler glass token makes recall visually distinct in Explorer, just
+   like the flip/recall token in the approved mockup. */
+html[data-learning-theme="explorer"] #main .dl-games [data-game-material="flip"] {
+ --game-face:radial-gradient(ellipse at 15% 8%,#c9f8e1a8,transparent 58%),linear-gradient(145deg,#84c6bb,#4d988a 53%,#27665e);
+ --game-edge:#a5d5cf; --game-depth:#224f4c;
+}
+/* The stage, game shelf, feedback and reward all use the same proportion.
+   Keep the drop shadow/rotation inside the artwork's own padded footprint. */
+#main .dl-games .dl-game-art {
+ inline-size:100%; aspect-ratio:1; flex:none; display:grid; place-items:center;
+ overflow:visible; min-inline-size:0; pointer-events:none; isolation:isolate;
+}
+#main .dl-games .dl-game-token {
+ inline-size:76%; aspect-ratio:1; display:grid; place-items:center; box-sizing:border-box;
+ background:var(--game-face); color:var(--game-glyph); border:1px solid var(--game-edge);
+ border-radius:25%; transform:rotate(var(--game-angle));
+ box-shadow:inset 0 1px 1px var(--game-highlight),inset 0 -2px 1px #0002,
+  1px 3px 0 var(--game-depth),2px 5px 5px var(--game-shadow);
+ text-shadow:none; position:relative; transition:transform .19s ease;
+}
+#main .dl-games .dl-game-token .dl-game-glyph {
+ display:block; inline-size:52%; block-size:52%; max-inline-size:none;
+ color:inherit; fill:none; flex:none; filter:drop-shadow(0 1px 1px #0003);
+}
+#main .dl-games .is-ready:is(:hover,:focus-within) .dl-game-token {
+ transform:translateY(-2px) rotate(-3deg);
+}
+#main .dl-games .is-locked .dl-game-token {opacity:.7;filter:saturate(.58)}
+#main .dl-games .dl-game-featured-grid .dl-game-art-card {inline-size:92px;justify-self:start}
+html[data-learning-theme] #main .dl-games .dl-game-featured-grid .dl-game-card {
+ grid-template-rows:100px auto auto; align-items:start;
+}
+#main .dl-games .dl-game-shelf-grid .dl-game-art-card {inline-size:54px}
+html[data-learning-theme] #main .dl-games .dl-game-shelf-grid .dl-game-card {
+ grid-template-columns:54px minmax(0,1fr); column-gap:10px;
+}
+#main .dl-games .dl-game-top .dl-game-art-stage {inline-size:clamp(94px,12vw,168px)}
+#main .dl-games .dl-game-art-feedback {inline-size:44px}
+#main .dl-games .dl-game-art-feedback .dl-game-token {transform:none}
+#main .dl-games .dl-game-art-result {inline-size:88px;margin:0 0 12px}
+#main .dl-games .dl-game-art-result .dl-game-token {transform:rotate(-4deg)}
+#main .dl-games .dl-memory-glyph {inline-size:27px;block-size:27px;display:grid;place-items:center;color:var(--theme-a,var(--green))}
+#main .dl-games .dl-memory-glyph .dl-game-glyph {width:100%;height:100%;display:block;color:inherit}
+@media(max-width:700px) {
+ html[data-learning-theme] #main .dl-games .dl-game-featured-grid .dl-game-card {
+  grid-template-columns:68px minmax(0,1fr) auto;
+  grid-template-rows:auto; align-items:center; column-gap:10px;
+ }
+ #main .dl-games .dl-game-featured-grid .dl-game-art-card {inline-size:68px}
+ html[data-learning-theme] #main .dl-games .dl-game-shelf-grid .dl-game-card {
+  grid-template-columns:48px minmax(0,1fr); column-gap:8px;
+ }
+ #main .dl-games .dl-game-shelf-grid .dl-game-art-card {inline-size:48px}
+ #main .dl-games .dl-game-top .dl-game-art-stage {inline-size:66px;flex:0 0 66px}
+}
+@media(max-width:420px) {
+ #main .dl-games .dl-game-shelf-grid {grid-template-columns:minmax(0,1fr);gap:14px}
+ html[data-learning-theme] #main .dl-games .dl-game-shelf-grid .dl-game-card {grid-template-columns:48px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce) {
+ #main .dl-games .dl-game-token {transition:none}
+ #main .dl-games .is-ready:is(:hover,:focus-within) .dl-game-token {transform:rotate(var(--game-angle))}
+}
+@media(forced-colors:active) {
+ #main .dl-games .dl-game-token {background:Canvas;color:CanvasText;border:2px solid CanvasText;box-shadow:none;forced-color-adjust:auto}
+ #main .dl-games .dl-game-token .dl-game-glyph {filter:none}
+ #main .dl-games .is-locked .dl-game-token {opacity:1;color:GrayText;border-color:GrayText;filter:none}
+}
+/* The light Planner canvas must not inherit a white heading/field from
+   older dark game chrome. Retain its jade theme and real visible control. */
+html[data-design-world="jade-dominoes"]:root #main .dl-games :is(.dl-game-heading,.dl-game-settings label,.dl-game-settings select,.dl-game-prompt,.dl-game-board label,.dl-game-board h3,.dl-game-board input){
+ color:var(--ink)!important;text-shadow:none!important
+}
+html[data-design-world="jade-dominoes"]:root #main .dl-games .dl-game-settings select {
+ background:var(--theme-field)!important;border:1px solid var(--line)!important
+}
+html[data-design-world="jade-dominoes"]:root #main .dl-games .dl-game-filter .btn[aria-pressed="false"] {
+ background:var(--theme-panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important
+}
+html[data-design-world="jade-dominoes"]:root #main .dl-games .dl-game-board button.dl-game-option{
+ color:var(--ink)!important;text-shadow:none!important
+}
+/* Compact secondary shelves keep their badge and text side by side, then the
+   action directly below the text. Never leave a phantom third column from
+   earlier desktop/tablet card rules. */
+html[data-learning-theme][data-design-world]:root #main .dl-games .dl-game-shelf-grid>.dl-game-card{
+ grid-template-columns:54px minmax(0,1fr)!important;grid-template-rows:minmax(0,auto) auto!important;
+ align-items:start!important;align-content:start;min-width:0;column-gap:10px;
+}
+html[data-learning-theme][data-design-world]:root #main .dl-games .dl-game-shelf-grid>.dl-game-card>.dl-game-art-card{grid-column:1;grid-row:1/span 2}
+html[data-learning-theme][data-design-world]:root #main .dl-games .dl-game-shelf-grid>.dl-game-card>div{grid-column:2;grid-row:1;min-width:0;overflow-wrap:anywhere}
+html[data-learning-theme][data-design-world]:root #main .dl-games .dl-game-shelf-grid>.dl-game-card>.btn{
+ grid-column:2!important;grid-row:2!important;justify-self:start!important;align-self:start!important
+}
+@media(max-width:920px){
+ #main .dl-games .dl-game-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ html[data-learning-theme][data-design-world]:root #main .dl-games .dl-game-shelf-grid>.dl-game-card{grid-template-columns:48px minmax(0,1fr)!important;column-gap:8px}
+}
+@media(max-width:420px){
+ #main .dl-games .dl-game-shelf-grid{grid-template-columns:minmax(0,1fr)}
+}

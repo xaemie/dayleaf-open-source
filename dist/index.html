@@ -1,93 +1,115 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="glossy" data-design-world="glossy-emerald" data-learning-theme="glossy">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' blob: https://accounts.google.com/gsi/ https://www.googleapis.com; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; manifest-src 'self'">
-<meta name="dayleaf-build" content="0.9.9">
-<meta name="theme-color" content="#060807">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' blob: http://127.0.0.1:11434 https://accounts.google.com/gsi/ https://www.googleapis.com; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; manifest-src 'self'">
+<meta name="dayleaf-build" content="0.11.23">
+<meta name="theme-color" content="#FBFCF7">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Day Leaf · Learning planner</title>
-<link rel="icon" type="image/svg+xml" href="leaf.svg">
-<script src="entry.js?v=0.9.9"></script>
-<link rel="stylesheet" href="style.css?v=0.9.9">
-<link rel="stylesheet" href="review.css?v=0.9.9">
-<link rel="stylesheet" href="games.css?v=0.9.9">
-<link rel="stylesheet" href="worlds-layout.css?v=0.9.9">
-<link rel="stylesheet" href="worlds-explorer-planner.css?v=0.9.9">
-<link rel="stylesheet" href="worlds-maker-storyteller.css?v=0.9.9">
-<link rel="stylesheet" href="worlds-original.css?v=0.9.9">
-<link rel="stylesheet" href="world-fonts.css?v=0.9.9">
-<link rel="stylesheet" href="worlds-motion.css?v=0.9.9">
-<link rel="stylesheet" href="worlds-tactile.css?v=0.9.9">
-<link rel="stylesheet" href="worlds-tactile-explorer-planner.css?v=0.9.9">
-<link rel="stylesheet" href="worlds-tactile-maker-storyteller.css?v=0.9.9">
-<link rel="stylesheet" href="worlds-tactile-original.css?v=0.9.9">
-<link rel="stylesheet" href="progress-story.css?v=0.9.9">
-<link rel="stylesheet" href="productivity-path.css?v=0.9.9">
-<link rel="stylesheet" href="profile-productivity.css?v=0.9.9">
-<link rel="stylesheet" href="library-study.css?v=0.9.9">
-<link rel="stylesheet" href="quick-find.css?v=0.9.9">
-<link rel="stylesheet" href="audio-lesson-v068.css?v=0.9.9">
-<link rel="stylesheet" href="product-polish.css?v=0.9.9">
-<link rel="stylesheet" href="tactile-foundation-v076.css?v=0.9.9">
-<link rel="stylesheet" href="tactile-profile-library-v076.css?v=0.9.9">
-<link rel="stylesheet" href="tactile-planning-v076.css?v=0.9.9">
-<link rel="stylesheet" href="tactile-practice-v076.css?v=0.9.9">
-<link rel="stylesheet" href="tactile-audio-v076.css?v=0.9.9">
-<link rel="stylesheet" href="tactile-finish-v076.css?v=0.9.9">
-<link rel="stylesheet" href="bookshelf.css?v=0.9.9">
-<link rel="stylesheet" href="reader.css?v=0.9.9">
-<link rel="stylesheet" href="book-covers.css?v=0.9.9">
-<link rel="stylesheet" href="gallery-shell.css?v=0.9.9">
-<link rel="stylesheet" href="gallery-library.css?v=0.9.9">
-<link rel="stylesheet" href="gallery-planning.css?v=0.9.9">
-<link rel="stylesheet" href="gallery-lessons.css?v=0.9.9">
-<link rel="stylesheet" href="gallery-progress-games.css?v=0.9.9">
-<link rel="stylesheet" href="gallery-settings.css?v=0.9.9">
-<link rel="stylesheet" href="gallery-contrast.css?v=0.9.9">
-<link rel="stylesheet" href="gallery-dividers.css?v=0.9.9">
-<script defer src="core.js?v=0.9.9"></script>
-<script defer src="themes.js?v=0.9.9"></script>
-<script defer src="profile-guides.js?v=0.9.9"></script>
-<script defer src="studio-videos.js?v=0.9.9"></script>
-<script defer src="calendar.js?v=0.9.9"></script>
-<script defer src="planning.js?v=0.9.9"></script>
-<script defer src="learner.js?v=0.9.9"></script>
-<script defer src="extractors.js?v=0.9.9"></script>
-<script defer src="materials.js?v=0.9.9"></script>
-<script defer src="lesson-focus.js?v=0.9.9"></script>
-<script defer src="lessons.js?v=0.9.9"></script>
-<script defer src="notebook-jobs.js?v=0.9.9"></script>
-<script defer src="storage.js?v=0.9.9"></script>
-<script defer src="art.js?v=0.9.9"></script>
-<script defer src="app.js?v=0.9.9"></script>
-<script defer src="profile.js?v=0.9.9"></script>
-<script defer src="profile-guide-ui.js?v=0.9.9"></script>
-<script defer src="library.js?v=0.9.9"></script>
-<script defer src="reader.js?v=0.9.9"></script>
-<script defer src="reader-experience.js?v=0.9.9"></script>
-<script defer src="book-covers.js?v=0.9.9"></script>
-<script defer src="book-metadata.js?v=0.9.9"></script>
-<script defer src="editor.js?v=0.9.9"></script>
-<script defer src="review.js?v=0.9.9"></script>
-<script defer src="practice-studio.js?v=0.9.9"></script>
-<script defer src="games.js?v=0.9.9"></script>
-<script defer src="device-sync.js?v=0.9.9"></script>
-<script defer src="offline.js?v=0.9.9"></script>
-<script defer src="calendar-live.js?v=0.9.9"></script>
-<script defer src="reminders.js?v=0.9.9"></script>
-<script defer src="teaching.js?v=0.9.9"></script>
-<script defer src="ambience.js?v=0.9.9"></script>
-<script defer src="ambience-studio.js?v=0.9.9"></script>
-<script defer src="audio-workshop.js?v=0.9.9"></script>
-<script defer src="voice-model.js?v=0.9.9"></script>
-<script defer src="audio-studio.js?v=0.9.9"></script>
-<script defer src="studio.js?v=0.9.9"></script>
-<script defer src="tactile-buttons.js?v=0.9.9"></script>
-<script defer src="quick-find.js?v=0.9.9"></script>
+<link rel="icon" type="image/webp" href="day-leaf-wordmark.webp">
+<link rel="icon" type="image/svg+xml" sizes="any" href="dayleaf-tab.svg">
+<script src="entry.js?v=0.11.23"></script>
+<link rel="stylesheet" href="style.css?v=0.11.23">
+<link rel="stylesheet" href="review.css?v=0.11.23">
+<link rel="stylesheet" href="games.css?v=0.11.23">
+<link rel="stylesheet" href="worlds-layout.css?v=0.11.23">
+<link rel="stylesheet" href="worlds-explorer-planner.css?v=0.11.23">
+<link rel="stylesheet" href="worlds-maker-storyteller.css?v=0.11.23">
+<link rel="stylesheet" href="worlds-original.css?v=0.11.23">
+<link rel="stylesheet" href="world-fonts.css?v=0.11.23">
+<link rel="stylesheet" href="worlds-motion.css?v=0.11.23">
+<link rel="stylesheet" href="worlds-tactile.css?v=0.11.23">
+<link rel="stylesheet" href="worlds-tactile-explorer-planner.css?v=0.11.23">
+<link rel="stylesheet" href="worlds-tactile-maker-storyteller.css?v=0.11.23">
+<link rel="stylesheet" href="worlds-tactile-original.css?v=0.11.23">
+<link rel="stylesheet" href="progress-story.css?v=0.11.23">
+<link rel="stylesheet" href="productivity-path.css?v=0.11.23">
+<link rel="stylesheet" href="profile-productivity.css?v=0.11.23">
+<link rel="stylesheet" href="library-study.css?v=0.11.23">
+<link rel="stylesheet" href="quick-find.css?v=0.11.23">
+<link rel="stylesheet" href="audio-lesson-v068.css?v=0.11.23">
+<link rel="stylesheet" href="product-polish.css?v=0.11.23">
+<link rel="stylesheet" href="tactile-foundation-v076.css?v=0.11.23">
+<link rel="stylesheet" href="tactile-profile-library-v076.css?v=0.11.23">
+<link rel="stylesheet" href="tactile-planning-v076.css?v=0.11.23">
+<link rel="stylesheet" href="tactile-practice-v076.css?v=0.11.23">
+<link rel="stylesheet" href="tactile-audio-v076.css?v=0.11.23">
+<link rel="stylesheet" href="tactile-finish-v076.css?v=0.11.23">
+<link rel="stylesheet" href="bookshelf.css?v=0.11.23">
+<link rel="stylesheet" href="reader.css?v=0.11.23">
+<link rel="stylesheet" href="book-covers.css?v=0.11.23">
+<link rel="stylesheet" href="gallery-shell.css?v=0.11.23">
+<link rel="stylesheet" href="gallery-library.css?v=0.11.23">
+<link rel="stylesheet" href="gallery-planning.css?v=0.11.23">
+<link rel="stylesheet" href="gallery-lessons.css?v=0.11.23">
+<link rel="stylesheet" href="gallery-progress-games.css?v=0.11.23">
+<link rel="stylesheet" href="gallery-settings.css?v=0.11.23">
+<link rel="stylesheet" href="gallery-contrast.css?v=0.11.23">
+<link rel="stylesheet" href="gallery-game-art.css?v=0.11.23">
+<link rel="stylesheet" href="january-reference-fonts.css?v=0.11.23">
+<link rel="stylesheet" href="january-quiz-shell.css?v=0.11.23">
+<link rel="stylesheet" href="january-audio-library-reader.css?v=0.11.23">
+<link rel="stylesheet" href="january-schedule-progress.css?v=0.11.23">
+<link rel="stylesheet" href="january-games.css?v=0.11.23">
+<link rel="stylesheet" href="january-today-player.css?v=0.11.23">
+<script defer src="core.js?v=0.11.23"></script>
+<script defer src="themes.js?v=0.11.23"></script>
+<script defer src="profile-guides.js?v=0.11.23"></script>
+<script defer src="studio-videos.js?v=0.11.23"></script>
+<script defer src="calendar.js?v=0.11.23"></script>
+<script defer src="planning.js?v=0.11.23"></script>
+<script defer src="learner.js?v=0.11.23"></script>
+<script defer src="extractors.js?v=0.11.23"></script>
+<script defer src="materials.js?v=0.11.23"></script>
+<script defer src="lesson-focus.js?v=0.11.23"></script>
+<script defer src="lessons.js?v=0.11.23"></script>
+<script defer src="notebook-jobs.js?v=0.11.23"></script>
+<script defer src="storage.js?v=0.11.23"></script>
+<script defer src="art.js?v=0.11.23"></script>
+<script defer src="glossy-study-profile.js?v=0.11.23"></script>
+<script defer src="app.js?v=0.11.23"></script>
+<script defer src="profile.js?v=0.11.23"></script>
+<script defer src="profile-guide-ui.js?v=0.11.23"></script>
+<script defer src="library.js?v=0.11.23"></script>
+<script defer src="reader.js?v=0.11.23"></script>
+<script defer src="reader-experience.js?v=0.11.23"></script>
+<script defer src="book-covers.js?v=0.11.23"></script>
+<script defer src="book-metadata.js?v=0.11.23"></script>
+<script defer src="editor.js?v=0.11.23"></script>
+<script defer src="review.js?v=0.11.23"></script>
+<script defer src="practice-studio.js?v=0.11.23"></script>
+<script defer src="games.js?v=0.11.23"></script>
+<script defer src="device-sync.js?v=0.11.23"></script>
+<script defer src="offline.js?v=0.11.23"></script>
+<script defer src="calendar-live.js?v=0.11.23"></script>
+<script defer src="reminders.js?v=0.11.23"></script>
+<script defer src="teaching.js?v=0.11.23"></script>
+<script defer src="ambience.js?v=0.11.23"></script>
+<script defer src="ambience-studio.js?v=0.11.23"></script>
+<script defer src="audio-workshop.js?v=0.11.23"></script>
+<script defer src="voice-model.js?v=0.11.23"></script>
+<script defer src="audio-stream-playback.js?v=0.11.23"></script>
+<script defer src="audio-studio.js?v=0.11.23"></script>
+<script defer src="studio.js?v=0.11.23"></script>
+<script defer src="tactile-buttons.js?v=0.11.23"></script>
+<script defer src="quick-find.js?v=0.11.23"></script>
+<link rel="stylesheet" href="ask.css?v=0.11.23">
+<script defer src="ask-core.js?v=0.11.23"></script>
+<script defer src="ask.js?v=0.11.23"></script>
+<link rel="stylesheet" href="glossy-fonts.css?v=0.11.23">
+<link rel="stylesheet" href="glossy-shell.css?v=0.11.23">
+<link rel="stylesheet" href="glossy-profile.css?v=0.11.23">
+<link rel="stylesheet" href="glossy-device.css?v=0.11.23">
+<link rel="stylesheet" href="glossy-library.css?v=0.11.23">
+<link rel="stylesheet" href="glossy-ask.css?v=0.11.23">
+<link rel="stylesheet" href="glossy-learning.css?v=0.11.23">
+<link rel="stylesheet" href="glossy-study-profile.css?v=0.11.23">
+<link rel="stylesheet" href="dayleaf-refinement.css?v=0.11.23">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" class="glossy-lighting" aria-hidden="true" focusable="false"><defs><filter id="emerald" color-interpolation-filters="sRGB" x="-15%" y="-20%" width="130%" height="145%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="soft"/><feSpecularLighting in="soft" surfaceScale="4.2" specularConstant=".95" specularExponent="16" lighting-color="#edfff8" result="reflect"><feDistantLight azimuth="228" elevation="51"/></feSpecularLighting><feComposite in="reflect" in2="SourceAlpha" operator="in" result="spec"/><feComposite in="SourceGraphic" in2="spec" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/></filter></defs></svg>
 <a href="#main" class="skip">Skip to content</a>
 <header id="bar"><div class="wrap top startup-top"><span class="logo"><img src="day-leaf-wordmark.webp" width="1086" height="362" alt="Day Leaf" fetchpriority="high"></span></div></header>
 <main id="main" tabindex="-1" aria-busy="true">

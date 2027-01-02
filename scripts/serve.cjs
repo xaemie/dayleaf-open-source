@@ -16,7 +16,7 @@ http.createServer(async (req,res)=>{
   try{if(await writerRoute(req,res)||await notebookRoute(req,res)||await syncRoute(req,res))return}catch{if(!res.headersSent)res.writeHead(500,{'Cache-Control':'no-store'});res.end();return}
   const pathname = req.url.split('?')[0]
   const name = pathname === '/' ? 'index.html' : pathname.slice(1)
-  if(!/^(?:artwork\/(?:nav\/)?[a-zA-Z0-9_-]+\.webp|voice-engine\/(?:manifest\.json|part-(?:0[0-9]|1[01])\.bin)|vendor\/(?:pdf|ocr|vosk|kokoro|fonts)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+|[a-zA-Z0-9_-]+\.(?:html|css|js|svg|png|webp|jpg|mp4|vtt|webmanifest))$/.test(name) || name.includes('..') || !['HEAD','GET'].includes(req.method)){
+  if(!/^(?:artwork\/(?:nav\/)?[a-zA-Z0-9_-]+\.(?:webp|png|svg)|green\/[a-zA-Z0-9_-]+\.(?:webp|png)|release\.json|voice-engine\/(?:manifest\.json|part-(?:0[0-9]|1[01])\.bin)|vendor\/(?:pdf|ocr|vosk|kokoro|fonts)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+|[a-zA-Z0-9_-]+\.(?:html|css|js|svg|png|webp|jpg|mp4|vtt|webmanifest))$/.test(name) || name.includes('..') || !['HEAD','GET'].includes(req.method)){
     res.writeHead(404).end()
     return
   }

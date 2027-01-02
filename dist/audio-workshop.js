@@ -20,7 +20,7 @@ const DayleafAudio=(()=>{
     return normalized.match(/[^.!?]+(?:[.!?]+|$)/g)?.map(clean).filter(Boolean)||[]
   }
   const focusSelector=()=>typeof LessonFocus!=='undefined'?LessonFocus:require('./lesson-focus.js')
-  function extractEvidence(materials,query,limit=10){return focusSelector().select(materials,query,limit).evidence}
+  function extractEvidence(materials,query,limit=10){return focusSelector().select(materials,query,limit,{context:true}).evidence}
   // Original, practical counterarguments. The hypothetical situations are not claims about uploaded books.
   const counterpoints={
     capacity:{challenge:'I see the appeal of saying yes to the extra order. Turning away a buyer might mean losing money. Could the bakery promise the cake and simply work faster?',response:'A faster pace is not a plan unless the bakery knows it is possible. There is a difference between having a new order and having enough time to finish it. Rushing the first six cakes could put six existing promises at risk.',decision:'Offer the buyer a realistic choice before taking payment: a later date, or the same day only after checking that the extra time, ingredients and equipment really exist.'},
@@ -106,7 +106,7 @@ const DayleafAudio=(()=>{
   function expandLesson(turns,say,examples,mode,n){
     if(n<8||!examples.length)return
     const budget=n*140-110
-    const transitions={solo:['Let’s test the idea in a different imagined situation. ','Try applying it to another example. ','Now change the setting. ','Consider a new situation. ','Here is one last worked example. '],podcast:['Here’s another everyday example. ','Let’s picture a different situation. ','This reminds me of an imagined case. ','We can try a new example together. ','Before we finish, picture this. '],debate:['Let’s examine a different imaginary case. ','Here is another choice to test. ','Consider this more difficult decision. ','Let’s put those approaches side by side again. ','One final decision is worth examining. ']}
+    const transitions={solo:['Let’s test the idea in a different imagined situation. ','Try applying it to another imagined example. ','Imagine the idea in a different setting. ','Consider a new imagined situation. ','Here is one last imagined worked example. '],podcast:['Here’s another imagined everyday example. ','Let’s picture a different imagined situation. ','This reminds me of an imagined case. ','We can try a new imagined example together. ','Before we finish, picture this. '],debate:['Let’s examine a different imaginary case. ','Here is another imagined choice to test. ','Consider this imagined, more difficult decision. ','Imagine putting these approaches side by side again. ','One final imagined decision is worth examining. ']}
     let applied=0
     const total=()=>turns.reduce((sum,t)=>sum+wordCount(t.text),0)
     // A source-heavy lesson already approaching its target doesn't need extra cases.
@@ -152,13 +152,14 @@ const DayleafAudio=(()=>{
     const L=typeof Learner!=='undefined'?Learner:typeof module!=='undefined'?require('./learner.js'):null
     return goalTeachingAction(profile)?L?.goalDirection?.(profile)||'':''
   }
-  function podcastDraft({title,style,profile,evidence,examples,links,n}){
+  function podcastDraft({title,style,profile,evidence,examples,links,n,overview}){
     const turns=[],used=new Set(),shown=new Set(),explained=new Set()
     const say=(speaker,text)=>{const value=clean(text);if(value)turns.push({speaker,text:value})}
     const first=examples[0]
     say('A','Welcome to the Day Leaf podcast. Today we’re talking about '+title+'. Let’s take the idea out of the notes and see where it shows up in everyday life.')
     const open=['Let’s follow a question together and see where it leads.','Let’s put the idea into a few clear steps we can remember.','Let’s make this practical with a small example we can try.','Let’s picture someone meeting this idea in an ordinary part of their day.']
-    say('B',(open[profile.type]||'I’m curious about how this idea works outside the page.')+(style==='foundation'?' We can take it one step at a time.':'')+(first?' '+first.situation+' '+first.question:' What does the source actually say?'))
+    say('B',(open[profile.type]||'I’m curious about how this idea works outside the page.')+(style==='foundation'?' We can take it one step at a time.':'')+' What does the source actually say?')
+    beginDecision(say,overview?null:deadlineDecision(evidence),shown)
     let lastSource=''
     const quote=e=>{const lead=e.sourceId===lastSource?'': 'Here’s a line from '+e.title+(e.location?', '+e.location:'')+': ';lastSource=e.sourceId;return lead+e.text}
     for(let i=0;i<evidence.length;i++){
@@ -180,7 +181,7 @@ const DayleafAudio=(()=>{
     }
     if(evidence.some(e=>e.sourceId!==evidence[0].sourceId)&&!links.length)say('B','There are several different materials here. We have not found a reliable shared claim. It’s fine to keep the useful points separate.')
     for(const [i,x] of examples.entries()){
-      say(i%2?'B':'A',i?'Another imagined example makes this easier to remember. '+x.situation:'Now we can bring that first imagined example back to what we learned.')
+      say(i%2?'B':'A',i?'Another imagined example makes this easier to remember. '+x.situation:'Now let’s try an imagined example, separate from the source. '+x.situation+' '+x.question)
       say(i%2?'A':'B',i?x.question+' '+x.term:'So how would we handle it in practice?')
       say(i%2?'B':'A',x.answer)
       say(i%2?'A':'B',podcastReflections[x.id]||'That example turns the idea into something we can notice and try in an ordinary day.')
@@ -196,7 +197,7 @@ const DayleafAudio=(()=>{
     }
     if(first){
       say('B','Before we go, here is something you can try today. '+first.action)
-      say('A','Pause and try answering our opening question without your notes. '+first.question)
+      say('A','Pause and try answering the imagined example without your notes. '+first.question)
       say('B','Then check the words of the source and see whether your answer still fits. It is okay if you need a second look.')
     }else{
       say('A','Pause and explain today’s idea in your own words.')
@@ -260,6 +261,37 @@ const DayleafAudio=(()=>{
     say('A','Your next step: write one action that brings you closer to your goal and that you can test this week. Keep the source idea separate from any new facts you still need to verify.')
     return out
   }
+  // A bounded worked decision from the actual notes. Extract quantities only
+  // from a single scheduling passage; never combine measurements across sources.
+  function deadlineDecision(evidence){
+    const words={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12}
+    const quantity=t=>{const m=t.match(/\b(\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) (?:available |remaining |more )?(hours?|minutes?|days?)\b/i);return m?{value:words[m[1].toLowerCase()]??Number(m[1]),unit:m[2].toLowerCase().replace(/s$/,'')}:null}
+    for(const anchor of evidence){
+      const budget=quantity(anchor.text)
+      if(!budget||!/\b(?:available|remaining|left)\b/i.test(anchor.text))continue
+      const context=evidence.filter(e=>e.sourceId===anchor.sourceId&&e.location===anchor.location&&e!==anchor)
+      const items=context.map(e=>({e,q:quantity(e.text),name:e.text.match(/^(.+?)\s+(?:takes?|requires?|needs?)\s+/i)?.[1]})).filter(x=>x.q&&x.q.unit===budget.unit&&x.name)
+      if(items.length<2)continue
+      const permission=context.find(e=>/\b(?:accept|approve|allow|agree)\w*\b/i.test(e.text)&&/\bwithout\b/i.test(e.text))
+      const excluded=permission&&items.find(x=>permission.text.toLowerCase().includes(x.name.toLowerCase().replace(/^the /,'')))
+      const total=items.reduce((a,x)=>a+x.q.value,0)
+      if(!excluded||total<=budget.value)continue
+      const needed=total-excluded.q.value
+      if(needed>budget.value)continue
+      const measure=n=>n+' '+budget.unit+(n===1?'':'s')
+      return {anchor,items,permission,question:'Given the time available, which work can be finished before the deadline?',answer:'The source’s estimates add up to '+measure(total)+', which is '+measure(total-budget.value)+' beyond the available time if the tasks are done one after another. Leaving '+excluded.name.toLowerCase()+' out for now gives '+measure(needed)+' of work and '+measure(budget.value-needed)+' left. That is a possible plan based on the supplied estimates, not a promise that the work will finish on time.'}
+    }
+    return null
+  }
+  function beginDecision(say,decision,shown){
+    if(!decision)return
+    const {anchor,items,permission,answer,question}=decision
+    say('A',question+' In '+anchor.title+', '+anchor.location+', the notes say: '+anchor.text)
+    say('B',items.map(x=>x.e.text).join(' ')+' '+permission.text)
+    say('A',answer)
+    say('B','What if one task takes longer than expected? Check how much spare time remains and confirm the postponed work with the client.')
+    for(const item of [anchor,...items.map(x=>x.e),permission])shown.add(item.text)
+  }
   function lessonResult({turns,evidence,examples,links,style,mode,n,overview=false,title,requested='',related=[]}){
     if(overview&&requested)turns.splice(1,0,...transferTurns(evidence,requested,mode))
     if(related.length&&requested)turns.splice(Math.max(1,turns.length-1),0,...transferTurns(related,requested,mode,true))
@@ -274,7 +306,7 @@ const DayleafAudio=(()=>{
     const n=Math.max(1,Math.min(30,Number(minutes)||5)),style=T.level(profile,adaptation)
     const limit=Math.min(85,Math.max(3,Math.ceil(n*2.7)))
     const chosen=sourceOnly?materials.slice(0,1):materials
-    let selected=focusSelector().select(chosen,sourceOnly?'':session,limit),overview=false
+    let selected=focusSelector().select(chosen,sourceOnly?'':session,limit,{context:true}),overview=false
     if(!selected.evidence.length){
       selected=focusSelector().select(chosen,'',limit)
       // A short label or long unpunctuated passage may not qualify as a full
@@ -297,7 +329,7 @@ const DayleafAudio=(()=>{
     }
     if(!evidence.length)return {script:'',evidence:[],examples:[],links:[],style,mode,warning:'Let’s get some words from your material. Add notes, a transcript or your own script to start.',targetMinutes:n,estimatedMinutes:0}
     // Hypothetical examples are chosen from the selected topic and selected passages only.
-    const topic=sourceOnly||overview?'':selected.scope.basis||title,examples=T.select([topic,...evidence.map(e=>e.text)].join(' '),profile,style==='foundation'?1:Math.min(3,Math.max(1,Math.floor(n/7)+1)))
+    const topic=sourceOnly||overview?'':selected.scope.basis||title,examples=!overview&&deadlineDecision(evidence)?[]:T.select([topic,...evidence.map(e=>e.text)].join(' '),profile,style==='foundation'?1:Math.min(3,Math.max(1,Math.floor(n/7)+1)))
     const links=T.bridges(evidence,M.comparison)
     // Exact matches keep priority. Optional extra references are borrowed as
     // separate analogies, never included in direct examples or shared claims.
@@ -305,7 +337,7 @@ const DayleafAudio=(()=>{
     const related=includeRelated&&!sourceOnly&&!overview?chosen.filter(m=>m&&!usedSources.has(String(m.id||''))).map(referenceExcerpt).filter(Boolean).slice(0,Math.min(8,Math.max(0,85-evidence.length))):[]
     const requested=overview||related.length?(clean(session.focus||session.title)||title):''
     if(mode==='podcast'){
-      const draft=podcastDraft({title,style,profile,evidence,examples,links,n})
+      const draft=podcastDraft({title,style,profile,evidence,examples,links,n,overview})
       return lessonResult({turns:draft.turns,evidence,examples,links:[...draft.used],style,mode,n,overview,title,requested,related})
     }
     const bridgesUsed=new Set(),turns=[],shown=new Set(),explanations=new Set()
@@ -326,6 +358,7 @@ const DayleafAudio=(()=>{
     }
     // Explain each selected source once. When two sources connect, state the
     // actual textual relationship, not an invented disagreement.
+    beginDecision(add,overview?null:deadlineDecision(evidence),shown)
     const max=evidence.length
     for(let i=0;i<max;i++){
       const e=evidence[i];if(shown.has(e.text))continue
@@ -366,7 +399,7 @@ const DayleafAudio=(()=>{
         if(style!=='foundation'&&(style==='challenge'||n>=8))add('A','Change one detail and try again. '+x.harder)
         add('A','Try it yourself: '+x.action)
       }else{
-        add('A',(i?'Let’s test another example. ':'Here is the practical choice. ')+x.situation+' '+x.question)
+        add('A',(i?'Let’s test another imagined example. ':'Here is an imagined practical choice. ')+x.situation+' '+x.question)
         if(c){
           add('B',c.challenge)
           add('A',c.response+(x.id==='contrast'?'':' '+x.term+' '+x.answer))
@@ -414,8 +447,8 @@ const DayleafAudio=(()=>{
     }
     return result.filter(t=>t.text)
   }
-  function splitText(t){
-    const result=[],sentences=sentenceParts(t),limit=250
+  function splitText(t,maxChars=250){
+    const result=[],sentences=sentenceParts(t),limit=Math.max(100,Math.min(250,Number(maxChars)||250))
     let current=''
     const flush=()=>{if(current){result.push(current);current=''}}
     for(const sentence of sentences){
@@ -428,23 +461,24 @@ const DayleafAudio=(()=>{
       // Prefer a natural clause boundary. If a sentence is very long, use a whole-word break.
       const words=sentence.split(/\s+/)
       for(const word of words){
-        if(word.length>limit)throw Error('A word or link in the lesson is too long to speak naturally. Shorten it.')
+        if(word.length>250)throw Error('A word or link in the lesson is too long to speak naturally. Shorten it.')
+        if(word.length>limit){flush();result.push(word);continue}
         if(current&&current.length+word.length+1>limit)flush()
         current+=(current?' ':'')+word
-        if(current.length>=155&&/[,;:—–]$/.test(word))flush()
+        if(current.length>=Math.min(155,Math.round(limit*.6))&&/[,;:—–]$/.test(word))flush()
       }
       flush()
     }
     flush();return result
   }
-  function segments(script,voiceA='af_heart',voiceB='af_bella',speed=1,mode='debate'){
+  function segments(script,voiceA='af_heart',voiceB='af_bella',speed=1,mode='debate',maxChars=250){
     if(!Object.hasOwn(voices,voiceA)||!Object.hasOwn(voices,voiceB))throw Error('Select available voices.')
     speed=Number(speed)
     if(!Number.isFinite(speed)||speed<.8||speed>1.2)throw Error('Choose a speaking speed between 0.8 and 1.2.')
     const raw=parseScript(script),turns=[],out=[]
     for(const t of raw){const speaker=mode==='solo'?'A':t.speaker;const previous=turns.at(-1);if(previous?.speaker===speaker&&!/\b(?:pause and|take a moment|try answering)\b/i.test(previous.text))previous.text+=' '+t.text;else turns.push({speaker,text:t.text})}
     for(let k=0;k<turns.length;k++){
-      const t=turns[k],parts=splitText(t.text)
+      const t=turns[k],parts=splitText(t.text,maxChars)
       for(let i=0;i<parts.length;i++){
         const text=parts[i],last=i===parts.length-1,next=turns[k+1],switchSpeaker=last&&next&&next.speaker!==t.speaker
         const recall=/\b(?:pause and|take a moment|try answering)\b/i.test(t.text)&&last
@@ -526,7 +560,7 @@ const DayleafAudio=(()=>{
   }
   function writingBrief({session={},profile={},materials=[],minutes=10,adaptation,sourceOnly=false,includeRelated=false,mode='debate'}){
     const generated=build({session,profile,materials,minutes,adaptation,sourceOnly,includeRelated,mode}),evidence=generated.evidence,solo=mode==='solo',podcast=mode==='podcast'
-    return [solo?'Write a flowing teaching explanation in one presenter’s voice using only the evidence below and clearly marked hypothetical examples.':podcast?'Write a warm, relaxed two-host learning podcast. Let Host A and Host B build on one another’s points, ask curious questions, explain useful examples together and end with a memorable practical takeaway. Use only the selected evidence below and clearly marked hypothetical examples.':'Write an engaging two-host debate using only the evidence below and clearly marked hypothetical examples. Give Host A and Host B genuinely different practical choices, with a thoughtful response and a fair test; invite the listener to choose.', generated.overview?'Goal: '+generated.requested+'. Explain what the source actually says, then offer explicitly imagined transferable principles and concrete applications. Show limits; do not claim source contains direct facts about the unrelated goal. Never infer health or professional qualification claims from analogies.':'Goal: '+clean(session.title)+' · '+clean(session.focus||session.goal),'Target: '+minutes+' minutes only if the evidence supports enough useful explanation. A shorter lesson is welcome when the material is short. Use the most useful details and a concrete worked example, ask a recall question and give an achievable action.','Teaching level: '+clean(profile.level||'New to this')+'; tone: '+clean(profile.tone||'Warm and conversational'),adaptation?.direction?'Adapt the teaching: '+clean(adaptation.direction):'',goalDirection(profile)?'Learning aim: '+goalDirection(profile):'',profile.shareBackground&&profile.interests?'Use relatable examples from: '+clean(profile.interests):'',solo?'Write connected paragraphs for one presenter, including the demonstration and a recall pause.':'Write each spoken turn on its own line: Host A: ... or Host B: ... . Keep the exchange natural and the hypothetical examples clear.',generated.related?.length?'Separate direct topic evidence from additional application-only references. Never present an application-only reference as support for the topic.':'','Evidence:',...evidence.map(e=>(e.applicationOnly?'Application only: ':'')+e.title+' · '+e.location+': '+e.text)].filter(Boolean).join('\n')
+    return [solo?'Write a flowing teaching explanation in one presenter’s voice using only the evidence below and clearly marked hypothetical examples.':podcast?'Write a warm, relaxed two-host learning podcast. Let Host A and Host B build on one another’s points, ask curious questions, explain useful examples together and end with a memorable practical takeaway. Use only the selected evidence below and clearly marked hypothetical examples.':'Write an engaging two-host debate using only the evidence below and clearly marked hypothetical examples. Give Host A and Host B genuinely different practical choices, with a thoughtful response and a fair test; invite the listener to choose.', generated.overview?'Goal: '+generated.requested+'. Explain what the source actually says, then offer explicitly imagined transferable principles and concrete applications. Show limits; do not claim source contains direct facts about the unrelated goal. Never infer health or professional qualification claims from analogies.':'Goal: '+clean(session.title)+' · '+clean(session.focus||session.goal),'Target: '+minutes+' minutes only if the evidence supports enough useful explanation. A shorter lesson is welcome when the material is short. Use the most useful details and a concrete worked example, ask a recall question and give an achievable action.','Start with the actual question and supporting passage. Work through the source’s quantities and agreed conditions before introducing a clearly imagined example.','Teaching level: '+clean(profile.level||'New to this')+'; tone: '+clean(profile.tone||'Warm and conversational'),adaptation?.direction?'Adapt the teaching: '+clean(adaptation.direction):'',goalDirection(profile)?'Learning aim: '+goalDirection(profile):'',profile.shareBackground&&profile.interests?'Use relatable examples from: '+clean(profile.interests):'',solo?'Write connected paragraphs for one presenter, including the demonstration and a recall pause.':'Write each spoken turn on its own line: Host A: ... or Host B: ... . Keep the exchange natural and the hypothetical examples clear.',generated.related?.length?'Separate direct topic evidence from additional application-only references. Never present an application-only reference as support for the topic.':'','Evidence:',...evidence.map(e=>(e.applicationOnly?'Application only: ':'')+e.title+' · '+e.location+': '+e.text)].filter(Boolean).join('\n')
   }
   return {voices,modes,validMode,modeLabel,MODEL_URL,extractEvidence,build,wordCount,estimate,parseScript,segments,splitText,wavHeader,writingBrief,explainSentence,audioCue,validCues,chapters,estimatedWavBytes,studyGuide,studyGuideText,goalTeachingAction}
 })()

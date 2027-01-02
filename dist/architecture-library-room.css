@@ -1,0 +1,413 @@
+/* Full Library room — a responsive, functional built-in oak reading wall.
+   Scope the shell to the Library so other Day Leaf screens keep their theme.
+   Native shapes and the existing wood photograph — not a flattened mockup. */
+html[data-design-world].known-learner:root:has(#main[data-view="library"]){
+ --alc-oak:#ceb28e;
+ --alc-oak-light:#ead6ba;
+ --alc-oak-edge:#94734e;
+ --alc-oak-shadow:#7e5f3d;
+ --alc-plaster:#f2e7d6;
+ --alc-plaster-light:#faf1e1;
+ --alc-plaster-shade:#deccb4;
+ --alc-ink:#152d1d;
+ --alc-muted:#574c3e;
+ --alc-accent:#344e1c;
+ --alc-accent-light:#526d30;
+ --alc-header:#f4eadd;
+ --alc-line:#b7a486;
+ --alc-side:clamp(52px,7.1vw,114px);
+ --alc-room-rim:clamp(9px,1.2vw,19px);
+ --alc-room-pad:clamp(24px,4.8vw,75px);
+ --alc-grain:url('artwork/library-oak-grain.webp');
+ --alc-plaster-grain:url('artwork/library-plaster.svg');
+ scrollbar-color:#a98b65 #f1e6d5;
+ background:var(--alc-plaster)!important;
+}
+html[data-learning-theme="planner"].known-learner:root:has(#main[data-view="library"]){
+ --alc-plaster:#eeebdb;--alc-plaster-light:#f9f7e8;--alc-plaster-shade:#d4d7be;
+ --alc-oak:#c4b08a;--alc-oak-light:#e1d5b4;--alc-accent:#305032;--alc-accent-light:#587744;
+}
+html[data-learning-theme="maker"].known-learner:root:has(#main[data-view="library"]){
+ --alc-plaster:#f1e3cc;--alc-plaster-light:#fbefde;--alc-plaster-shade:#d7bf9f;
+ --alc-oak:#c7a479;--alc-oak-light:#ead1ae;--alc-accent:#414a22;--alc-accent-light:#68713b;
+}
+html[data-learning-theme="storyteller"].known-learner:root:has(#main[data-view="library"]){
+ --alc-plaster:#f1e6dd;--alc-plaster-light:#fbefe7;--alc-plaster-shade:#ddc5bc;
+ --alc-oak:#c5a88e;--alc-oak-light:#e8cdbc;--alc-accent:#354929;--alc-accent-light:#66784b;
+}
+html[data-learning-theme="original"].known-learner:root:has(#main[data-view="library"]){
+ --alc-plaster:#f0e9d8;--alc-plaster-light:#faf0de;--alc-plaster-shade:#dacdb0;
+ --alc-oak:#ccb18a;--alc-oak-light:#e9d5b8;--alc-accent:#324d22;--alc-accent-light:#597336;
+}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) body{
+ position:relative;isolation:isolate;
+ background:linear-gradient(90deg,#fff2,transparent 12% 90%,#64471f20),var(--alc-grain) left top/440px 750px repeat,var(--alc-oak)!important;
+ background-blend-mode:normal,luminosity,normal!important;
+ background-attachment:scroll!important;
+}
+/* Slatted oak left and an understated narrow shelf wall at right.
+   Purely architectural decoration, with no fake books or controls. */
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) body::before,
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) body::after{
+ content:"";position:absolute;pointer-events:none;top:0;bottom:0;
+ width:var(--alc-side);z-index:-1;
+}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) body::before{
+ left:0;
+ background:
+  repeating-linear-gradient(90deg,#51351f70 0 2px,#94734e26 2px 8px,#fff5 8px 10px,#fff0 10px 23px,#66431e64 23px 25px,#fff0 25px 31px),
+  linear-gradient(90deg,#fff3,#fff0 50%,#5e412924),
+  var(--alc-grain) center top/80px 640px repeat,var(--alc-oak);
+ background-blend-mode:normal,normal,luminosity,normal;
+ border-right:1px solid var(--alc-oak-shadow);
+ box-shadow:inset -5px 0 10px #6f492b27;
+}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) body::after{
+ right:0;top:84px;
+ background:
+  repeating-linear-gradient(180deg,transparent 0 208px,#fff1d8 209px 211px,#d1b58f 212px 224px,#a1835d 225px 228px,#3e2d183a 229px 234px,transparent 239px 246px),
+  linear-gradient(90deg,#4b331d43,transparent 30% 82%,#7052352c),
+  repeating-linear-gradient(90deg,#18382639 0 2px,#d9dcad21 3px 6px,transparent 7px 13px),
+  var(--alc-grain) center/150px 640px repeat,var(--alc-oak);
+ background-blend-mode:normal,normal,normal,luminosity,normal;
+ border-left:2px solid var(--alc-oak-edge);
+ box-shadow:inset 7px 0 12px #56371c22;
+}
+/* Warm near-ivory header, including the current nav and actual logo. */
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar{
+ --ink:var(--alc-ink);--muted:var(--alc-muted);--green:var(--alc-accent);
+ --theme-a:var(--alc-accent);--theme-panel:var(--alc-header);
+ --line:#a58e6b60;--dl-studio-matte:var(--alc-header);
+ position:relative;z-index:4;color:var(--alc-ink);
+ width:calc(100% - var(--alc-side));margin-left:var(--alc-side);
+ background:var(--alc-plaster-grain),linear-gradient(115deg,var(--alc-plaster-light),var(--alc-header))!important;
+ box-shadow:0 2px 9px #72522c28!important;
+ border-bottom:1px solid #b4a284!important;
+ color-scheme:light;
+}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar::after{display:none!important}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar>.wrap{
+ width:calc(100% - 2 * clamp(16px,2.5vw,40px))!important;
+ max-width:1550px;
+}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar .top{min-height:76px}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar .top .logo img{
+ width:clamp(116px,12vw,178px);filter:brightness(.74) saturate(.82) drop-shadow(1px 3px 2px #62492d47)!important;
+}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar#bar .top nav[aria-label="Main"]>.btn.navlink[data-act]{
+ color:var(--alc-muted)!important;background:none!important;box-shadow:none!important;
+ border:0!important;text-shadow:none!important;
+}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar#bar .top nav[aria-label="Main"]>.btn.navlink[data-act]>.nav-letter{
+ color:var(--alc-muted)!important;font-weight:650;text-shadow:none!important;
+}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar#bar .top nav[aria-label="Main"]>.btn.navlink[data-act][aria-current]>.nav-letter{
+ color:var(--alc-accent)!important;font-weight:800;
+}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar#bar .top nav[aria-label="Main"]>.btn.navlink[data-act][aria-current]::before{
+ background:var(--alc-accent)!important;width:25px;height:3px;
+}
+html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar .top .tools>.gallery-account{
+ background:linear-gradient(130deg,#e2ccac,#c4a479),var(--alc-grain)!important;
+ border:1px solid #ad906a!important;box-shadow:inset 1px 1px 1px #fff8,0 3px 5px #694d2d28!important;
+ color:var(--alc-ink)!important;
+}
+/* The plaster wall is inside the sweeping frame, not floating on another page. */
+html[data-design-world].known-learner:root #main#main[data-view="library"]{
+ color-scheme:light;
+ --ink:var(--alc-ink);--muted:var(--alc-muted);--green:var(--alc-accent);
+ --line:#ac987b6e;--surface:#f4ebdc;--theme-paper:var(--alc-plaster);
+ --theme-panel:#f1e8d9;--theme-field:#f9f3e8;--theme-secondary:#eee0ce;
+ --theme-a:var(--alc-accent);--theme-b:var(--alc-accent-light);--theme-d:var(--alc-accent);--theme-ink:#fff9ed;
+ --dl-profile-focus:var(--alc-accent);--dl-profile-muted:var(--alc-muted);--dl-profile-secondary:#f3e8d9;
+ --gallery-primary:linear-gradient(180deg,var(--alc-accent-light),var(--alc-accent) 75%);
+ --gallery-primary-ink:#fff9eb;--gallery-accent:var(--alc-accent);
+ --arch-wood:var(--alc-oak);--arch-light:var(--alc-oak-light);--arch-dark:var(--alc-oak-edge);
+ --arch-wall:var(--alc-plaster);--arch-wall-deep:var(--alc-plaster-shade);--arch-ink:var(--alc-ink);
+ --arch-muted:var(--alc-muted);--arch-case:#f3e6d0;--arch-case-edge:#ac9678;--arch-spine:#947b58;
+ --arch-focus:var(--alc-accent);--arch-led:#fff3ce;
+ --arch-rim:clamp(11px,1.3vw,20px);--arch-case-height:clamp(180px,15.5vw,244px);
+ --arch-case-width:calc(var(--arch-case-height)*.73);--arch-ledge-height:16px;--arch-cap-gap:calc(var(--arch-ledge-height) + 12px);
+ display:block;position:relative;isolation:isolate;z-index:1;
+ width:calc(100% - 2 * var(--alc-side))!important;max-width:1530px;
+ margin:0 auto 35px!important;min-height:calc(100vh - 110px);
+ padding:clamp(36px,4vw,62px) var(--alc-room-pad) 26px!important;
+ border:var(--alc-room-rim) solid transparent!important;border-top:0!important;
+ border-radius:0 0 48px 48px!important;
+ background:
+  var(--alc-plaster-grain) padding-box,
+  linear-gradient(125deg,#fff7 0 7%,#ddc9ae42 8% 12%,#fff7 13% 18%,#d9be9a27 20% 24%,transparent 32%),
+  linear-gradient(160deg,var(--alc-plaster-shade),var(--alc-plaster-light) 34%,var(--alc-plaster)) padding-box,
+  var(--alc-grain) border-box!important;
+ background-clip:padding-box,padding-box,padding-box,border-box!important;
+ box-shadow:inset 10px 0 20px #7a57301c,inset -10px 0 24px #72502917,0 8px 24px #71512b20!important;
+ color:var(--alc-ink)!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"]::before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ box-shadow:inset 1px 0 0 #fff9,inset -1px 0 0 #fff7,inset 0 -2px 0 #b4926d8a;
+ z-index:-1;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-sweep{
+ display:block;position:absolute;z-index:-1;left:calc(-1 * var(--alc-room-rim));right:calc(-1 * var(--alc-room-rim));
+ top:0;width:calc(100% + 2 * var(--alc-room-rim));max-width:none;height:clamp(78px,10vw,154px);pointer-events:none;overflow:visible;
+ filter:drop-shadow(0 5px 5px #74532e3b);
+}
+.architecture-sweep-shadow{fill:var(--alc-oak)}
+.architecture-sweep-grain{opacity:.78}
+.architecture-sweep-edge{stroke:#8e6c4a;stroke-width:2}
+.architecture-sweep-line{stroke:#f1dcc1;stroke-width:2.4;opacity:.92}
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(h1,h2,h3){color:var(--alc-ink);text-shadow:none!important}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-top{
+ display:grid!important;grid-template-columns:minmax(0,1fr);gap:7px!important;
+ position:relative;z-index:1;margin:0 0 7px!important;padding:0!important;background:none!important;
+ border:0!important;box-shadow:none!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-title{
+ display:block!important;margin:0 0 5px!important;max-width:100%;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-title h1{
+ font:500 clamp(2.65rem,4.4vw,4.2rem)/.99 Newsreader,Georgia,serif!important;
+ margin:0!important;letter-spacing:-.035em;text-shadow:none!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-toolbar{
+ display:flex;justify-content:space-between;align-items:center;gap:14px;min-width:0;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-tabs{
+ flex:1 1 auto!important;width:auto!important;max-width:100%;gap:clamp(12px,2vw,34px)!important;min-width:0;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-tabs .btn{
+ font-family:'DM Sans','Glacial Indifference',sans-serif!important;font-size:clamp(.86rem,1.25vw,1.11rem)!important;
+ color:var(--alc-muted)!important;font-weight:650;min-width:0!important;padding:6px 9px!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-tabs .btn[aria-pressed="true"]{
+ color:var(--alc-ink)!important;border-bottom:3px solid var(--alc-accent)!important;font-weight:800;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-actions{
+ display:flex;align-items:center;gap:14px;flex:0 1 auto;min-width:0;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-actions>.btn.primary{
+ font-family:'DM Sans','Glacial Indifference',sans-serif!important;font-weight:650;
+ background:linear-gradient(180deg,#5f7537,var(--alc-accent) 46%,#263c17)!important;
+ color:#fff9ec!important;border:1px solid #2d431b!important;box-shadow:inset 0 1px 1px #bad2a077,inset 0 -2px 2px #142b2455,0 4px 7px #5d583531!important;
+ min-width:0;min-height:44px!important;border-radius:999px!important;padding:8px 19px!important;white-space:normal;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-actions>.btn.text{
+ color:var(--alc-muted)!important;min-height:44px!important;border:0!important;border-left:1px solid #b09c80!important;
+ padding:0 12px!important;background:none!important;box-shadow:none!important;border-radius:0!important;
+ font-weight:720;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-searchline{
+ display:flex!important;align-items:center;gap:10px!important;margin:5px 0 0!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-searchline>.search{
+ flex:1 1 auto!important;
+ color:var(--alc-ink)!important;border:1px solid #b7a17e!important;background:#fff8ed40!important;
+ box-shadow:inset 0 1px 4px #785d3815!important;border-radius:999px!important;min-height:44px!important;
+ padding:0 13px!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-searchline>.search input{
+ color:var(--alc-ink)!important;
+ font-family:'DM Sans','Glacial Indifference',sans-serif!important;
+ font-size:1rem;
+ padding-inline:28px 4px!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-searchline>.search input::placeholder{color:#695744;opacity:1}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-searchline>.btn{
+ color:var(--alc-muted)!important;font-weight:650;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-quicktools{margin:0!important;min-height:20px!important}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-count{font-size:.81rem;color:#5f503c!important}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-results{
+ gap:10px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-results>.architecture-books-label{
+ font:500 1.04rem/1.2 'DM Sans',sans-serif!important;
+ margin:0!important;color:var(--alc-muted)!important;padding:0 0 1px!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-results>.architecture-books-label small{
+ font-size:.83rem!important;color:var(--alc-muted)!important
+}
+/* Real oak shelf: the outer trim meets the main cabinetry, the wall continues
+   behind captions. Actual wood grain instead of a solid amber/gold slab. */
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.january-bookshelf,.reader-shelf){
+ width:calc(100% + 2 * max(0px,var(--alc-room-pad) - 10px))!important;
+ margin-inline:calc(-1 * max(0px,var(--alc-room-pad) - 10px))!important;
+ border-radius:clamp(24px,5vw,82px) clamp(24px,5vw,82px) 15px 15px!important;
+ border:1px solid #987856!important;
+ background:linear-gradient(110deg,#fff4,#fff0 46%,#60452413),var(--alc-grain) center/420px auto,var(--alc-oak)!important;
+ background-blend-mode:normal,luminosity,normal!important;
+ box-shadow:inset 0 2px 0 #fff9,inset 0 4px 3px #fff4,0 2px 6px #815a3033!important;
+ padding:calc(var(--arch-rim) + 28px) var(--arch-rim) calc(var(--arch-rim) + 6px)!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.january-bookshelf,.reader-shelf)::before{
+ border-radius:clamp(19px,4.1vw,67px) clamp(19px,4.1vw,67px) 10px 10px;
+ background:
+  radial-gradient(ellipse 110% 200px at 50% 0,#fff0c6 0%,transparent 86%),
+  var(--alc-plaster-grain),
+  linear-gradient(160deg,#dfc7a6 0,var(--alc-plaster-light) 38%,var(--alc-plaster) 100%)!important;
+ box-shadow:inset 0 14px 24px #7b532b3b,inset 5px 0 10px #7b532b1c,inset -5px 0 10px #7b532b22,0 0 0 1px #fff8,0 0 0 3px #9a775454;
+ border:1px solid #96754e99;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.january-bookshelf,.reader-shelf)::after{
+ background:#fff5d9;box-shadow:0 3px 7px 4px #fff0c4dd,0 10px 16px 5px #ffe1a772;
+ height:2px;top:calc(var(--arch-rim) + 7px);
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.january-book-volume,.january-reading-book)::after{
+ background:
+  linear-gradient(180deg,#fff8 0 13%,#fff3 13% 30%,transparent 30% 80%,#6c4b2b52 90%),
+  var(--alc-grain) left 42%/280px 100px,
+  var(--alc-oak)!important;
+ background-blend-mode:normal,luminosity,normal!important;
+ box-shadow:0 1px 0 #866645,0 4px 6px #78522d35!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art){
+ border-radius:4px 2px 2px 4px!important;
+ padding:0 2px 1px 6px!important;
+ border-color:#90744990!important;
+ box-shadow:inset 1px 1px 1px #fffb,inset -1px 0 1px #fff6,1px 0 0 #694c3554,5px 4px 7px #63452142!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.january-book-volume .library-cover,.january-reading-book .reader-book-art)::before{
+ width:6px;
+ background:linear-gradient(90deg,#775b455e 0 11%,#e5cfb0 28%,#fff9 48%,#9d806055 73%,#55422c42 88%);
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.january-book-volume,.january-reading-book) .library-cover-image{
+ inset:1px 1px 1px 6px!important;
+ width:calc(100% - 7px)!important;
+ height:calc(100% - 2px)!important;
+ object-fit:contain!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.january-book-volume,.january-reading-book)>.btn{
+ color:#5b513d!important;
+ text-decoration:none!important;
+ font-weight:550;min-height:44px!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume{
+ margin:4px 0 8px;padding:18px 6px 8px;border-top:1px solid #b7a381;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume h2{
+ font:500 clamp(1.75rem,3vw,2.65rem)/1.1 Newsreader,Georgia,serif!important;margin:0 0 10px;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume-book{
+ width:100%;display:grid;grid-template-columns:84px minmax(0,1fr) 26px;gap:16px;align-items:center;
+ color:var(--alc-ink);text-align:start;padding:8px 10px;
+ border:0;background:none;box-shadow:none;border-radius:8px;min-height:120px;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume-cover{
+ position:relative;width:80px;height:108px;overflow:hidden;display:grid;place-items:center;padding:6px;
+ background:#d8c6a9;border:1px solid #a2875f;border-radius:3px;
+ box-shadow:3px 3px 5px #7b55343f,inset 4px 0 2px #9c805b88;
+ color:var(--alc-ink);font:500 .78rem/1.1 Newsreader,Georgia,serif;text-align:center;overflow-wrap:anywhere;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume-cover>.library-cover-image{
+ position:absolute;inset:1px 1px 1px 4px;
+ width:calc(100% - 5px);height:calc(100% - 2px);object-fit:contain;object-position:center;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume-cover.has-book-cover>span{display:none}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume-copy{display:grid;gap:4px;min-width:0}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume-copy strong{
+ color:var(--alc-ink);font-size:1.15rem;overflow-wrap:anywhere;white-space:normal;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume-copy small{
+ color:var(--alc-muted);overflow-wrap:anywhere;white-space:normal;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .btn:focus-visible,
+html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume-book:focus-visible{
+ outline:3px solid var(--alc-accent)!important;outline-offset:3px;
+}
+/* Non-book results belong to the same plaster room, rather than dark cards. */
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.library-item,.library-workbench,.library-results .agenda,.library-results .empty){
+ color:var(--alc-ink)!important;background:transparent!important;border-color:#b7a48680!important;box-shadow:none!important;
+}
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.library-source-row,.library-results .source-row,.library-results .agenda) :is(strong,small){color:var(--alc-ink)!important}
+html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.library-source-row,.library-results .source-row,.library-results .agenda) .library-status{color:var(--alc-muted)!important}
+html[data-design-world].known-learner:root #main#main[data-view="library"] .library-results .empty p{color:var(--alc-muted)!important}
+@media(max-width:1200px){
+ html[data-design-world].known-learner:root #main#main[data-view="library"]{--arch-case-height:clamp(152px,18vw,212px);--alc-room-pad:clamp(25px,3.6vw,48px)}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-toolbar{gap:9px}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .library-tabs{gap:10px!important}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-actions{gap:8px}
+}
+@media(max-width:970px){
+ html[data-design-world].known-learner:root #main#main[data-view="library"]{--arch-case-height:clamp(136px,23vw,190px)}
+}
+@media(max-width:920px){
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]){--alc-side:27px}
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar{margin-left:0;width:100%}
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar#bar .top nav[aria-label="Main"]{
+  background:var(--alc-header)!important;color:var(--alc-ink);border-color:#b9a487!important
+ }
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar#bar .top nav[aria-label="Main"]>.btn.navlink[data-act]>.icon{
+  color:var(--alc-muted)!important;
+ }
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar#bar .top nav[aria-label="Main"]>.btn.navlink[data-act][aria-current]>.icon{
+  color:var(--alc-accent)!important;
+ }
+ html[data-design-world].known-learner:root #main#main[data-view="library"]{padding-bottom:118px!important;}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-toolbar{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:5px;align-items:start;
+ }
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-actions{
+  justify-content:space-between;width:100%;gap:5px
+ }
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .library-tabs{
+  width:100%!important;gap:6px!important;justify-content:space-between;
+ }
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .library-tabs .btn{
+  padding:6px 3px!important;
+ }
+}
+@media(max-width:770px){
+ html[data-design-world].known-learner:root #main#main[data-view="library"]{--arch-case-height:clamp(132px,26vw,186px)}
+}
+@media(max-width:560px){
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]){
+  --alc-side:0px;--alc-room-rim:7px;--alc-room-pad:12px;
+ }
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) body::before,
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) body::after{display:none}
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) body{
+  background:var(--alc-plaster-grain),var(--alc-plaster)!important;
+ }
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar .top{min-height:66px}
+ html[data-design-world].known-learner:root #main#main[data-view="library"]{
+  min-height:calc(100dvh - 66px);margin:0!important;
+  padding:26px 12px 107px!important;border-bottom:0!important;border-radius:0!important;
+  --arch-case-height:clamp(123px,40vw,176px);--arch-case-width:calc(var(--arch-case-height)*.73);--arch-rim:8px;--arch-ledge-height:12px;
+ }
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-sweep{height:56px;opacity:.77}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .library-title h1{font-size:2.55rem!important}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-actions>.btn.primary{padding:6px 13px!important;font-size:.89rem}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-actions>.btn.text{padding:0 7px!important;font-size:.86rem}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .library-searchline{gap:7px!important}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .library-searchline>.search{padding:0 10px!important}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .library-searchline>.search input{font-size:.91rem}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.january-bookshelf,.reader-shelf){
+  width:calc(100% + 6px)!important;margin-inline:-3px!important;
+  padding-top:calc(var(--arch-rim) + 17px)!important;border-radius:26px 26px 11px 11px!important;
+ }
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume-book{grid-template-columns:66px minmax(0,1fr) 20px;gap:10px;padding-inline:0}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-resume-cover{width:64px;height:88px}
+}
+@media(forced-colors:active){
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]){
+  --alc-ink:CanvasText;--alc-muted:CanvasText;--alc-accent:Highlight;--alc-header:Canvas;--alc-plaster:Canvas;
+ }
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) body,
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) #bar,
+ html[data-design-world].known-learner:root #main#main[data-view="library"]{
+  background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important;
+ }
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) body::before,
+ html[data-design-world].known-learner:root:has(#main[data-view="library"]) body::after,
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-sweep{display:none!important}
+ html[data-design-world].known-learner:root #main#main[data-view="library"] .architecture-library-actions>.btn.primary{
+  background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important;
+ }
+ html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.january-bookshelf,.reader-shelf,.library-searchline>.search){
+  background:Canvas!important;border-color:CanvasText!important;box-shadow:none!important;
+ }
+ html[data-design-world].known-learner:root #main#main[data-view="library"] :is(.january-book-volume,.january-reading-book)::after{
+  background:CanvasText!important;box-shadow:none!important;
+ }
+}

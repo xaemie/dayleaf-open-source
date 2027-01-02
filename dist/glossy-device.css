@@ -1,0 +1,54 @@
+/* Accessible, shared DayLeaf device preferences. No profile-specific palette. */
+.glossy .gallery-setting-controls{display:grid;gap:14px;max-width:520px}
+.glossy .gallery-setting-controls .choice{display:flex;align-items:center;gap:14px;padding:12px 0;min-height:50px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;justify-content:space-between}
+.glossy .gallery-setting-controls .choice input{order:2;flex:0 0 auto;width:44px;height:44px;accent-color:#0d5a3b}
+.glossy .gallery-setting-controls .choice span{flex:1;display:grid;gap:4px}
+.glossy .gallery-readable-example{padding:15px 18px;border-radius:16px;border:1px solid #dce8d9;background:#edf2e8;color:#142720}
+.glossy .gallery-readable-example[data-size="Large"] p{font-size:1.15em}
+.glossy .gallery-readable-example[data-size="Extra large"] p{font-size:1.35em}
+.glossy.high-contrast{--ink:#06130c;--body:#122a1a;--muted:#2d4534;--secondary:#2d4534;--emerald:#06432a}
+.glossy.high-contrast body,.glossy.high-contrast #main,.glossy.high-contrast #modal{color:#06130c!important;background-color:#fff!important}
+.glossy.high-contrast :is(.hint,small,.muted,.eyebrow,.kicker){color:#20392a!important}
+.glossy.high-contrast :is(input,textarea,select,button:not(.primary)){border-color:#315641!important}
+.glossy.high-contrast :is(.glaze,.glossy-heading){color:#06432a!important;filter:none!important;-webkit-text-fill-color:#06432a!important}
+.glossy.high-contrast :is(.primary,.action){background:#06432a!important;color:#fff!important;box-shadow:none!important}
+.glossy :is(.gallery-install-status,.gallery-sync-controls){display:grid;gap:12px}
+.glossy .gallery-install-status p{margin:0}
+.glossy .device-status-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;padding:12px 0;border-bottom:1px solid #dfebdc}
+.glossy .device-status-row span{display:grid;gap:4px}
+.glossy .device-status-row small{color:#58695f}
+.glossy .device-status-row .device-status{font-weight:bold;color:#0d5a3b;font-size:.88rem;text-align:right}
+@media (prefers-contrast:more){.glossy .glaze{color:#06432a!important;filter:none!important;-webkit-text-fill-color:#06432a!important}}
+@media(prefers-reduced-motion:reduce){.glossy *,.glossy *::before,.glossy *::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+html.glossy.high-contrast[data-design-world]:root {--paper:#fff;--ink:#06130c;--body:#122a1a;--gray:#20392a;--muted:#20392a;--g:#06432a;--emerald:#06432a;--canvas:#fff;--enamel:#06432a;--polish:none;--line:#315641}
+html.glossy.high-contrast[data-design-world]:root .glaze{color:#06432a!important;filter:none!important;-webkit-text-fill-color:#06432a!important;background:none!important}
+/* Avoid older cross-dividers appearing through the new illustration split. */
+html.glossy[data-design-world]:root dialog#modal.profile-refined .gallery-account-body::before,
+html.glossy[data-design-world]:root dialog#modal.profile-refined .gallery-account-body::after{content:none!important;display:none!important}
+html.glossy[data-design-world]:root dialog#modal form label:not(.btn):not(.choice):not(.material-option){color:#142720!important}
+html.glossy[data-design-world]:root dialog#modal form label :is(span,strong,small){color:inherit}
+/* Solid scrolling surfaces keep moving text and grid seams behind the controls. */
+html.glossy[data-design-world]:root #bar#bar nav[aria-label="Main"]{isolation:isolate}
+@media(max-width:900px){html.glossy[data-design-world]:root #bar#bar nav[aria-label="Main"]{background:#FBFCF7!important;backdrop-filter:none!important}}
+html.glossy[data-design-world]:root dialog#modal .dialog-head{background:#FBFCF7!important;backdrop-filter:none!important;isolation:isolate}
+/* The study-day label has the same high-contrast emerald ink as the other controls. */
+html.glossy[data-design-world]:root #modal .glossy-days legend{color:#142720!important;-webkit-text-fill-color:#142720!important;opacity:1!important}
+/* The old account grid reserved a 78px illustration column on phones. The glossy
+   page puts its art above the copy, so every real form/control must span the full width. */
+@media(max-width:740px){
+ html.glossy[data-design-world]:root #modal#modal .gallery-account.glossy-account .gallery-account-body{width:calc(100% - 46px)!important;max-width:none!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:8px 0 32px!important}
+ html.glossy[data-design-world]:root #modal#modal .gallery-account.glossy-account .gallery-account-intro{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-width:0!important;width:100%!important}
+ html.glossy[data-design-world]:root #modal#modal .gallery-account.glossy-account .gallery-account-content{width:100%!important;min-width:0!important;grid-template-columns:minmax(0,1fr)!important;margin-top:10px!important;gap:6px!important}
+ html.glossy[data-design-world]:root #modal#modal .gallery-account.glossy-account .gallery-account-artwrap{grid-row:1!important;margin:0!important;align-self:start!important;display:grid!important;place-items:center!important;width:100%!important;max-height:180px!important}
+ html.glossy[data-design-world]:root #modal#modal .gallery-account.glossy-account .gallery-account-artwrap img.gallery-account-art{width:auto!important;max-width:100%!important;height:auto!important;max-height:170px!important;object-fit:contain!important}
+ html.glossy[data-design-world]:root #modal#modal .gallery-account.glossy-account .gallery-account-intro>p{max-width:100%!important;margin-bottom:6px!important}
+ html.glossy[data-design-world]:root #modal#modal .gallery-setting-controls{width:100%!important;max-width:none!important;gap:8px!important}
+ html.glossy[data-design-world]:root #modal#modal .gallery-setting-controls .choice{gap:12px!important;padding-block:9px!important;border-bottom:1px solid #d7e2d6!important}
+ html.glossy[data-design-world]:root #modal#modal .gallery-setting-controls .choice span{min-width:0!important;overflow-wrap:normal!important;line-height:1.35!important}
+}
+/* Real accessible checkbox, sculpted as the requested glossy switch. Its label remains the large touch target. */
+html.glossy[data-design-world]:root #modal .gallery-setting-controls .choice input[type=checkbox]{appearance:none!important;-webkit-appearance:none!important;display:block!important;position:relative!important;flex:0 0 46px!important;width:46px!important;height:28px!important;min-width:46px!important;min-height:28px!important;border-radius:30px!important;border:1px solid #b8c5b9!important;background:#c3cdc4!important;box-shadow:inset 0 1px 3px #526d5840!important;cursor:pointer}
+html.glossy[data-design-world]:root #modal .gallery-setting-controls .choice input[type=checkbox]::before{content:'';display:block;position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fffefa;box-shadow:0 1px 4px #193e3260;transition:transform .16s ease}
+html.glossy[data-design-world]:root #modal .gallery-setting-controls .choice input[type=checkbox]:checked{background:linear-gradient(#367b50,#075338 58%,#063b26)!important;border-color:#135838!important;box-shadow:inset 0 1px 2px #fff8!important}
+html.glossy[data-design-world]:root #modal .gallery-setting-controls .choice input[type=checkbox]:checked::before{transform:translateX(17px)}
+html.glossy[data-design-world]:root #modal .gallery-setting-controls .choice input[type=checkbox]:focus-visible{outline:3px solid #396e49!important;outline-offset:4px!important}

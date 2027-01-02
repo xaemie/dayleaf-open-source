@@ -18,3 +18,6 @@ The public edition omits the compiled Kokoro / eSpeak NG runtime, voice files an
 This inventory is based on the supplied source archive, not an independent confirmation of every upstream licence or rights. Preserve all existing notices, dependency attribution, modification notes and source availability obligations. A release can retain a functioning original-code open source edition while excluding separately acquired engines, but must test and disclose that difference. Never merely delete licence notices or distribute the existing compiled bundle with unverified GPL/source duties.
 
 No user-owned ebooks, notes or saved learner data are required for the release.
+
+## v0.11.23 public source update
+The new private reference artwork and new reference font files are omitted. The existing public botanical illustrations are reused and resized for neutral replacements. Dayleaf name, original wordmark and favicon are included as owner-authorized project brand identifiers; no additional trademark or asset redistribution grant is implied by this code licence. Original font and component notices remain unchanged.
